@@ -4,6 +4,8 @@ What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
 ## 0.54.9
 
+Contact form behind Vercel BotID (through form-web-library 0.9.0): bots are refused before anything is counted or sent. The privacy policy says Vercel checks that the form is sent by a person (updated 2026-12-06).
+
 PrivacyPage takes remembered: what else a site of the family keeps in the browser.
 
 ## 0.54.8
