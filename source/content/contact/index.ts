@@ -3,7 +3,7 @@ import type { ServiceCardKey } from "@sharadox/sharadox-web-library/content/serv
 
 /** Contact section and form copy. */
 export const CONTACT = {
-  /** The company the form's emails come from: "Sharadox" (contact@web.sharadox.com). */
+  /** The company the form's emails come from: "Sharadox" (communications@web.sharadox.com). */
   sender: "Sharadox",
   title: { en: "Let's make it simple.", pt: "Vamos simplificar." },
   text: {

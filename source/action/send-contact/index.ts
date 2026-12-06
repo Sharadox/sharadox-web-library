@@ -8,7 +8,7 @@ import { SITE } from "@sharadox/sharadox-web-library/content/site";
 
 /**
  * The contact form's work, called by the application's server action (which adds the visitor's IP address). It
- * sends one email, from contact@web.sharadox.com on the sending subdomain (`EMAIL_SENDER_ADDRESS`, through Amazon SES
+ * sends one email, from communications@web.sharadox.com on the sending subdomain (`EMAIL_SENDER_ADDRESS`, through Amazon SES
  * over SMTP: `EMAIL_SERVER_*`) as "Sharadox", to both the visitor and contact@sharadox.com, replies going to
  * contact@sharadox.com: one conversation for both. Its subject is "Contact · Name (Organization) · <identifier>"
  * ("Contacto · …" when the visitor used Portuguese), and it thanks the visitor, lists every detail and signs off from
