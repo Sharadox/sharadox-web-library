@@ -27,7 +27,7 @@ test("opens with the story, then numbers the chapters it is given, live, and end
   expect(screen.getByText(/AI assistants/)).toBeDefined();
   // It says what follows: a few parts, each explained, then live.
   expect(screen.getByText(/A few of the parts we're proudest of/)).toBeDefined();
-  expect(screen.getByText("Portfolio · 17 November 2026")).toBeDefined();
+  expect(screen.getByText("Portfolio · November 17, 2026")).toBeDefined();
   // The six services, and how each chapter works (three points for the hero, four for the form).
   expect(screen.getAllByRole("listitem")).toHaveLength(6 + 3 + 4);
   expect(screen.getAllByText("How it works")).toHaveLength(2);
