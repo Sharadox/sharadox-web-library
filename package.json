@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/sharadox-web-library",
-  "version": "0.54.10",
+  "version": "0.54.11",
   "description": "Sharadox's own website building blocks: content, components, brand and actions for sharadox-web-application, plus the preview notice and agency credit used on client demos.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -70,7 +70,7 @@
     "@sharadox/animation-web-library": "^0.4.2",
     "@sharadox/consent-web-library": "^0.4.2",
     "@sharadox/email-web-library": "^0.7.1",
-    "@sharadox/form-web-library": "0.9.0-development.65",
+    "@sharadox/form-web-library": "0.9.2-development.80",
     "@sharadox/globe-web-library": "^0.2.4",
     "@sharadox/icon-web-library": "^0.6.2",
     "@sharadox/internationalization-web-library": "0.5.0-development.54",

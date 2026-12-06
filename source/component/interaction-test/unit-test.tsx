@@ -234,6 +234,10 @@ describe("ContactForm", () => {
     expect(field("phone").getAttribute("type")).toBe("tel");
     // A country picker (Portugal first) beside the digits, which the form receives with the calling code.
     expect(screen.getByRole("button", { name: "País: Portugal +351" })).toBeDefined();
+    // Countries are named in European Portuguese (pt-PT), never Intl's Brazilian default for a bare "pt".
+    fireEvent.click(screen.getByRole("button", { name: "País: Portugal +351" }));
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toContain("Irão+98");
+    fireEvent.click(screen.getByRole("button", { name: "País: Portugal +351" }));
     fill({ phone: "91a2 345-678" });
     expect(field("phone").value).toBe("912345678");
     expect(document.querySelector<HTMLInputElement>('[name="phone"]')!.value).toBe("+351 912345678");
