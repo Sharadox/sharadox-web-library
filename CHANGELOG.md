@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.54.11
+
+form-web-library 0.9.2: the contact form's phone field names countries in European Portuguese (pt-PT) on Portuguese pages, not Intl's Brazilian default for a bare `pt`.
+
 ## 0.54.10
 
 Bare language tags (`<html lang>`, hreflang and structured data say `pt`, `en`); amounts and launch dates are formatted with LOCALES.regionalTag: English is now American (`November 17, 2026`).
