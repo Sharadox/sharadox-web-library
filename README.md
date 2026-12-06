@@ -70,4 +70,4 @@ import { STYLES } from "@sharadox/sharadox-web-library/content/style";
 
 ## License
 
-The source can be read and verified, but it is **not open source**: Licença Sharadox de Código Verificável (Sharadox Verifiable Source License), versão 0.2.0. See [LICENSE.md](LICENSE.md): the [Portuguese text](source/license/portuguese.md) is the binding one, the [English translation](source/license/english.md) is for convenience. The Sharadox name, brand and design are reserved.
+The source can be read and verified, but it is **not open source**: Licença de Código Verificável Sharadox (Sharadox Verifiable Source License), versão 0.3.0. See [LICENSE.md](LICENSE.md): the [Portuguese text](source/license/portuguese.md) is the binding one, the [English translation](source/license/english.md) is for convenience. The Sharadox name, brand and design are reserved.
