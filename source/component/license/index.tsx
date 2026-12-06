@@ -11,7 +11,7 @@ import type { LicenseProperties } from "@sharadox/sharadox-web-library/component
  * first heading is the page's `<h1>`. The text is the site's own file, never visitor input.
  *
  * @example
- * <License locale="pt" markdown={await readFile("LICENCA.md", "utf8")} />
+ * <License locale="pt" markdown={await readFile("source/license/portuguese.md", "utf8")} />
  */
 export function License({ locale, markdown }: LicenseProperties) {
   return (

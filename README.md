@@ -59,7 +59,7 @@ import { STYLES } from "@sharadox/sharadox-web-library/content/style";
 
 - **Sass:** `@use "style/token" as *;` works once `node_modules/@sharadox/sharadox-web-library/distribution` is on the Sass load path (`@sharadox/next-js-configuration-web-library` does this).
 - **Pages other than home:** pass `path` (for example `"/license"`) to `Navigation` and `Footer`, so section links lead back to the home page and the language links stay on the page.
-- **License page:** `<License locale={locale} markdown={…} />` with `LICENCA.md` for Portuguese and `LICENSE.md` for English; the footer links to `/<locale>/license`.
+- **License page:** `<License locale={locale} markdown={…} />` with `source/license/portuguese.md` for Portuguese (binding) and `source/license/english.md` for English; the footer links to `/<locale>/license`.
 - **Contact:** the application's server action reads the visitor's IP address and calls `sendContact(form, ip)`.
 
 ## Develop
@@ -70,4 +70,4 @@ import { STYLES } from "@sharadox/sharadox-web-library/content/style";
 
 ## License
 
-The source is public so anyone can read and verify it, but it is **not open source**. It's under the Licença Sharadox de Código Verificável, versão 0.1.0: the [Portuguese text](LICENCA.md) is binding, with an [English translation](LICENSE.md). The Sharadox name, brand and design are reserved.
+The source can be read and verified, but it is **not open source**: Licença Sharadox de Código Verificável (Sharadox Verifiable Source License), versão 0.2.0. See [LICENSE.md](LICENSE.md): the [Portuguese text](source/license/portuguese.md) is the binding one, the [English translation](source/license/english.md) is for convenience. The Sharadox name, brand and design are reserved.
