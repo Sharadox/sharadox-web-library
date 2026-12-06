@@ -26,7 +26,7 @@ beforeAll(async () => {
   vi.stubEnv("EMAIL_SERVER_SECURITY", "none");
   vi.stubEnv("EMAIL_SERVER_USERNAME", "smtp-user");
   vi.stubEnv("EMAIL_SERVER_PASSWORD", "smtp-password");
-  vi.stubEnv("EMAIL_SENDER_ADDRESS", "contact@web.sharadox.com");
+  vi.stubEnv("EMAIL_SENDER_ADDRESS", "communications@web.sharadox.com");
 });
 afterAll(() => new Promise<void>((resolve) => server.close(resolve)));
 
@@ -47,7 +47,7 @@ test("sends one email as Sharadox to the visitor and the company, replies going 
   expect(await sendContact(form, "1.2.3.4")).toEqual({ status: "sent" });
   expect(received).toHaveLength(1);
   const message = received[0]!;
-  expect(message).toMatch(/^From: Sharadox <contact@web\.sharadox\.com>$/m);
+  expect(message).toMatch(/^From: Sharadox <communications@web\.sharadox\.com>$/m);
   expect(message).toMatch(/^To: =\?UTF-8\?Q\?Ana_S=C3=A1\?= <ana@example\.pt>, contact@sharadox\.com$/m);
   expect(message).toMatch(/^Reply-To: contact@sharadox\.com$/m);
   const subject = /^Subject: (.+(?:\r?\n .+)*)/m.exec(message)![1]!;
