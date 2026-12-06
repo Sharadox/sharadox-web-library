@@ -4,7 +4,7 @@ What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
 ## 0.54.9
 
-Contact form behind Vercel BotID (through form-web-library 0.9.0): bots are refused before anything is counted or sent. The privacy policy says Vercel checks that the form is sent by a person (updated 2026-12-06).
+Contact form behind Vercel BotID (through form-web-library 0.9.0): bots are refused before anything is counted or sent. The privacy policy says Vercel checks that the form is sent by a person (updated 2026-12-06). Section's default padding has no specificity (`:where`), so a section's own padding (About, the license page) wins whatever order the stylesheets load in; before, the winner changed with the bundle's chunking.
 
 PrivacyPage takes remembered: what else a site of the family keeps in the browser.
 

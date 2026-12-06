@@ -11,7 +11,9 @@
   margin-inline: auto;
   border-inline: 1px solid var(--line);
 }
-.padded {
+/* The default padding, also without specificity: a section's own padding (the about section's, the license page's)
+   wins whatever order the stylesheets load in. */
+:where(.padded) {
   padding: clamp(72px, 10vw, 128px) var(--padding);
 }
 .line {
