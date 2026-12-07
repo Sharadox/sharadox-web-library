@@ -31,7 +31,7 @@ beforeAll(async () => {
 afterAll(() => new Promise<void>((resolve) => server.close(resolve)));
 
 test("sends one email as Sharadox to the visitor and the company, replies going to the company, in the visitor's language", async () => {
-  const { sendContact } = await import("@sharadox/sharadox-web-library/action/send-contact");
+  const { sendContact } = await import("@sharadox/sharadox-web-library/action/contact-send");
   const form = new FormData();
   for (const [name, value] of Object.entries({
     name: "Ana Sá",

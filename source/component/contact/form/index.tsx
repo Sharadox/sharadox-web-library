@@ -2,7 +2,7 @@
 import { AnimatePresence, motion } from "motion/react";
 import { glideIntoView } from "@sharadox/scroll-web-library/glide-into-view";
 import { useActionState, useEffect, useRef, useState } from "react";
-import type { ContactState } from "@sharadox/sharadox-web-library/action/send-contact/type";
+import type { ContactState } from "@sharadox/sharadox-web-library/action/contact-send/type";
 import { Button } from "@sharadox/sharadox-web-library/component/button";
 import { CONTACT } from "@sharadox/sharadox-web-library/content/contact";
 import { SITE } from "@sharadox/sharadox-web-library/content/site";

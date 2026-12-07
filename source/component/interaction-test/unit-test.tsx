@@ -3,7 +3,7 @@ import type React from "react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { CONTACT_NEED_EVENT } from "@sharadox/sharadox-web-library/utility/contact-need";
 import { installBrowserEnvironment } from "@sharadox/test-web-library/browser-environment";
-import type { ContactState } from "@sharadox/sharadox-web-library/action/send-contact/type";
+import type { ContactState } from "@sharadox/sharadox-web-library/action/contact-send/type";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
 

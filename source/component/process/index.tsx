@@ -7,7 +7,7 @@ import { PROCESS } from "@sharadox/sharadox-web-library/content/process";
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import { SECTION } from "@sharadox/sharadox-web-library/content/section";
 import styles from "./index.module.scss";
-import { measureStops } from "@sharadox/sharadox-web-library/component/process/measure-stops";
+import { measureStops } from "@sharadox/sharadox-web-library/component/process/stop-measure";
 import { Step } from "@sharadox/sharadox-web-library/component/process/step";
 import type { ProcessProperties } from "@sharadox/sharadox-web-library/component/process/type";
 
