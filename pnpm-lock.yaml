@@ -18,8 +18,8 @@ importers:
         specifier: ^0.7.1
         version: 0.7.1
       '@sharadox/form-web-library':
-        specifier: 0.9.2-development.80
-        version: 0.9.2-development.80(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+        specifier: 0.10.0-development.84
+        version: 0.10.0-development.84(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/globe-web-library':
         specifier: ^0.2.4
         version: 0.2.4(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -846,8 +846,8 @@ packages:
       eslint-config-next:
         optional: true
 
-  '@sharadox/form-web-library@0.9.2-development.80':
-    resolution: {integrity: sha512-TFnhwvgM/fO7zx8sX/cS2rDAnu84xsaRjfURmA+5kRCeRBYKHJVxOzkA+1Lap7IyetPhVk8h3rEDBo8pXAVwqg==}
+  '@sharadox/form-web-library@0.10.0-development.84':
+    resolution: {integrity: sha512-IJAZSz2KbjuX0AG9OXRrUGZ2/VlNXu3tzmTME/LMvgOTk3IXWGqkDP+NRopvezh4nFteWbCiod6v/UiziG589Q==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -3032,7 +3032,7 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@sharadox/form-web-library@0.9.2-development.80(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
+  '@sharadox/form-web-library@0.10.0-development.84(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
     dependencies:
       '@sharadox/email-web-library': 0.7.1
       '@sharadox/icon-web-library': 0.6.2(react@19.3.1)

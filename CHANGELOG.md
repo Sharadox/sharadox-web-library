@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.55.0
+
+Actions named by their verb: `action/send-contact` → `action/contact-send`, `component/process/measure-stops` → `component/process/stop-measure`; uses form-web-library's `contact-send` (`createContactSend`); scripts `documentation:build`.
+
 ## 0.54.11
 
 form-web-library 0.9.2: the contact form's phone field names countries in European Portuguese (pt-PT) on Portuguese pages, not Intl's Brazilian default for a bare `pt`.

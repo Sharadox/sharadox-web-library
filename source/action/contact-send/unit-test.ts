@@ -1,11 +1,11 @@
 // @vitest-environment node
 import { describe, expect, test, vi } from "vitest";
-import type { ContactActionOptions } from "@sharadox/form-web-library/contact-action/type";
+import type { ContactSendOptions } from "@sharadox/form-web-library/contact-send/type";
 
-const createContactAction = vi.fn<(options: ContactActionOptions) => unknown>(() => vi.fn());
-vi.mock("@sharadox/form-web-library/contact-action", () => ({ createContactAction }));
-await import("@sharadox/sharadox-web-library/action/send-contact");
-const options = createContactAction.mock.calls[0]![0];
+const createContactSend = vi.fn<(options: ContactSendOptions) => unknown>(() => vi.fn());
+vi.mock("@sharadox/form-web-library/contact-send", () => ({ createContactSend }));
+await import("@sharadox/sharadox-web-library/action/contact-send");
+const options = createContactSend.mock.calls[0]![0];
 
 describe("sendContact", () => {
   test("emails contact@sharadox.com as Sharadox, in Sharadox's design, with the mark", async () => {

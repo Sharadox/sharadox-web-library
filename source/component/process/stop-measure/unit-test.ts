@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { measureStops } from "@sharadox/sharadox-web-library/component/process/measure-stops";
+import { measureStops } from "@sharadox/sharadox-web-library/component/process/stop-measure";
 
 /** A line and its dots, each at the given box. */
 function layout(line: DOMRectInit, dots: DOMRectInit[]) {

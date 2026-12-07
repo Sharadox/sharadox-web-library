@@ -1,4 +1,4 @@
-import type { ContactState } from "@sharadox/sharadox-web-library/action/send-contact/type";
+import type { ContactState } from "@sharadox/sharadox-web-library/action/contact-send/type";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
 
 export interface ContactProperties {
