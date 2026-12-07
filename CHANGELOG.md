@@ -87,6 +87,16 @@ The tokens forward style-web-library's `style-helper` instead of defining $ease,
 
 Shared helpers instead of local copies: web-library separated (utility/separate is now a re-export, removed in 0.53) and twoDigits, animation-web-library EASE, scroll-web-library useScrolledPast (navigation), consent-web-library consentCopy and consentLabel (CONSENT holds only title, text and categories), form-web-library contactProblems and choice requests (contact-need wraps requestChoices), email-web-library subpaths and inlineImage
 
+## 0.51.2
+
+- Sass without deprecated functions; American spelling (#145)
+
+## 0.51.1
+
+- Workflows from the shared source (#139)
+- Workflows from the shared source (#140)
+- Latest Sharadox libraries: test-web-library ^0.3.2 (#144)
+
 ## 0.51.0
 
 The open menu keeps the bar's hairline; footer legal links on phones center a last odd one; Button `id`; utility/project-anchor projectAnchor(key) ("see-<key>"): the card's See the Project button has it and the project page's Back to the Portfolio returns to it (scrolled to the middle of the screen)
@@ -146,6 +156,10 @@ About redesigned as two numbered chapters, each words then one picture: 01 Brand
 ## 0.37.0
 
 Component/service-shortcut ServiceShortcut (number, name, kinds, chevron on hover, glow): the service index under the hero and the sticky capability column headings use the same shortcut. Dashed lines between the hero shortcuts and between capability columns; the footer's line under its columns is solid again. "Drag to explore" sits right under the globe body, clear of the shortcuts
+
+## 0.36.1
+
+- Email logo embedded (0.36.1) (#107)
 
 ## 0.36.0
 
@@ -234,3 +248,119 @@ Component/consent Consent back (consent-web-library 0.3, required only: Got It a
 ## 0.16.0
 
 Chevron icons from @sharadox/icon-web-library replace every text arrow (button, footer Back to top, 404)
+
+## 0.15.0
+
+- Privacy policy page (0.15.0) (#59)
+
+## 0.14.0
+
+- Separator ·, llms.txt, no cookie panel (0.14.0) (#57)
+
+## 0.13.3
+
+- Copyright years that move on by themselves (0.13.3) (#55)
+
+## 0.13.2
+
+- Technologies strip scrolls sideways too (0.13.2) (#53)
+
+## 0.13.1
+
+- Share card fonts and the contact form's fill-time check (0.13.1) (#51)
+
+## 0.13.0
+
+- Service card buttons that open the form with their choice (0.13.0) (#49)
+
+## 0.12.0
+
+- Language switch without replaying entrances (0.12.0) (#47)
+
+## 0.11.2
+
+- The globe's drag hint sits just below the body (0.11.2) (#45)
+
+## 0.11.1
+
+- Security policy; shared actions 0.1.6 (third-party actions pinned) (#41)
+- Hero globe aligned to the grid (0.11.1) (#43)
+
+## 0.11.0
+
+- American English; engines follows the Node.js LTS (#39)
+
+## 0.10.0
+
+- One importable source for shared copy; the slogan ends with a full stop (0.10.0) (#37)
+
+## 0.9.1
+
+- 404: globe centred between the fours, no gap on phones (0.9.1) (#35)
+
+## 0.9.0
+
+- A 404 page worth landing on (0.9.0) (#33)
+
+## 0.8.0
+
+- Licence page body and links from every page (0.8.0) (#31)
+
+## 0.7.1
+
+- Shared test helpers and classNames everywhere (0.7.1) (#29)
+
+## 0.7.0
+
+- Development branch flow through Sharadox/git-hub-action-library (#25)
+- Built on the shared topic libraries (0.7.0) (#27)
+
+## 0.6.6
+
+- Author contact is contact@sharadox.com (0.6.6) (#23)
+
+## 0.6.5
+
+- Contact address is contact@sharadox.com (0.6.5) (#21)
+
+## 0.6.4
+
+- Header links next to the wordmark (0.6.4) (#19)
+
+## 0.6.3
+
+- Footer style switch keeps its own look (0.6.3) (#17)
+
+## 0.6.2
+
+- Cookie panel in the bottom-left corner of the screen (0.6.2) (#15)
+
+## 0.6.1
+
+- Cookie panel bottom right, more space in the section indicator (0.6.1) (#13)
+
+## 0.6.0
+
+- Black by default, section indicator, cookie panel, three-line hero title (0.6.0) (#11)
+
+## 0.5.0
+
+- Review fixes: borders, platform copy, aligned capabilities, draggable marquee, simpler form choices, style switch order (0.5.0) (#9)
+
+## 0.4.0
+
+- A brand studio on a grid, with Black and White styles (0.4.0) (#7)
+
+## 0.3.0
+
+- Contact email from Sharadox Web Application, form order, seamless marquee (0.3.0) (#5)
+
+## 0.2.0
+
+- Start @sharadox/sharadox-web-library from the Sharadox library template
+- The Sharadox website's logic, moved from sharadox-web-application (#1)
+- One Sharadox text separator: · (version 0.2.0) (#3)
+
+## 0.1.0
+
+- Initial commit
