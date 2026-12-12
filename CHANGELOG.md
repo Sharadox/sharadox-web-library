@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.55.1
+
+Emails carry the new Sharadox logotype (the rounded icon and the name, one image, 141 by 34): black with a white outline, white in dark themes.
+
 ## 0.55.0
 
 Actions named by their verb: `action/send-contact` → `action/contact-send`, `component/process/measure-stops` → `component/process/stop-measure`; uses form-web-library's `contact-send` (`createContactSend`); scripts `documentation:build`.
