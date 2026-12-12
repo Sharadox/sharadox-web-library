@@ -8,10 +8,10 @@ await import("@sharadox/sharadox-web-library/action/contact-send");
 const options = createContactSend.mock.calls[0]![0];
 
 describe("sendContact", () => {
-  test("emails contact@sharadox.com as Sharadox, in Sharadox's design, with the mark", async () => {
+  test("emails contact@sharadox.com as Sharadox, in Sharadox's design, with the logotype", async () => {
     expect(options).toMatchObject({ to: "contact@sharadox.com", company: "Sharadox" });
     expect(options).not.toHaveProperty("acknowledgement");
-    expect(options.design).toMatchObject({ name: "Sharadox", wordmark: true, logo: { width: 30, height: 30 } });
+    expect(options.design).toMatchObject({ name: "Sharadox", wordmark: false, logo: { width: 141, height: 34 } });
     const logo = await options.logo!();
     const dark = await options.darkLogo!();
     expect(dark.filename).toMatch(/-dark\.png$/);
