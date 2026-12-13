@@ -4,7 +4,7 @@ What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
 ## 0.56.0
 
-The new Sharadox brand from @sharadox/sharadox-brand-web-library: the bar and the footer show the logotype (Wordmark), the share card draws it at the top, and the social images draw the rounded icon. Waits for that package's first npm publish.
+The new Sharadox brand from @sharadox/sharadox-brand-web-library: the bar and the footer show the logotype (Wordmark), the share card draws it at the top, and the social images draw the rounded icon.
 
 ## 0.55.1
 
