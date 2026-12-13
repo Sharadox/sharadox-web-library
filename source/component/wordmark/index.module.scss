@@ -1,10 +1,26 @@
+@use "style/token" as *;
+
 .wordmark {
   display: inline-flex;
   align-items: center;
-  color: var(--foreground);
 }
-.logotype {
+.logotype,
+.icon {
   display: block;
   width: auto;
   height: 28px;
+}
+.icon {
+  display: none;
+}
+/* The bar at the phone menu's width (keep in step with the navigation): the icon alone. */
+.compact {
+  @include below(1200px) {
+    .logotype {
+      display: none;
+    }
+    .icon {
+      display: block;
+    }
+  }
 }

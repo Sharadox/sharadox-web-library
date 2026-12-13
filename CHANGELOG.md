@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.56.1
+
+The bar shows only the Sharadox icon at the phone menu width (1200px and below); the footer keeps the full logotype. The logo is in the Sharadox brand color of the color style (sharadox-brand-web-library 0.2.0).
+
 ## 0.56.0
 
 The new Sharadox brand from @sharadox/sharadox-brand-web-library: the bar and the footer show the logotype (Wordmark), the share card draws it at the top, and the social images draw the rounded icon.

@@ -44,7 +44,7 @@ export function Navigation({ locale, path = "" }: NavigationProperties) {
         {...menu.closer}
       >
         <div className={styles.inner}>
-          <Wordmark href={`/${locale}`} />
+          <Wordmark href={`/${locale}`} compact />
           <nav className={styles.links} aria-label={translate(NAVIGATION.main, locale)}>
             {links.map((link) => (
               <SectionLink key={link.href} href={link.href}>
