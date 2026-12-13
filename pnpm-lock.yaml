@@ -47,6 +47,9 @@ importers:
       '@sharadox/scroll-web-library':
         specifier: ^0.7.3
         version: 0.7.3(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+      '@sharadox/sharadox-brand-web-library':
+        specifier: ^0.1.0
+        version: 0.1.0(react@19.3.1)
       '@sharadox/style-web-library':
         specifier: ^0.3.1
         version: 0.3.1(react@19.3.1)
@@ -948,6 +951,15 @@ packages:
     peerDependencies:
       next: '>=16'
       react: '>=19'
+
+  '@sharadox/sharadox-brand-web-library@0.1.0':
+    resolution: {integrity: sha512-ScYDIRDoHNJLR44WpkvKmRynrVqfCndPv57DEDVvQordx28a4vsnkPnXEJ6KmHbzXjEegfY/irQqW0+XjJ71ng==}
+    engines: {node: '>=26'}
+    peerDependencies:
+      react: '>=19'
+    peerDependenciesMeta:
+      react:
+        optional: true
 
   '@sharadox/style-web-library@0.3.1':
     resolution: {integrity: sha512-0J4HZBE9ybOmv4siVaVlQL7tzesGjVq19v2cJwv8GOpS4v9ASMlcnsEV+Nq2f9VjV9vu2V9lZc6Zv0VvfDOuDA==}
@@ -3125,6 +3137,12 @@ snapshots:
     transitivePeerDependencies:
       - '@nuxt/kit'
       - vue
+
+  '@sharadox/sharadox-brand-web-library@0.1.0(react@19.3.1)':
+    dependencies:
+      '@sharadox/web-library': 0.11.1
+    optionalDependencies:
+      react: 19.3.1
 
   '@sharadox/style-web-library@0.3.1(react@19.3.1)':
     dependencies:

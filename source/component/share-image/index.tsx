@@ -4,6 +4,8 @@ import { horizonDots } from "@sharadox/sharadox-web-library/utility/horizon-dots
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import type { ShareImageOptions } from "@sharadox/sharadox-web-library/component/share-image/type";
 import { SLOGAN } from "@sharadox/sharadox-web-library/content/slogan";
+import { SHARADOX_LOGOTYPE } from "@sharadox/sharadox-brand-web-library/brand-drawing";
+import { drawingSvg } from "@sharadox/sharadox-brand-web-library/drawing-svg";
 
 /**
  * Fonts ship with the library (distribution/asset/font), found relative to this compiled file. Each address is
@@ -15,7 +17,12 @@ const FONTS = {
   monospace: new URL("../../asset/font/GeistMono-Regular.ttf", import.meta.url),
 };
 
-/** Share card (Open Graph and Twitter): black canvas, a dotted planet rising from the bottom, the slogan in Geist. */
+/** The Sharadox logotype in white, 44 high (its name as tall as 30 pixel text), as a data address. */
+const LOGOTYPE_HEIGHT = 44;
+const LOGOTYPE_WIDTH = Math.round((SHARADOX_LOGOTYPE.width / SHARADOX_LOGOTYPE.height) * LOGOTYPE_HEIGHT);
+const LOGOTYPE = `data:image/svg+xml;base64,${Buffer.from(drawingSvg(SHARADOX_LOGOTYPE, { color: "#FFFFFF", height: LOGOTYPE_HEIGHT })).toString("base64")}`;
+
+/** Share card (Open Graph and Twitter): black canvas, a dotted planet rising from the bottom, the logotype, the slogan in Geist. */
 export async function renderShareImage({ locale, width, height }: ShareImageOptions) {
   const [semiBold, monospace] = await Promise.all([readFile(FONTS.semiBold), readFile(FONTS.monospace)]);
   return shareImage(
@@ -60,19 +67,7 @@ export async function renderShareImage({ locale, width, height }: ShareImageOpti
           }}
         />
       ))}
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 14,
-          fontFamily: "Geist",
-          fontSize: 30,
-          letterSpacing: -0.5,
-        }}
-      >
-        <div style={{ width: 22, height: 22, borderRadius: 22, border: "2px solid #fff", display: "flex" }} />
-        Sharadox
-      </div>
+      <img src={LOGOTYPE} width={LOGOTYPE_WIDTH} height={LOGOTYPE_HEIGHT} alt="" />
       <div
         style={{
           display: "flex",
