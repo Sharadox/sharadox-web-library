@@ -72,7 +72,11 @@ describe.each(["en", "pt"] as const)("the whole page in %s", (locale) => {
       locale === "en" ? /Technologies/ : /Tecnologias/,
     );
     expect(document.querySelectorAll("section").length).toBeGreaterThan(5);
-    expect(document.querySelector('script[type="application/ld+json"]')).not.toBeNull();
+    expect(
+      [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) => script.textContent).join(),
+    ).toContain(
+      '"logo":"https://sharadox.com/source/icon/rounded/black/brand/add/background/square/black/background/index.png"',
+    );
     await act(async () => {
       await vi.dynamicImportSettled();
     });

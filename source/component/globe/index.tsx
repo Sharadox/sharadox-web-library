@@ -4,6 +4,7 @@ import { Globe as DotGlobe } from "@sharadox/globe-web-library/globe";
 import { findOption } from "@sharadox/style-web-library/definition";
 import { useStyle } from "@sharadox/style-web-library/use-style";
 import { CITIES, HOME } from "@sharadox/sharadox-web-library/content/globe";
+import { STATIC_FILE } from "@sharadox/sharadox-web-library/content/static-file";
 import { STYLES } from "@sharadox/sharadox-web-library/content/style";
 import styles from "./index.module.scss";
 
@@ -26,5 +27,13 @@ export default function Globe() {
       dark: option.scheme === "dark",
     };
   }, [style]);
-  return <DotGlobe palette={palette} home={HOME} destinations={DESTINATIONS} className={styles.globe} />;
+  return (
+    <DotGlobe
+      palette={palette}
+      home={HOME}
+      destinations={DESTINATIONS}
+      landPoints={STATIC_FILE.globeLandPoints}
+      className={styles.globe}
+    />
+  );
 }

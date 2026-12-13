@@ -1,5 +1,6 @@
 import { SERVICES } from "@sharadox/sharadox-web-library/content/services";
 import { SITE, SOCIAL } from "@sharadox/sharadox-web-library/content/site";
+import { STATIC_FILE } from "@sharadox/sharadox-web-library/content/static-file";
 import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
 import { StructuredData as JsonLinkedData } from "@sharadox/metadata-web-library/structured-data";
 import { structuredDataGraph } from "@sharadox/metadata-web-library/structured-data-graph";
@@ -19,7 +20,7 @@ export function StructuredData({ locale }: StructuredDataProperties) {
       sameAs: SOCIAL.filter((profile) => !("shareLink" in profile)).map((profile) => profile.url),
       slogan: translate(SLOGAN, locale),
       description: translate(SITE.description, locale),
-      logo: `${SITE.url}/profile-picture.png`,
+      logo: `${SITE.url}${STATIC_FILE.profilePicture}`,
       address: { "@type": "PostalAddress", addressRegion: "Algarve", addressCountry: "PT" },
       areaServed: "Worldwide",
       knowsAbout: [
