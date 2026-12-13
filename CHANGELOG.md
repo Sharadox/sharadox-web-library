@@ -4,6 +4,8 @@ What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
 ## 0.56.1
 
+Every static file the site serves is under `/source/` (owner's rule, 2026-12-13): `content/static-file` (`STATIC_FILE`) names the profile picture, the brand's generated `/source/icon/rounded/black/brand/add/background/square/black/background/index.png` (the JSON-LD logo), and the globe's land dots, `/source/globe/land.bin`; the portfolio's screens are at `/source/portfolio/<key>/`.
+
 The bar shows only the Sharadox icon at the phone menu width (1200px and below); the footer keeps the full logotype. The logo is in the Sharadox brand color of the color style (sharadox-brand-web-library 0.2.0).
 
 ## 0.56.0

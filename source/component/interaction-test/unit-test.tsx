@@ -7,7 +7,9 @@ import type { ContactState } from "@sharadox/sharadox-web-library/action/contact
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
 
-const Globe = vi.fn<(properties: { palette: { dark: boolean } }) => React.ReactNode>(() => <div data-testid="globe" />);
+const Globe = vi.fn<(properties: { palette: { dark: boolean }; landPoints?: string }) => React.ReactNode>(() => (
+  <div data-testid="globe" />
+));
 vi.mock("@sharadox/globe-web-library/globe", () => ({ Globe }));
 const { Navigation } = await import("@sharadox/sharadox-web-library/component/navigation");
 const { StyleSwitch } = await import("@sharadox/sharadox-web-library/component/style-switch");
@@ -163,6 +165,11 @@ describe("Globe", () => {
     document.documentElement.setAttribute("data-style-color", "sepia");
     render(<SharadoxGlobe />);
     expect(Globe.mock.lastCall![0].palette.dark).toBe(true);
+  });
+
+  test("loads its land dots from the site's static folder", () => {
+    render(<SharadoxGlobe />);
+    expect(Globe.mock.lastCall![0]).toMatchObject({ landPoints: "/source/globe/land.bin" });
   });
 });
 
