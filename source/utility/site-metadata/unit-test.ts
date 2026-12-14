@@ -12,11 +12,9 @@ test("gives a page its title, description, addresses and share image", () => {
   expect(metadata.title).toMatchObject({ default: "Privacy Policy" });
   expect(metadata.description).toBe("How we use data.");
   expect(String(metadata.alternates?.canonical)).toContain("/en/privacy");
-  // The page's own card, with its title.
-  expect(metadata.openGraph?.images).toMatchObject([
-    { url: "/source/share-card/en/privacy/index.png", alt: "Privacy Policy" },
-  ]);
-  expect(metadata.twitter?.images).toMatchObject([{ url: "/source/share-card/en/privacy/index.png" }]);
+  // The page's own card is its segment's opengraph-image file, which Next.js names: no images key to hide it.
+  expect(metadata.openGraph).not.toHaveProperty("images");
+  expect(metadata.twitter).not.toHaveProperty("images");
 });
 
 test("bases a preview's addresses on its branch's own domain, never a vercel.app one", () => {
