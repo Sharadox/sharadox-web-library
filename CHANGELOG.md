@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.58.0
+
+The "Atlas" share card, approved by the owner: sharadox.com's hero as a card, its dotted globe turned to the Algarve with white arcs from Almancil to the world and its dashed guide lines (asset/share-card-background, drawn by `pnpm share-card-background:build` and checked by a test), the logotype or with `product` a product's lockup ("[icon] Sharadox / Design"), the slogan in the hero's lines (shrunk to fit in Portuguese) or the page's balanced title and its description in the middleground, ending at a word, and the site's address; no rainbow. Lines are broken by the library (`lines`, `fittedSize`, `textWidth` from Geist's advances in content/font-advance, `pnpm font-advance:build`), so satori draws even gaps between words. The horizon dots (utility/horizon-dots) are gone.
+
 ## 0.57.0
 
 Every page's own share card: renderShareImage takes the page's title and description (and the site's address), the home page keeping the slogan; content/page lists every page with its title and description (sitePages, sitePage); siteMetadata names no image: each page's own card is its segment's opengraph-image file, which Next.js names (metadata-web-library 0.13's pageShareImage).

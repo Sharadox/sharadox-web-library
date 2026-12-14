@@ -150,6 +150,9 @@ importers:
       vitest:
         specifier: ^5.1.0
         version: 5.1.0(@types/node@24.19.2)(@vitest/coverage-v8@5.1.0)(happy-dom@21.0.4)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))
+      world-atlas:
+        specifier: ^2.0.2
+        version: 2.0.2
 
 packages:
 
