@@ -276,3 +276,17 @@ describe("ContactForm", () => {
     await act(async () => finish({ status: "idle" }));
   });
 });
+
+describe("Navigation logo", () => {
+  test("a main section's pages carry its lockup in the bar; the others the Sharadox logotype", () => {
+    const { rerender } = render(<Navigation locale="en" path="/portfolio/luis-pires-decor-website-and-rebranding" />);
+    const header = () => document.querySelector("header")!;
+    expect(screen.getByRole("link", { name: "Sharadox Portfolio" }).getAttribute("href")).toBe("/en");
+    expect(header().querySelector(".lockup .product")).not.toBeNull();
+    for (const path of ["", "/license", "/privacy"]) {
+      rerender(<Navigation locale="en" path={path} />);
+      expect(screen.getByRole("link", { name: "Sharadox" })).toBeTruthy();
+      expect(header().querySelector(".lockup")).toBeNull();
+    }
+  });
+});

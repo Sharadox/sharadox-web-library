@@ -1,0 +1,44 @@
+@use "style/token" as *;
+
+// Every Sharadox site's logo is this high, in the bar and the footer, sharadox.com's and its products' alike: the one
+// place its size is set (the logotype, the icon and every part of a lockup are one em high on the brand's 32 grid).
+$height: 28px;
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+}
+
+.logotype,
+.icon {
+  display: block;
+  width: auto;
+  height: $height;
+}
+
+.lockup {
+  font-size: $height;
+}
+
+.icon {
+  display: none;
+}
+
+/* The bar at the phone menu's width (keep in step with the navigation): the icon alone. */
+.compact {
+  @include below(1200px) {
+    .logotype {
+      display: none;
+    }
+    .icon {
+      display: block;
+    }
+  }
+
+  /* A lockup keeps its section's name: "[icon] / Portfolio", below the design site's 1280px. */
+  @media (width < 1280px) {
+    .lockup {
+      --sharadox-product-lockup-name-display: none;
+    }
+  }
+}

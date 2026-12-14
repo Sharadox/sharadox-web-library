@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.59.0
+
+One logo for every Sharadox site: component/logo Logo({ product?, compact? }), 28px high (sharadox.com's size; the design site uses it too, so they cannot drift). Main sections: a page whose first path segment is a section the brand draws (mainSection(path), "/portfolio/…") carries its lockup "[icon] Sharadox / Portfolio" in the bar ("[icon] / Portfolio" below 1280px, the link named "Sharadox Portfolio") and on its share card (renderShareImage reads the page's path). Wordmark takes product. sharadox-brand-web-library 0.4.
+
 ## 0.58.0
 
 The "Atlas" share card, approved by the owner: sharadox.com's hero as a card, its dotted globe turned to the Algarve with white arcs from Almancil to the world and its dashed guide lines (asset/share-card-background, drawn by `pnpm share-card-background:build` and checked by a test), the logotype or with `product` a product's lockup ("[icon] Sharadox / Design"), the slogan in the hero's lines (shrunk to fit in Portuguese) or the page's balanced title and its description in the middleground, ending at a word, and the site's address; no rainbow. Lines are broken by the library (`lines`, `fittedSize`, `textWidth` from Geist's advances in content/font-advance, `pnpm font-advance:build`), so satori draws even gaps between words. The horizon dots (utility/horizon-dots) are gone.

@@ -5,6 +5,7 @@ import type { ShareImageOptions } from "@sharadox/sharadox-web-library/component
 import { SLOGAN_LINES } from "@sharadox/sharadox-web-library/content/slogan";
 import { fittedSize } from "@sharadox/sharadox-web-library/utility/fitted-size";
 import { lines } from "@sharadox/sharadox-web-library/utility/line";
+import { mainSection } from "@sharadox/sharadox-web-library/utility/main-section";
 import { shareCardLogo } from "@sharadox/sharadox-web-library/utility/share-card-logo";
 
 /**
@@ -31,7 +32,7 @@ const NO_BREAK_SPACE = " ";
  * Share card (Open Graph and Twitter), "Atlas": sharadox.com's hero as a card. On black, its dotted globe turned to the
  * Algarve, lit on the rim, with white arcs from Almancil to the world, and its dashed guide lines with a cross at each
  * corner (`asset/share-card-background`, drawn by `share-card-background:build`); on the left, the logotype (or a
- * product's lockup), then the slogan in the hero's lines (the last one fading) on the home page, or the page's title
+ * product's lockup, or the lockup of the main section the page's `path` is in: "[icon] Sharadox / Portfolio"), then the slogan in the hero's lines (the last one fading) on the home page, or the page's title
  * (balanced, up to three lines) and its description (in the middleground, up to three lines, ending at a word), and the
  * site's address in Geist Mono. Lines are broken here (`lines`), so satori draws even gaps between words.
  *
@@ -44,7 +45,8 @@ export async function renderShareImage({
   height,
   title,
   description,
-  product,
+  path = "",
+  product = mainSection(path),
   site = "sharadox.com",
 }: ShareImageOptions) {
   const [regular, semiBold, monospace, background] = await Promise.all([

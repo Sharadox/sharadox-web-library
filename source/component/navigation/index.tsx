@@ -7,6 +7,7 @@ import { Button } from "@sharadox/sharadox-web-library/component/button";
 import { LanguageSwitch } from "@sharadox/sharadox-web-library/component/language-switch";
 import { StyleSwitch } from "@sharadox/sharadox-web-library/component/style-switch";
 import { Wordmark } from "@sharadox/sharadox-web-library/component/wordmark";
+import { mainSection } from "@sharadox/sharadox-web-library/utility/main-section";
 import { NAVIGATION } from "@sharadox/sharadox-web-library/content/navigation";
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import { SECTION } from "@sharadox/sharadox-web-library/content/section";
@@ -24,7 +25,8 @@ const MotionSectionLink = motion.create(SectionLink);
 const WIDE = "(min-width: 1201px)";
 
 /**
- * Fixed top bar that frosts once the page scrolls, with the style and language switches. Below 1200px the links
+ * Fixed top bar that frosts once the page scrolls, with the logo (a main section's lockup on its pages, "[icon]
+ * Sharadox / Portfolio": `mainSection`) and the style and language switches. Below 1200px the links
  * open in a menu under the bar, in the bar's frosted background; it scrolls when it doesn't fit (a phone held
  * sideways), and any tap on a link or button in the bar or menu closes it (`useMenu`). The menu sits beside the bar, not in it: the bar's blur would otherwise make the menu the bar's size.
  */
@@ -44,7 +46,7 @@ export function Navigation({ locale, path = "" }: NavigationProperties) {
         {...menu.closer}
       >
         <div className={styles.inner}>
-          <Wordmark href={`/${locale}`} compact />
+          <Wordmark href={`/${locale}`} compact product={mainSection(path)} />
           <nav className={styles.links} aria-label={translate(NAVIGATION.main, locale)}>
             {links.map((link) => (
               <SectionLink key={link.href} href={link.href}>

@@ -99,3 +99,18 @@ test("heads a product's card with its lockup and names the site it is drawn for"
   expect(svg(0)).toContain('fill="#a1a1a1"');
   expect(drawn()).toContain('"design.sharadox.com"');
 });
+
+test("heads a main section's pages with its lockup, from the page's path; others with the logotype", async () => {
+  await renderShareImage({
+    locale: "en",
+    width: 1200,
+    height: 630,
+    title: "Luis Pires Decor",
+    path: "/portfolio/house",
+  });
+  expect(svg(0)).toContain('fill="#a1a1a1"');
+  expect(svg(0)).not.toContain('viewBox="0 0 138.406 32"');
+  shareImage.mockClear();
+  await renderShareImage({ locale: "en", width: 1200, height: 630, title: "Privacy Policy", path: "/privacy" });
+  expect(svg(0)).toContain('viewBox="0 0 138.406 32"');
+});

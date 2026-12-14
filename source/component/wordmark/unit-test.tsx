@@ -21,11 +21,20 @@ test("links home with the Sharadox logotype in the brand color of the color styl
 test("compact, it also has the icon alone, which the bar shows instead at the phone menu's width", () => {
   render(<Wordmark href="/en" compact />);
   const link = screen.getByRole("link", { name: "Sharadox" });
-  expect(link.className).toBe("wordmark compact");
+  expect(link.className).toBe("wordmark");
+  expect(link.firstElementChild!.className).toBe("logo compact");
   const [logotype, icon] = link.querySelectorAll("svg");
   expect(logotype!.getAttribute("class")).toBe("drawing logotype");
   expect(icon!.getAttribute("class")).toBe("drawing icon");
   expect(icon!.getAttribute("viewBox")).toBe("0 0 32 32");
   expect(icon!.getAttribute("aria-hidden")).toBe("true");
   expect(icon!.style.getPropertyValue("--sharadox-brand-color")).toBe("light-dark(#000000, #ffffff)");
+});
+
+test("in a product or main section, its lockup links home, named after it", () => {
+  render(<Wordmark href="/en" compact product="portfolio" />);
+  const link = screen.getByRole("link", { name: "Sharadox Portfolio" });
+  expect(link.getAttribute("href")).toBe("/en");
+  expect(link.querySelector(".lockup .product")).not.toBeNull();
+  expect(link.querySelector(".logotype")).toBeNull();
 });
