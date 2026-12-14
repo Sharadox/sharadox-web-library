@@ -7,7 +7,7 @@ import { PRIVACY_PAGE } from "@sharadox/sharadox-web-library/content/privacy";
 
 /**
  * Every page of sharadox.com in a language, with its own title and description: the one place the pages' metadata
- * (`siteMetadata`), the sitemap and their share cards (`shareCardRoute`) read them from. The home page has no title
+ * (`siteMetadata`), the sitemap and their share cards (each page segment's `opengraph-image`, `pageShareImage`) read them from. The home page has no title
  * of its own here: its card is the brand's line, and its metadata the site's (the layout's).
  *
  * @example

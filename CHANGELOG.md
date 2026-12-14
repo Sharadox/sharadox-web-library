@@ -4,7 +4,7 @@ What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
 ## 0.57.0
 
-Every page's own share card: renderShareImage takes the page's title and description (and the site's address), the home page keeping the slogan; content/page lists every page with its title and description (sitePages, sitePage); siteMetadata names the page's own card (metadata-web-library 0.13).
+Every page's own share card: renderShareImage takes the page's title and description (and the site's address), the home page keeping the slogan; content/page lists every page with its title and description (sitePages, sitePage); siteMetadata names no image: each page's own card is its segment's opengraph-image file, which Next.js names (metadata-web-library 0.13's pageShareImage).
 
 ## 0.56.1
 
