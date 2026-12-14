@@ -9,7 +9,15 @@ export interface ShareImageOptions {
   title?: string;
   /** The page's description, in its language, under its title. */
   description?: string;
-  /** The Sharadox product whose lockup heads the card ("[icon] Sharadox / Design"); the Sharadox logotype without one. */
+  /**
+   * The page's path after the locale ("/portfolio/…"): a page in a main section (`mainSection`) gets its lockup, as the
+   * bar draws it. `pageShareImage` passes it.
+   */
+  path?: string;
+  /**
+   * The Sharadox product whose lockup heads the card ("[icon] Sharadox / Design"): the main section of `path` by
+   * default, the Sharadox logotype without one.
+   */
   product?: SharadoxProduct;
   /** The site's address under the text: "sharadox.com" by default. */
   site?: string;
