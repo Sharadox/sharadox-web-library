@@ -5,55 +5,97 @@ const shareImage = vi.fn((element: unknown, options: unknown) => ({ element, opt
 vi.mock("@sharadox/metadata-web-library/share-image", () => ({ shareImage }));
 const { renderShareImage } = await import("@sharadox/sharadox-web-library/component/share-image");
 
+const NO_BREAK_SPACE = " ";
 const drawn = () => JSON.stringify(shareImage.mock.calls[0]![0]);
+const images = () => [...drawn().matchAll(/"src":"data:image\/(png|svg\+xml);base64,([^"]+)"/g)];
+const svg = (index: number) =>
+  Buffer.from(images().filter(([, type]) => type !== "png")[index]![2]!, "base64").toString();
+const fontSizes = () => [...drawn().matchAll(/"fontSize":(\d+)/g)].map((match) => Number(match[1]));
 beforeEach(() => {
   shareImage.mockClear();
 });
 
-test("renders the card at the asked size with the slogan in Geist", async () => {
-  await renderShareImage({ locale: "pt", width: 1200, height: 630 });
-  const [, options] = shareImage.mock.calls[0]! as [unknown, { width: number; fonts: { name: string }[] }];
-  expect(options.width).toBe(1200);
-  expect(options.fonts.map((font) => font.name)).toEqual(["Geist", "GeistMono"]);
-  expect(drawn()).toContain("Tecnologias que simplificam o mundo");
-  expect(drawn()).toContain("sharadox.com");
-});
-
-test("puts the Sharadox logotype at the top, in white, instead of a name in text", async () => {
+test("renders the card at the asked size, in Geist 400 and 600 and Geist Mono", async () => {
   await renderShareImage({ locale: "en", width: 1200, height: 630 });
-  const logotype = /"src":"data:image\/svg\+xml;base64,([^"]+)"/.exec(drawn())!;
-  const svg = Buffer.from(logotype[1]!, "base64").toString();
-  expect(svg).toContain('viewBox="0 0 138.406 32"');
-  expect(svg).toContain('fill="#FFFFFF"');
-  expect(drawn()).not.toContain('"Sharadox"');
+  const [, options] = shareImage.mock.calls[0]! as [
+    unknown,
+    { width: number; height: number; fonts: { name: string; weight: number }[] },
+  ];
+  expect(options).toMatchObject({ width: 1200, height: 630 });
+  expect(options.fonts.map(({ name, weight }) => `${name} ${weight}`)).toEqual([
+    "Geist 400",
+    "Geist 600",
+    "GeistMono 400",
+  ]);
 });
 
-test("shows a page's own title and description instead of the slogan", async () => {
+test("draws the globe background behind everything, from the committed picture", async () => {
+  await renderShareImage({ locale: "en", width: 1200, height: 630 });
+  const [first] = images();
+  expect(first![1]).toBe("png");
+  expect(Buffer.from(first![2]!, "base64").subarray(1, 4).toString()).toBe("PNG");
+});
+
+test("the home card is the slogan in its hero lines, the last one fading, with no rainbow", async () => {
+  await renderShareImage({ locale: "en", width: 1200, height: 630 });
+  for (const line of ["Technologies", `that${NO_BREAK_SPACE}simplify`, `the${NO_BREAK_SPACE}world.`])
+    expect(drawn()).toContain(`"${line}"`);
+  expect(drawn()).toContain("linear-gradient(180deg, #ffffff 0%, #8a8a8a 100%)");
+  expect(fontSizes()).toContain(80);
+  expect(drawn()).not.toMatch(/#ff453a|#30d158|#0a84ff/i);
+  expect(drawn()).not.toContain("worldwide");
+});
+
+test("sets the Portuguese slogan smaller, so its longest line fits", async () => {
+  await renderShareImage({ locale: "pt", width: 1200, height: 630 });
+  expect(drawn()).toContain(`"que${NO_BREAK_SPACE}simplificam"`);
+  expect(fontSizes()).toContain(74);
+});
+
+test("puts the Sharadox logotype in white at the top, and the site's address at the bottom", async () => {
+  await renderShareImage({ locale: "en", width: 1200, height: 630 });
+  expect(svg(0)).toContain('viewBox="0 0 138.406 32"');
+  expect(svg(0).toLowerCase()).toContain("#ffffff");
+  expect(drawn()).toContain('"sharadox.com"');
+  expect(drawn()).toContain('"fontFamily":"GeistMono"');
+});
+
+test("shows a page's title, balanced, and its description in the middleground, ending at a word", async () => {
+  await renderShareImage({
+    locale: "pt",
+    width: 1200,
+    height: 630,
+    title: "Luis Pires Decor Website & Rebranding",
+    description:
+      "Uma oficina de estofos e decoração no Algarve desde 1996. Uma marca renovada, e um website bilingue feito para ser encontrado: descrito para os motores de busca e escrito para que os assistentes de IA o compreendam.",
+  });
+  for (const line of [`Luis${NO_BREAK_SPACE}Pires`, `Decor${NO_BREAK_SPACE}Website`, `&${NO_BREAK_SPACE}Rebranding`])
+    expect(drawn()).toContain(`"${line}"`);
+  expect(drawn()).toContain(
+    `"bilingue${NO_BREAK_SPACE}feito${NO_BREAK_SPACE}para${NO_BREAK_SPACE}ser${NO_BREAK_SPACE}encontrado:${NO_BREAK_SPACE}descrito…"`,
+  );
+  expect(drawn()).toContain('"color":"#a1a1a1"');
+  expect(fontSizes()).toContain(56);
+  expect(drawn()).not.toContain("Tecnologias");
+  expect(drawn()).not.toContain("linear-gradient");
+});
+
+test("sets a short title large and leaves out a missing description", async () => {
+  await renderShareImage({ locale: "en", width: 1200, height: 630, title: "Privacy Policy" });
+  expect(fontSizes()).toContain(84);
+  expect(fontSizes()).not.toContain(22);
+});
+
+test("heads a product's card with its lockup and names the site it is drawn for", async () => {
   await renderShareImage({
     locale: "en",
     width: 1200,
     height: 630,
-    title: "Privacy Policy",
-    description: "What sharadox.com collects.",
+    title: "Button",
+    description: "A button, or with an address a link that looks the same.",
+    product: "design",
+    site: "design.sharadox.com",
   });
-  expect(drawn()).toContain("Privacy Policy");
-  expect(drawn()).toContain("What sharadox.com collects.");
-  expect(drawn()).not.toContain("Technologies that simplify the world");
-});
-
-test("sets a long title smaller, so it stays on the card", async () => {
-  const size = async (title: string) => {
-    shareImage.mockClear();
-    await renderShareImage({ locale: "en", width: 1200, height: 630, title });
-    return Number(/"fontSize":(\d+)/.exec(drawn())![1]);
-  };
-  const short = await size("Short");
-  const middle = await size("A".repeat(28));
-  expect(middle).toBeLessThan(short);
-  expect(await size("A".repeat(60))).toBeLessThan(middle);
-});
-
-test("names the site it is drawn for", async () => {
-  await renderShareImage({ locale: "en", width: 1200, height: 630, title: "Tokens", site: "design.sharadox.com" });
-  expect(drawn()).toContain("design.sharadox.com");
+  expect(svg(0)).toContain('fill="#a1a1a1"');
+  expect(drawn()).toContain('"design.sharadox.com"');
 });
