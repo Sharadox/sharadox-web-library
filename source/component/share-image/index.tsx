@@ -22,8 +22,32 @@ const LOGOTYPE_HEIGHT = 44;
 const LOGOTYPE_WIDTH = Math.round((SHARADOX_LOGOTYPE.width / SHARADOX_LOGOTYPE.height) * LOGOTYPE_HEIGHT);
 const LOGOTYPE = `data:image/svg+xml;base64,${Buffer.from(drawingSvg(SHARADOX_LOGOTYPE, { color: "#FFFFFF", height: LOGOTYPE_HEIGHT })).toString("base64")}`;
 
-/** Share card (Open Graph and Twitter): black canvas, a dotted planet rising from the bottom, the logotype, the slogan in Geist. */
-export async function renderShareImage({ locale, width, height }: ShareImageOptions) {
+/**
+ * A page title's size: the slogan's 84 for a short one, smaller as it grows, so that it stays on two lines above the
+ * planet's horizon.
+ */
+function titleSize(title: string) {
+  if (title.length <= 20) return 84;
+  if (title.length <= 32) return 68;
+  return 54;
+}
+
+/**
+ * Share card (Open Graph and Twitter): black canvas, a dotted planet rising from the bottom, the logotype, then the
+ * slogan in Geist, or a page's own title (and its description, in grey), and the site's address in Geist Mono.
+ *
+ * @example
+ * renderShareImage({ locale: "en", width: 1200, height: 630, title: "Privacy Policy", description: "…" });
+ */
+export async function renderShareImage({
+  locale,
+  width,
+  height,
+  title,
+  description,
+  site = "sharadox.com",
+}: ShareImageOptions) {
+  const fontSize = title ? titleSize(title) : 84;
   const [semiBold, monospace] = await Promise.all([readFile(FONTS.semiBold), readFile(FONTS.monospace)]);
   return shareImage(
     <div
@@ -72,18 +96,34 @@ export async function renderShareImage({ locale, width, height }: ShareImageOpti
         style={{
           display: "flex",
           flexDirection: "column",
-          marginTop: 70,
+          marginTop: title ? 56 : 70,
           fontFamily: "Geist",
-          fontSize: 84,
+          fontSize,
           lineHeight: 1.02,
-          letterSpacing: -2.6,
+          letterSpacing: (-2.6 * fontSize) / 84,
           maxWidth: 980,
         }}
       >
-        {translate(SLOGAN, locale)}
+        {title ?? translate(SLOGAN, locale)}
       </div>
+      {description ? (
+        <div
+          style={{
+            display: "block",
+            marginTop: 20,
+            fontFamily: "Geist",
+            fontSize: 26,
+            lineHeight: 1.3,
+            color: "#a1a1a1",
+            maxWidth: 900,
+            lineClamp: 2,
+          }}
+        >
+          {description}
+        </div>
+      ) : null}
       <div style={{ display: "flex", marginTop: 26, fontFamily: "GeistMono", fontSize: 22, color: "#8f8f8f" }}>
-        sharadox.com
+        {site}
       </div>
     </div>,
     {

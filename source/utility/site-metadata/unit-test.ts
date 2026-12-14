@@ -12,8 +12,11 @@ test("gives a page its title, description, addresses and share image", () => {
   expect(metadata.title).toMatchObject({ default: "Privacy Policy" });
   expect(metadata.description).toBe("How we use data.");
   expect(String(metadata.alternates?.canonical)).toContain("/en/privacy");
-  expect(JSON.stringify(metadata.openGraph)).toContain("/en/opengraph-image");
-  expect(JSON.stringify(metadata.openGraph)).toContain(JSON.stringify(SITE.name).slice(1, -1));
+  // The page's own card, with its title.
+  expect(metadata.openGraph?.images).toMatchObject([
+    { url: "/source/share-card/en/privacy/index.png", alt: "Privacy Policy" },
+  ]);
+  expect(metadata.twitter?.images).toMatchObject([{ url: "/source/share-card/en/privacy/index.png" }]);
 });
 
 test("bases a preview's addresses on its branch's own domain, never a vercel.app one", () => {

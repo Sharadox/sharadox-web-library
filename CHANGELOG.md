@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.57.0
+
+Every page's own share card: renderShareImage takes the page's title and description (and the site's address), the home page keeping the slogan; content/page lists every page with its title and description (sitePages, sitePage); siteMetadata names the page's own card (metadata-web-library 0.13).
+
 ## 0.56.1
 
 Every static file the site serves is under `/source/` (owner's rule, 2026-12-13): `content/static-file` (`STATIC_FILE`) names the profile picture, the brand's generated `/source/icon/rounded/black/brand/add/background/square/black/background/index.png` (the JSON-LD logo), and the globe's land dots, `/source/globe/land.bin`; the portfolio's screens are at `/source/portfolio/<key>/`.
