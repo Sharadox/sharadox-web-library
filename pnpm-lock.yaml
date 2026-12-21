@@ -18,8 +18,8 @@ importers:
         specifier: ^0.7.1
         version: 0.7.1
       '@sharadox/form-web-library':
-        specifier: 0.10.0-development.84
-        version: 0.10.0-development.84(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+        specifier: 0.10.0-verb-naming.83
+        version: 0.10.0-verb-naming.83(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/globe-web-library':
         specifier: ^0.2.4
         version: 0.2.4(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -855,8 +855,8 @@ packages:
       eslint-config-next:
         optional: true
 
-  '@sharadox/form-web-library@0.10.0-development.84':
-    resolution: {integrity: sha512-IJAZSz2KbjuX0AG9OXRrUGZ2/VlNXu3tzmTME/LMvgOTk3IXWGqkDP+NRopvezh4nFteWbCiod6v/UiziG589Q==}
+  '@sharadox/form-web-library@0.10.0-verb-naming.83':
+    resolution: {integrity: sha512-3CduvZkjoKk0cCOuaTYlNBHDXGjRyxTE5Kjo0Q2xdIo0j9a6zZytPkZL/IGRBuRC+y2k9U1NM9UMUCGhwuAJtA==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -1347,8 +1347,8 @@ packages:
     engines: {node: '>=6.0.0'}
     hasBin: true
 
-  botid@1.5.14:
-    resolution: {integrity: sha512-pnT8xJ8U6mRV2EIrQGI7hxxA8P7J4xqa9Z1EdT7hDKKtWeZXYVKvDg/mg8A9uK8K9b/DtOFtAsHm52kXpe/lqA==}
+  botid@1.5.16:
+    resolution: {integrity: sha512-odKwg1tjYvOw19C+rsfzCkKW6wFYGptNWZy/ltOvRCfmZxiTXX8pZZSAm0fQTMDfSWq1U/UqHJPnCe+PxbBhBA==}
     peerDependencies:
       next: '*'
       react: ^18.0.0 || ^19.0.0
@@ -3058,13 +3058,13 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@sharadox/form-web-library@0.10.0-development.84(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
+  '@sharadox/form-web-library@0.10.0-verb-naming.83(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
     dependencies:
       '@sharadox/email-web-library': 0.7.1
       '@sharadox/icon-web-library': 0.6.2(react@19.3.1)
       '@sharadox/internationalization-web-library': 0.5.0-development.54(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/web-library': 0.11.1
-      botid: 1.5.14(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+      botid: 1.5.16(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
     optionalDependencies:
       react: 19.3.1
     transitivePeerDependencies:
@@ -3541,7 +3541,7 @@ snapshots:
 
   baseline-browser-mapping@2.11.35: {}
 
-  botid@1.5.14(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1):
+  botid@1.5.16(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1):
     optionalDependencies:
       next: 16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
       react: 19.3.1
