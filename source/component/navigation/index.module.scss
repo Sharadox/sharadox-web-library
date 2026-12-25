@@ -76,6 +76,10 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  /* With the account beside them, the bar's buttons sit a little closer until 1440px, so every link still fits. */
+  @media (width < 1440px) {
+    gap: 8px;
+  }
   @include below(520px) {
     gap: 6px;
     .callToAction {
@@ -176,12 +180,35 @@
   }
 }
 
-/* The account's two places in the bar: each a box of its own, centered with the buttons beside it. */
+/* The account's two places in the bar: each a box of its own, centered with the buttons beside it, its interface
+   buttons the bar's small size (as Start a Project). */
 .account {
   display: flex;
   align-items: center;
   gap: 10px;
+  --interface-button-height: 36px;
+  --interface-button-padding: 0 16px;
+  --interface-button-size: 14px;
   &:empty {
     display: none;
+  }
+}
+
+/* Below 1440px the bar has no room for the Sign In button's words beside every link and Start a Project: it keeps
+   its icon, a round button of the bar's height, and its name for assistive technology (the label is its only span). */
+.account[data-account="signed-out"] {
+  @media (width < 1440px) {
+    a {
+      width: 36px;
+      padding: 0;
+    }
+    a > span {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
   }
 }
