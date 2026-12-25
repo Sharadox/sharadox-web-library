@@ -175,3 +175,16 @@
     display: none !important;
   }
 }
+/* With the corner switch beside the color one, the two leave the bar for the menu at a wider width. */
+.two-switches {
+  .menuStyle {
+    @include below(600px) {
+      display: flex !important;
+    }
+  }
+  .style {
+    @include below(600px) {
+      display: none !important;
+    }
+  }
+}

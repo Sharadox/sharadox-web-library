@@ -9,13 +9,14 @@ import type { PrivacyPageProperties } from "@sharadox/sharadox-web-library/compo
 
 /**
  * The privacy policy page's body, in the grid frame: eyebrow, title, then the policy set for reading. A site of the
- * family that keeps more in the browser lists it in `remembered`.
+ * family that keeps more in the browser lists it in `remembered`; one with its own controller and data gives its whole
+ * `policy` (sharadox.com's by default).
  *
  * @example
  * <PrivacyPage locale="en" remembered={[{ en: "the options you chose", pt: "as opções que escolheu" }]} />
  */
-export function PrivacyPage({ locale, remembered = [] }: PrivacyPageProperties) {
-  const policy = privacyPolicy({ ...PRIVACY, remembered: [...PRIVACY.remembered!, ...remembered] }, locale);
+export function PrivacyPage({ locale, policy: options = PRIVACY, remembered = [] }: PrivacyPageProperties) {
+  const policy = privacyPolicy({ ...options, remembered: [...(options.remembered ?? []), ...remembered] }, locale);
   return (
     <Section className={styles.page}>
       <Eyebrow>{translate(PRIVACY_PAGE.eyebrow, locale)}</Eyebrow>

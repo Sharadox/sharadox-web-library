@@ -57,3 +57,33 @@ export const STYLE = {
   system: { en: "System", pt: "Sistema" },
   names: { black: "Black", white: "White" } as Record<string, string>,
 } as const;
+
+/**
+ * Sharadox's color styles with a corner style group beside them (square, rounded, circle), for the sites of the
+ * family whose brand comes in those corners (micaelpires.com): the choice goes to `<html data-style-corner>`, its
+ * radius to `--corner-radius`, and `CornerSwitch` picks it. Rounded at first; remembered under "style-corner".
+ */
+export const CORNER_STYLES = defineStyles({
+  groups: [
+    STYLES.groups[0]!,
+    {
+      name: "corner",
+      defaultChoice: "rounded",
+      options: [
+        { name: "square", palette: { "corner-radius": "0px" } },
+        { name: "rounded", palette: { "corner-radius": "12px" } },
+        { name: "circle", palette: { "corner-radius": "999px" } },
+      ],
+    },
+  ],
+});
+
+/** Names shown in the corner switch. */
+export const CORNER = {
+  label: { en: "Corners", pt: "Cantos" },
+  names: {
+    square: { en: "Square", pt: "Quadrado" },
+    rounded: { en: "Rounded", pt: "Redondo" },
+    circle: { en: "Circle", pt: "Círculo" },
+  } as Record<string, { en: string; pt: string }>,
+} as const;

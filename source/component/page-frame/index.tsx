@@ -9,21 +9,21 @@ import type { PageFrameProperties } from "@sharadox/sharadox-web-library/compone
  * Everything around a page of the Sharadox site, the same on every page: the navigation, the page's content in
  * `<main>` and the footer, with the site-wide behavior around them (endless animations rest while their section is off
  * screen). Page-specific pieces go in `before`, `aside` and
- * `after`.
+ * `after`; another site of the family sets its bar and footer with `navigation` and `footer`.
  *
  * @example
  * <PageFrame locale={locale} path={PRIVACY_PATH}><PrivacyPage locale={locale} /></PageFrame>
  */
-export function PageFrame({ locale, path, before, aside, after, children }: PageFrameProperties) {
+export function PageFrame({ locale, path, navigation, footer, before, aside, after, children }: PageFrameProperties) {
   return (
     <>
       <Cursor />
       {before}
-      <Navigation locale={locale} path={path} />
+      <Navigation {...navigation} locale={locale} path={path} />
       {aside}
       <main>{children}</main>
       <OffscreenLoops />
-      <Footer locale={locale} path={path} />
+      <Footer {...footer} locale={locale} path={path} />
       {after}
       <Consent locale={locale} />
     </>

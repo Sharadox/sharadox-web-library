@@ -1,0 +1,8 @@
+@use "style/object" as *;
+
+.switch {
+  @include style-switch;
+}
+.icon {
+  @include style-switch-icon;
+}

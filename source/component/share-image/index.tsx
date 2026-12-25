@@ -34,7 +34,8 @@ const NO_BREAK_SPACE = " ";
  * corner (`asset/share-card-background`, drawn by `share-card-background:build`); on the left, the logotype (or a
  * product's lockup, or the lockup of the main section the page's `path` is in: "[icon] Sharadox / Portfolio"), then the slogan in the hero's lines (the last one fading) on the home page, or the page's title
  * (balanced, up to three lines) and its description (in the middleground, up to three lines, ending at a word), and the
- * site's address in Geist Mono. Lines are broken here (`lines`), so satori draws even gaps between words.
+ * site's address in Geist Mono. Another site of the family gives its own `logo` and home `headline`, and may leave
+ * the globe out (`background: false`, plain black). Lines are broken here (`lines`), so satori draws even gaps between words.
  *
  * @example
  * renderShareImage({ locale: "en", width: 1200, height: 630, title: "Button", product: "design", site: "design.sharadox.com" });
@@ -48,6 +49,9 @@ export async function renderShareImage({
   path = "",
   product = mainSection(path),
   site = "sharadox.com",
+  logo: ownLogo,
+  headline,
+  background: atlas = true,
 }: ShareImageOptions) {
   const [regular, semiBold, monospace, background] = await Promise.all([
     readFile(FILES.regular),
@@ -55,13 +59,14 @@ export async function renderShareImage({
     readFile(FILES.monospace),
     readFile(FILES.background),
   ]);
-  const logo = shareCardLogo(36, product);
-  const slogan = SLOGAN_LINES[locale].map((line) => line.replaceAll(" ", NO_BREAK_SPACE));
+  const logo = ownLogo ?? shareCardLogo(36, product);
+  const homeLines = headline ?? SLOGAN_LINES[locale];
+  const slogan = homeLines.map((line) => line.replaceAll(" ", NO_BREAK_SPACE));
   const size = title
     ? title.length > 20
       ? 56
       : 84
-    : fittedSize(SLOGAN_LINES[locale], { size: 80, weight: 600, tracking: TRACKING, width: TEXT_WIDTH });
+    : fittedSize(homeLines, { size: 80, weight: 600, tracking: TRACKING, width: TEXT_WIDTH });
   const letterSpacing = TRACKING * size;
   const heading = title
     ? lines(title, { size, weight: 600, letterSpacing, width: TEXT_WIDTH, most: 3, balance: true })
@@ -80,13 +85,15 @@ export async function renderShareImage({
         fontFamily: "Geist",
       }}
     >
-      <img
-        src={`data:image/png;base64,${background.toString("base64")}`}
-        width={1200}
-        height={630}
-        style={{ position: "absolute", left: 0, top: 0 }}
-        alt=""
-      />
+      {atlas && (
+        <img
+          src={`data:image/png;base64,${background.toString("base64")}`}
+          width={1200}
+          height={630}
+          style={{ position: "absolute", left: 0, top: 0 }}
+          alt=""
+        />
+      )}
       <div
         style={{
           position: "absolute",

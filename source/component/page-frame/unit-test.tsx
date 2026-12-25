@@ -4,10 +4,18 @@ import { afterEach, expect, test, vi } from "vitest";
 
 vi.mock("@sharadox/pointer-web-library/cursor", () => ({ Cursor: () => <i data-testid="cursor" /> }));
 vi.mock("@sharadox/sharadox-web-library/component/navigation", () => ({
-  Navigation: ({ path }: { path?: string }) => <nav data-testid="navigation">{path ?? "home"}</nav>,
+  Navigation: ({ path, links }: { path?: string; links?: unknown[] }) => (
+    <nav data-testid="navigation" data-links={links?.length}>
+      {path ?? "home"}
+    </nav>
+  ),
 }));
 vi.mock("@sharadox/sharadox-web-library/component/footer", () => ({
-  Footer: ({ path }: { path?: string }) => <footer data-testid="footer">{path ?? "home"}</footer>,
+  Footer: ({ path, credit }: { path?: string; credit?: boolean }) => (
+    <footer data-testid="footer" data-credit={credit}>
+      {path ?? "home"}
+    </footer>
+  ),
 }));
 vi.mock("@sharadox/sharadox-web-library/component/consent", () => ({
   Consent: ({ locale }: { locale: string }) => <i data-testid="consent">{locale}</i>,
@@ -58,4 +66,14 @@ test("leads the home page's navigation and footer home, and leaves out empty slo
   );
   expect(container.children).toHaveLength(1 + 5);
   expect(getByTestId("navigation").textContent).toBe("home");
+});
+
+test("passes a site of the family's own navigation and footer settings on", () => {
+  const { getByTestId } = render(
+    <PageFrame locale="en" navigation={{ links: [] }} footer={{ credit: true }}>
+      <p>Page</p>
+    </PageFrame>,
+  );
+  expect(getByTestId("navigation").getAttribute("data-links")).toBe("0");
+  expect(getByTestId("footer").getAttribute("data-credit")).toBe("true");
 });

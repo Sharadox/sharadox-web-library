@@ -1,0 +1,66 @@
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, expect, test, vi } from "vitest";
+import { installBrowserEnvironment } from "@sharadox/test-web-library/browser-environment";
+import { CORNER_STYLES } from "@sharadox/sharadox-web-library/content/style";
+
+vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
+const { Footer } = await import("@sharadox/sharadox-web-library/component/footer");
+
+beforeEach(() => installBrowserEnvironment());
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+const BRAND = {
+  name: "Micael Pires",
+  logo: <a href="/en">Micael Pires</a>,
+  email: "contact@micaelpires.com",
+  founded: 2024,
+  social: [{ icon: "instagram", name: "Instagram", url: "https://instagram.com/example" }],
+  socialLabel: { en: "Micael Pires elsewhere", pt: "Micael Pires noutros lugares" },
+} as const;
+
+test("Sharadox's footer by default: its columns, its license page, and no credit line", () => {
+  render(<Footer locale="en" />);
+  expect(screen.getByRole("navigation", { name: "Services" })).toBeTruthy();
+  expect(screen.getByRole("link", { name: "License" })).toBeTruthy();
+  expect(screen.queryByRole("link", { name: /Website by/ })).toBeNull();
+  expect(screen.getByText(/Sharadox · All rights reserved\./)).toBeTruthy();
+});
+
+test("a site of the family gives its own brand, leaves the sections out, and credits Sharadox", () => {
+  const { container } = render(
+    <Footer locale="en" path="/privacy" brand={BRAND} sections={false} license={false} credit styles={CORNER_STYLES} />,
+  );
+  expect(screen.getByRole("link", { name: "Micael Pires" })).toBeTruthy();
+  // The only Sharadox link is the credit, not a logo leading home.
+  expect(screen.getAllByRole("link", { name: /Sharadox/ }).map((link) => link.getAttribute("href"))).toEqual([
+    "https://sharadox.com",
+  ]);
+  expect(screen.queryByRole("navigation", { name: "Services" })).toBeNull();
+  expect(screen.queryByRole("navigation", { name: "Studio" })).toBeNull();
+  expect(screen.queryByRole("link", { name: /Start a Project/ })).toBeNull();
+  expect(screen.queryByRole("link", { name: "License" })).toBeNull();
+  expect(screen.queryByRole("link", { name: /Review us/ })).toBeNull();
+  expect(screen.getByRole("link", { name: "contact@micaelpires.com" }).getAttribute("href")).toBe(
+    "mailto:contact@micaelpires.com",
+  );
+  expect(container.textContent).toMatch(/© 2024–\d{4} Micael Pires · All rights reserved\./);
+  const social = within(screen.getByRole("navigation", { name: "Micael Pires elsewhere" })).getAllByRole("link");
+  expect(social.map((link) => link.getAttribute("href"))).toEqual(["https://instagram.com/example"]);
+  expect(screen.getByRole("radiogroup", { name: "Corners" })).toBeTruthy();
+  const credit = container.querySelector('a[href="https://sharadox.com"]')!;
+  expect(credit.getAttribute("target")).toBe("_blank");
+  expect(credit.closest("p")!.textContent).toContain("Website by");
+  // The legal links stay: privacy, cookie preferences, the complaints book.
+  expect(screen.getByRole("link", { name: "Privacy Policy" }).getAttribute("aria-current")).toBe("page");
+  expect(screen.getByRole("link", { name: /^Livro de Reclamações/ })).toBeTruthy();
+});
+
+test("in Portuguese, without a slogan, social profiles or a review form", () => {
+  const { container } = render(<Footer locale="pt" brand={{ ...BRAND, social: undefined }} sections={false} credit />);
+  expect(container.querySelector("p")!.textContent).not.toMatch(/Tecnologias/);
+  expect(screen.queryByRole("navigation", { name: "Micael Pires noutros lugares" })).toBeNull();
+  expect(container.querySelector('a[href="https://sharadox.com"]')!.closest("p")!.textContent).toContain("Website por");
+});
