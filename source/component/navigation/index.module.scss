@@ -40,6 +40,10 @@
 .links {
   display: flex;
   gap: 28px;
+  /* With the account in the bar, the links sit closer until 1600px, so Portuguese's longer words still fit. */
+  @media (width < 1600px) {
+    gap: 20px;
+  }
   /* Next to the wordmark; the switches and button stay on the right. */
   margin: 0 auto 0 28px;
   font-size: 14px;
@@ -67,7 +71,7 @@
       transform-origin: left;
     }
   }
-  @include below(1200px) {
+  @include below(1320px) {
     display: none;
   }
 }
@@ -76,8 +80,8 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  /* With the account beside them, the bar's buttons sit a little closer until 1440px, so every link still fits. */
-  @media (width < 1440px) {
+  /* With the account beside them, the bar's buttons sit a little closer until 1600px, so every link still fits. */
+  @media (width < 1600px) {
     gap: 8px;
   }
   @include below(520px) {
@@ -113,7 +117,7 @@
   &[aria-expanded="true"] span:last-child {
     transform: translateY(-3.7px) rotate(-45deg);
   }
-  @include below(1200px) {
+  @include below(1320px) {
     display: flex;
   }
 }
@@ -156,7 +160,7 @@
       color: var(--foreground-3);
     }
   }
-  @media (min-width: 1201px) {
+  @media (min-width: 1321px) {
     display: none;
   }
 }
@@ -168,16 +172,18 @@
   gap: 16px;
   margin-top: 26px;
 }
+/* Below 720px the style and language switches move into the menu, leaving the bar room for the logo (a product's
+   lockup too), the account and the menu button. */
 .menuStyle,
 .menuLanguage {
   display: none !important;
-  @include below(400px) {
+  @include below(720px) {
     display: flex !important;
   }
 }
 .style,
 .language {
-  @include below(400px) {
+  @include below(720px) {
     display: none !important;
   }
 }

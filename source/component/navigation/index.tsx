@@ -22,13 +22,13 @@ import { useScrolledPast } from "@sharadox/scroll-web-library/scrolled-past";
 const MotionSectionLink = motion.create(SectionLink);
 
 /** Where the bar has room for every link; below it they move into the menu (keep in step with the styles). */
-const WIDE = "(min-width: 1201px)";
+const WIDE = "(min-width: 1321px)";
 
 /**
  * Fixed top bar that frosts once the page scrolls, with the logo (a main section's lockup on its pages, "[icon]
  * Sharadox / Portfolio": `mainSection`, or the product's on its own site, as two links), the style and language switches,
- * and the account (the Sign In button before the call to start a project, the bell and the Avatar after it). Below 1200px the links
- * open in a menu under the bar, in the bar's frosted background; it scrolls when it doesn't fit (a phone held
+ * and the account (the Sign In button before the call to start a project, the bell and the Avatar after it). Below 1320px the links
+ * open in a menu under the bar (below 720px the style and language switches too), in the bar's frosted background; it scrolls when it doesn't fit (a phone held
  * sideways), and any tap on a link or button in the bar or menu closes it (`useMenu`). The menu sits beside the bar, not in it: the bar's blur would otherwise make the menu the bar's size.
  */
 export function Navigation({ locale, path = "", mainSite, product, account }: NavigationProperties) {
@@ -124,7 +124,7 @@ export function Navigation({ locale, path = "", mainSite, product, account }: Na
               <Button href={contact} arrow>
                 {translate(ACTION.startProject, locale)}
               </Button>
-              {/* On the smallest phones the style and language switches leave the bar, to keep room for the account and
+              {/* Below 720px the style and language switches leave the bar, to keep room for the account and
                   the menu button. */}
               <StyleSwitch locale={locale} className={styles.menuStyle} />
               <LanguageSwitch locale={locale} path={path} className={styles.menuLanguage} />

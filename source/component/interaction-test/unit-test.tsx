@@ -332,7 +332,7 @@ describe("Navigation on a product's own site", () => {
     expect(screen.getByTestId("avatar")).toBeTruthy();
   });
 
-  test("on the smallest phones the language switch leaves the bar for the menu, as the style switch does", () => {
+  test("below 720px the language switch leaves the bar for the menu, as the style switch does", () => {
     render(<Navigation locale="en" path="/license" />);
     const inBar = document.querySelector("header")!.querySelector('[role="group"][aria-label="Language"]')!;
     expect(inBar.className).toContain("language");
