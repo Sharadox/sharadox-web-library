@@ -1,11 +1,12 @@
 import { defineStyles } from "@sharadox/style-web-library/definition";
 
-/** Black: the Sharadox dark style. White is its exact inverse. */
+/** Black: the Sharadox dark style. White is its inverse, except where text must keep WCAG AA contrast (4.5:1) on
+ * every ground (foreground-3). */
 const BLACK = {
   background: "#000000",
   foreground: "#ffffff",
   "foreground-2": "#a1a1a1",
-  "foreground-3": "#6b6b6b",
+  "foreground-3": "#7d7d7d",
   line: "rgba(255, 255, 255, 0.09)",
   "line-2": "rgba(255, 255, 255, 0.16)",
   card: "#0a0a0a",
@@ -18,7 +19,7 @@ const WHITE = {
   background: "#ffffff",
   foreground: "#000000",
   "foreground-2": "#5e5e5e",
-  "foreground-3": "#949494",
+  "foreground-3": "#6b6b6b",
   line: "rgba(0, 0, 0, 0.09)",
   "line-2": "rgba(0, 0, 0, 0.16)",
   card: "#f5f5f5",
