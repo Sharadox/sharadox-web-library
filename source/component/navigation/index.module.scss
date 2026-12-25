@@ -168,13 +168,15 @@
   gap: 16px;
   margin-top: 26px;
 }
-.menuStyle {
+.menuStyle,
+.menuLanguage {
   display: none !important;
   @include below(400px) {
     display: flex !important;
   }
 }
-.style {
+.style,
+.language {
   @include below(400px) {
     display: none !important;
   }

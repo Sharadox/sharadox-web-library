@@ -104,7 +104,9 @@ describe("Navigation menu", () => {
     expect(document.documentElement.style.overflow).toBe("hidden");
     const menu = document.getElementById("menu")!;
     expect(menu.hasAttribute("data-lenis-prevent")).toBe(true);
-    const names = [...menu.querySelectorAll("a")].map((link) => link.textContent);
+    const names = [...menu.querySelectorAll("a")]
+      .filter((link) => !link.closest('[role="group"]'))
+      .map((link) => link.textContent);
     expect(names).toEqual([
       "01About",
       "02Services",
@@ -328,6 +330,19 @@ describe("Navigation on a product's own site", () => {
     expect(end.indexOf("signed-in")).toBeGreaterThan(end.indexOf("Start a Project"));
     expect(screen.getByRole("link", { name: "Sign In" })).toBeTruthy();
     expect(screen.getByTestId("avatar")).toBeTruthy();
+  });
+
+  test("on the smallest phones the language switch leaves the bar for the menu, as the style switch does", () => {
+    render(<Navigation locale="en" path="/license" />);
+    const inBar = document.querySelector("header")!.querySelector('[role="group"][aria-label="Language"]')!;
+    expect(inBar.className).toContain("language");
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    const inMenu = document.getElementById("menu")!.querySelector('[role="group"][aria-label="Language"]')!;
+    expect(inMenu.className).toContain("menuLanguage");
+    expect([...inMenu.querySelectorAll("a")].map((link) => link.getAttribute("href"))).toEqual([
+      "/en/license",
+      "/pt/license",
+    ]);
   });
 
   test("without the account's slots the bar has nothing of the account", () => {

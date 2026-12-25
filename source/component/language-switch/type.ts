@@ -7,4 +7,6 @@ export interface LanguageSwitchProperties {
    * the home page, and the language links keep the visitor on this page.
    */
   path?: string;
+  /** A class for the switch's box, for the place it sits in (the bar, or the phone menu). */
+  className?: string;
 }

@@ -63,7 +63,7 @@ export function Navigation({ locale, path = "", mainSite, product, account }: Na
           </nav>
           <div className={styles.end}>
             <StyleSwitch locale={locale} className={styles.style} />
-            <LanguageSwitch locale={locale} path={path} />
+            <LanguageSwitch locale={locale} path={path} className={styles.language} />
             {account && (
               <div className={styles.account} data-account="signed-out">
                 {account.signedOut}
@@ -124,8 +124,10 @@ export function Navigation({ locale, path = "", mainSite, product, account }: Na
               <Button href={contact} arrow>
                 {translate(ACTION.startProject, locale)}
               </Button>
-              {/* On the smallest phones the style switch leaves the bar, to keep room for the menu button. */}
+              {/* On the smallest phones the style and language switches leave the bar, to keep room for the account and
+                  the menu button. */}
               <StyleSwitch locale={locale} className={styles.menuStyle} />
+              <LanguageSwitch locale={locale} path={path} className={styles.menuLanguage} />
             </motion.div>
           </motion.nav>
         )}
