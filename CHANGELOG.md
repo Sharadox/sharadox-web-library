@@ -4,7 +4,7 @@ What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
 ## 0.60.0
 
-The Sharadox Account on every page: the bar's Sign In button or bell and Avatar, read from account.sharadox.com on the same branch, and the footer's Account link; the account site's frame (mainSite, product lockup as two links, ApplicationFrame, interface theme, Rules); privacy policy and cookie panel cover accounts. To fit the account, the bar's links open in the menu below 1320px (was 1200px) and sit closer below 1600px, and the style and language switches join the menu below 720px; the footer's legal links stand one to a row below 440px.
+The Sharadox Account on every page: the bar's Sign In button or bell and Avatar, read from account.sharadox.com on the same branch, and the footer's Account link; the account site's frame (mainSite, product lockup as two links, ApplicationFrame, interface theme, Rules); privacy policy and cookie panel cover accounts. To fit the account, the bar's links open in the menu below 1320px (was 1200px) and sit 20px apart (was 28px), the style and language switches join the menu below 720px, the Sign In button shows its icon alone (its words its name), and signed in the bell and Avatar take Start a Project's place; the footer's legal links stand one to a row below 440px.
 
 ## 0.59.0
 

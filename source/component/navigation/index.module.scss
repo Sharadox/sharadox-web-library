@@ -39,11 +39,8 @@
 }
 .links {
   display: flex;
-  gap: 28px;
-  /* With the account in the bar, the links sit closer until 1600px, so Portuguese's longer words still fit. */
-  @media (width < 1600px) {
-    gap: 20px;
-  }
+  /* 20px apart (28px before the account joined the bar), so Portuguese's longer words still fit beside it. */
+  gap: 20px;
   /* Next to the wordmark; the switches and button stay on the right. */
   margin: 0 auto 0 28px;
   font-size: 14px;
@@ -79,11 +76,7 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 10px;
-  /* With the account beside them, the bar's buttons sit a little closer until 1600px, so every link still fits. */
-  @media (width < 1600px) {
-    gap: 8px;
-  }
+  gap: 8px;
   @include below(520px) {
     gap: 6px;
     .callToAction {
@@ -202,21 +195,24 @@
   }
 }
 
-/* Below 1440px the bar has no room for the Sign In button's words beside every link and Start a Project: it keeps
-   its icon, a round button of the bar's height, and its name for assistive technology (the label is its only span). */
+/* The bar has no room for the Sign In button's words beside every link and Start a Project: it keeps its icon, a
+   round button of the bar's height, and its name for assistive technology (the label is its only span). */
 .account[data-account="signed-out"] {
-  @media (width < 1440px) {
-    a {
-      width: 36px;
-      padding: 0;
-    }
-    a > span {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip-path: inset(50%);
-      white-space: nowrap;
-    }
+  a {
+    width: 36px;
+    padding: 0;
   }
+  a > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* Signed in, the bell and the Avatar take Start a Project's place in the bar (it stays in the menu and on the home
+   page), so the bar keeps inside its frame in both languages. */
+.end:has(.account[data-account="signed-in"]:not(:empty)) .callToAction {
+  display: none;
 }
