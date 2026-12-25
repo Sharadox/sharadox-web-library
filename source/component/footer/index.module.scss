@@ -226,3 +226,12 @@
     border-color 0.3s,
     transform 0.4s $ease;
 }
+/* A site of the family without the home page's sections: the brand and the settings side by side. */
+.compact {
+  grid-template-columns: 1fr 1fr;
+}
+/* The credit line, under the legal links. */
+.credit {
+  font-size: 13px;
+  color: var(--foreground-3);
+}

@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.60.0
+
+Sites of the family (micaelpires.com) get Sharadox's bar and footer with their own identity: PageFrame's navigation and footer settings (logo, links, action, styles; brand, sections, license, credit), the Website by Sharadox credit line, the corner styles (CORNER_STYLES) and CornerSwitch, and PrivacyPage's policy. sharadox.com's defaults are unchanged.
+
 ## 0.59.0
 
 One logo for every Sharadox site: component/logo Logo({ product?, compact? }), 28px high (sharadox.com's size; the design site uses it too, so they cannot drift). Main sections: a page whose first path segment is a section the brand draws (mainSection(path), "/portfolio/…") carries its lockup "[icon] Sharadox / Portfolio" in the bar ("[icon] / Portfolio" below 1280px, the link named "Sharadox Portfolio") and on its share card (renderShareImage reads the page's path). Wordmark takes product. sharadox-brand-web-library 0.4.
