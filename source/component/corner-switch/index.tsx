@@ -3,7 +3,7 @@ import { classNames } from "@sharadox/web-library/class-name";
 import { useStyle } from "@sharadox/style-web-library/use-style";
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import { CORNER } from "@sharadox/sharadox-web-library/content/style";
-import switchStyles from "@sharadox/sharadox-web-library/component/style-switch/index.module.scss";
+import switchStyles from "./index.module.scss";
 import type { CornerSwitchProperties } from "@sharadox/sharadox-web-library/component/corner-switch/type";
 
 const ICON: Record<string, React.ReactNode> = {
