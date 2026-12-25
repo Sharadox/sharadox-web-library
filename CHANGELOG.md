@@ -4,7 +4,7 @@ What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
 ## 0.60.0
 
-Sites of the family (micaelpires.com) get Sharadox's bar and footer with their own identity: PageFrame's navigation and footer settings (logo, links, action, styles; brand, sections, license, credit), the Website by Sharadox credit line, the corner styles (CORNER_STYLES) and CornerSwitch, PrivacyPage's policy, and renderShareImage's logo, headline and background. sharadox.com's defaults are unchanged.
+Sites of the family (micaelpires.com) get Sharadox's bar and footer with their own identity: PageFrame's navigation and footer settings (logo, links, action, styles; brand, sections, license, credit), the Website by Sharadox credit line, the corner styles (CORNER_STYLES) and CornerSwitch, PrivacyPage's policy, renderShareImage's logo, headline and background, and the base stylesheet as a Sass mixin (style/base). sharadox.com's defaults are unchanged.
 
 ## 0.59.0
 
