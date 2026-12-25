@@ -15,6 +15,7 @@ import { ComplaintsBookLink } from "@sharadox/legal-web-library/complaints-book-
 import { DisputeNotice } from "@sharadox/legal-web-library/dispute-notice";
 import { DISPUTE_RESOLUTION_CENTERS } from "@sharadox/legal-web-library/dispute-resolution";
 import { ACTION } from "@sharadox/sharadox-web-library/content/action";
+import { ACCOUNT } from "@sharadox/sharadox-web-library/content/account";
 import { FOOTER } from "@sharadox/sharadox-web-library/content/footer";
 import { PRIVACY_PAGE } from "@sharadox/sharadox-web-library/content/privacy";
 import { LICENSE } from "@sharadox/sharadox-web-library/content/license";
@@ -34,10 +35,13 @@ import { consentLabel } from "@sharadox/consent-web-library/consent-copy";
  * The footer, in the grid frame. Four columns: the brand (slogan, email and Start a Project), the services, the
  * studio's sections, and the language and style with the way back up under them. Then everything legal in a centered
  * row of its own: the copyright, the consumer dispute notice, and the links (license, privacy, cookie preferences,
- * Portugal's complaints book).
+ * Portugal's complaints book, and Account Settings when the site has the account). On a product's own site
+ * (`mainSite`), sharadox.com's sections and pages lead there on the same branch, and the logo is the product's lockup.
  */
-export function Footer({ locale, path = "" }: FooterProperties) {
-  const home = path ? `/${locale}` : "";
+export function Footer({ locale, path = "", mainSite, product, account }: FooterProperties) {
+  // On a product's own site, sharadox.com's sections and pages, on the same branch.
+  const site = mainSite ?? "";
+  const home = mainSite ? `${mainSite}/${locale}` : path ? `/${locale}` : "";
   const studio = [
     SECTION.about,
     SECTION.capabilities,
@@ -52,7 +56,11 @@ export function Footer({ locale, path = "" }: FooterProperties) {
       <Cross corner="top-right" />
       <div className={styles.columns}>
         <div className={styles.brand}>
-          <Wordmark href={`/${locale}`} />
+          <Wordmark
+            href={`/${locale}`}
+            home={mainSite && `${mainSite}/${locale}`}
+            product={mainSite ? product : undefined}
+          />
           <p className={styles.slogan}>{translate(SLOGAN, locale)}</p>
           <a href={`mailto:${SITE.email}`} {...newTab(`mailto:${SITE.email}`)} className={styles.email}>
             {SITE.email}
@@ -105,12 +113,19 @@ export function Footer({ locale, path = "" }: FooterProperties) {
           <DisputeNotice center={DISPUTE_RESOLUTION_CENTERS.algarve} locale={locale} />
         </p>
         <nav aria-label={translate(FOOTER.legal, locale)} className={styles.links}>
-          <Link href={`/${locale}${LICENSE.path}`} aria-current={path === LICENSE.path ? "page" : undefined}>
+          <Link
+            href={`${site}/${locale}${LICENSE.path}`}
+            aria-current={!mainSite && path === LICENSE.path ? "page" : undefined}
+          >
             {translate(LICENSE.title, locale)}
           </Link>
-          <Link href={`/${locale}${PRIVACY_PAGE.path}`} aria-current={path === PRIVACY_PAGE.path ? "page" : undefined}>
+          <Link
+            href={`${site}/${locale}${PRIVACY_PAGE.path}`}
+            aria-current={!mainSite && path === PRIVACY_PAGE.path ? "page" : undefined}
+          >
             {translate(PRIVACY_PAGE.title, locale)}
           </Link>
+          {account && <Link href={account}>{translate(ACCOUNT.account, locale)}</Link>}
           <PreferencesLink label={consentLabel("preferences", locale)} />
           <ComplaintsBookLink locale={locale} />
           <a href={GOOGLE_REVIEW} {...newTab(GOOGLE_REVIEW)}>

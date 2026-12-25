@@ -175,3 +175,13 @@
     display: none !important;
   }
 }
+
+/* The account's two places in the bar: each a box of its own, centered with the buttons beside it. */
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  &:empty {
+    display: none;
+  }
+}

@@ -13,10 +13,10 @@ import type { SiteMetadataOptions } from "@sharadox/sharadox-web-library/utility
  * export const generateMetadata = async ({ params }) =>
  *   siteMetadata({ locale: (await params).locale, path: PRIVACY_PATH, title: "Privacy Policy", description: "…" });
  */
-export function siteMetadata({ locale, path, title, description }: SiteMetadataOptions): Metadata {
+export function siteMetadata({ locale, url = SITE.url, path, title, description }: SiteMetadataOptions): Metadata {
   return pageMetadata({
     name: SITE.name,
-    url: SITE.url,
+    url,
     locales: LOCALES,
     locale,
     path,

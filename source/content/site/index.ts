@@ -7,6 +7,8 @@ export const FOUNDED = 2026;
 export const SITE = {
   name: "Sharadox",
   url: "https://sharadox.com",
+  /** The Sharadox Account's own site (one sign-in for every sharadox.com site), in production. */
+  accountUrl: "https://account.sharadox.com",
   email: "contact@sharadox.com",
   description: {
     en: "Sharadox is a brand studio: branding, websites, platforms, online stores, hosting, professional email, Android, iOS and web apps, printing, merchandise and marketing campaigns, made simple. Based in the Algarve, Portugal, working worldwide.",

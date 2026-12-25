@@ -3,11 +3,25 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
 vi.mock("@sharadox/pointer-web-library/cursor", () => ({ Cursor: () => <i data-testid="cursor" /> }));
+interface Seen {
+  path?: string;
+  mainSite?: string;
+  product?: string;
+  account?: unknown;
+}
+const navigation: Seen[] = [];
+const footer: Seen[] = [];
 vi.mock("@sharadox/sharadox-web-library/component/navigation", () => ({
-  Navigation: ({ path }: { path?: string }) => <nav data-testid="navigation">{path ?? "home"}</nav>,
+  Navigation: (properties: Seen) => {
+    navigation.push(properties);
+    return <nav data-testid="navigation">{properties.path ?? "home"}</nav>;
+  },
 }));
 vi.mock("@sharadox/sharadox-web-library/component/footer", () => ({
-  Footer: ({ path }: { path?: string }) => <footer data-testid="footer">{path ?? "home"}</footer>,
+  Footer: (properties: Seen) => {
+    footer.push(properties);
+    return <footer data-testid="footer">{properties.path ?? "home"}</footer>;
+  },
 }));
 vi.mock("@sharadox/sharadox-web-library/component/consent", () => ({
   Consent: ({ locale }: { locale: string }) => <i data-testid="consent">{locale}</i>,
@@ -58,4 +72,43 @@ test("leads the home page's navigation and footer home, and leaves out empty slo
   );
   expect(container.children).toHaveLength(1 + 5);
   expect(getByTestId("navigation").textContent).toBe("home");
+});
+
+test("reads the account from the account site on the same branch by default, its Account Settings in the footer", () => {
+  vi.stubEnv("VERCEL_ENV", "preview");
+  vi.stubEnv("VERCEL_GIT_COMMIT_REF", "development");
+  navigation.length = 0;
+  footer.length = 0;
+  render(
+    <PageFrame locale="pt">
+      <p>Início</p>
+    </PageFrame>,
+  );
+  const account = navigation[0]!.account as { href: string; signedOut: unknown; signedIn: unknown };
+  expect(account.href).toBe("https://development.account.sharadox.com/pt");
+  expect(footer[0]!.account).toBe("https://development.account.sharadox.com/pt");
+  vi.unstubAllEnvs();
+});
+
+test("a product's own site passes its account, sharadox.com's address and its lockup to the bar and the footer", () => {
+  navigation.length = 0;
+  footer.length = 0;
+  const account = { href: "/en", signedOut: <i />, signedIn: <i /> };
+  render(
+    <PageFrame locale="en" path="/rules" mainSite="https://sharadox.com" product="account" account={account}>
+      <p>Rules</p>
+    </PageFrame>,
+  );
+  expect(navigation[0]).toMatchObject({
+    path: "/rules",
+    mainSite: "https://sharadox.com",
+    product: "account",
+    account,
+  });
+  expect(footer[0]).toMatchObject({
+    path: "/rules",
+    mainSite: "https://sharadox.com",
+    product: "account",
+    account: "/en",
+  });
 });

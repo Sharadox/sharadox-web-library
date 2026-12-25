@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.60.0
+
+The Sharadox Account on every page: the bar's Sign In button or bell and Avatar, read from account.sharadox.com on the same branch, and the footer's Account link; the account site's frame (mainSite, product lockup as two links, ApplicationFrame, interface theme, Rules); privacy policy and cookie panel cover accounts.
+
 ## 0.59.0
 
 One logo for every Sharadox site: component/logo Logo({ product?, compact? }), 28px high (sharadox.com's size; the design site uses it too, so they cannot drift). Main sections: a page whose first path segment is a section the brand draws (mainSection(path), "/portfolio/…") carries its lockup "[icon] Sharadox / Portfolio" in the bar ("[icon] / Portfolio" below 1280px, the link named "Sharadox Portfolio") and on its share card (renderShareImage reads the page's path). Wordmark takes product. sharadox-brand-web-library 0.4.

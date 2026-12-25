@@ -290,3 +290,48 @@ describe("Navigation logo", () => {
     }
   });
 });
+
+describe("Navigation on a product's own site", () => {
+  test("leads its sections and Start a Project to sharadox.com on the same branch, and shows the product's lockup as two links", () => {
+    render(
+      <Navigation
+        locale="pt"
+        path="/rules"
+        mainSite="https://development.sharadox.com"
+        product="account"
+        account={{ signedOut: <a href="/pt/authentication">Entrar</a>, signedIn: <i data-testid="avatar" /> }}
+      />,
+    );
+    const header = document.querySelector("header")!;
+    expect(screen.getByRole("link", { name: "Sharadox" }).getAttribute("href")).toBe(
+      "https://development.sharadox.com/pt",
+    );
+    expect(screen.getByRole("link", { name: "Sharadox Account" }).getAttribute("href")).toBe("/pt");
+    const sections = [...header.querySelectorAll("nav a")].map((link) => link.getAttribute("href"));
+    expect(sections[0]).toBe("https://development.sharadox.com/pt#about");
+    expect(screen.getByRole("link", { name: "Iniciar Projeto" }).getAttribute("href")).toBe(
+      "https://development.sharadox.com/pt#contact",
+    );
+  });
+
+  test("puts the Sign In button before the call to start a project, and the Avatar after it", () => {
+    render(
+      <Navigation
+        locale="en"
+        account={{ signedOut: <a href="/en/authentication">Sign In</a>, signedIn: <i data-testid="avatar" /> }}
+      />,
+    );
+    const end = [...document.querySelector("header [data-account]")!.parentElement!.children].map(
+      (element) => element.getAttribute("data-account") ?? element.textContent,
+    );
+    expect(end.indexOf("signed-out")).toBeLessThan(end.indexOf("Start a Project"));
+    expect(end.indexOf("signed-in")).toBeGreaterThan(end.indexOf("Start a Project"));
+    expect(screen.getByRole("link", { name: "Sign In" })).toBeTruthy();
+    expect(screen.getByTestId("avatar")).toBeTruthy();
+  });
+
+  test("without the account's slots the bar has nothing of the account", () => {
+    render(<Navigation locale="en" />);
+    expect(document.querySelector("header [data-account]")).toBeNull();
+  });
+});

@@ -26,12 +26,14 @@ const WIDE = "(min-width: 1201px)";
 
 /**
  * Fixed top bar that frosts once the page scrolls, with the logo (a main section's lockup on its pages, "[icon]
- * Sharadox / Portfolio": `mainSection`) and the style and language switches. Below 1200px the links
+ * Sharadox / Portfolio": `mainSection`, or the product's on its own site, as two links), the style and language switches,
+ * and the account (the Sign In button before the call to start a project, the bell and the Avatar after it). Below 1200px the links
  * open in a menu under the bar, in the bar's frosted background; it scrolls when it doesn't fit (a phone held
  * sideways), and any tap on a link or button in the bar or menu closes it (`useMenu`). The menu sits beside the bar, not in it: the bar's blur would otherwise make the menu the bar's size.
  */
-export function Navigation({ locale, path = "" }: NavigationProperties) {
-  const home = path ? `/${locale}` : "";
+export function Navigation({ locale, path = "", mainSite, product, account }: NavigationProperties) {
+  // On a product's own site the sections are sharadox.com's, on the same branch.
+  const home = mainSite ? `${mainSite}/${locale}` : path ? `/${locale}` : "";
   const scrolled = useScrolledPast(24);
   const menu = useMenu({ wide: WIDE });
   const links = NAVIGATION.links.map((section) => ({
@@ -46,7 +48,12 @@ export function Navigation({ locale, path = "" }: NavigationProperties) {
         {...menu.closer}
       >
         <div className={styles.inner}>
-          <Wordmark href={`/${locale}`} compact product={mainSection(path)} />
+          <Wordmark
+            href={`/${locale}`}
+            home={mainSite && `${mainSite}/${locale}`}
+            compact
+            product={product ?? mainSection(path)}
+          />
           <nav className={styles.links} aria-label={translate(NAVIGATION.main, locale)}>
             {links.map((link) => (
               <SectionLink key={link.href} href={link.href}>
@@ -57,9 +64,19 @@ export function Navigation({ locale, path = "" }: NavigationProperties) {
           <div className={styles.end}>
             <StyleSwitch locale={locale} className={styles.style} />
             <LanguageSwitch locale={locale} path={path} />
+            {account && (
+              <div className={styles.account} data-account="signed-out">
+                {account.signedOut}
+              </div>
+            )}
             <Button href={contact} size="small" className={styles.callToAction}>
               {translate(ACTION.startProject, locale)}
             </Button>
+            {account && (
+              <div className={styles.account} data-account="signed-in">
+                {account.signedIn}
+              </div>
+            )}
             <button
               type="button"
               className={styles.toggle}

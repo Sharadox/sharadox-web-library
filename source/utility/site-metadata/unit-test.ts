@@ -24,3 +24,15 @@ test("bases a preview's addresses on its branch's own domain, never a vercel.app
   expect(String(metadata.metadataBase)).toBe(`${SITE.url.replace("://", "://development.")}/`);
   vi.unstubAllEnvs();
 });
+
+test("an application of Sharadox (the account site) gives its own address", () => {
+  const metadata = siteMetadata({
+    locale: "en",
+    url: SITE.accountUrl,
+    path: "/rules",
+    title: "Rules",
+    description: "The Rules.",
+  });
+  expect(String(metadata.metadataBase)).toBe("https://account.sharadox.com/");
+  expect(String(metadata.alternates?.canonical)).toContain("/en/rules");
+});
