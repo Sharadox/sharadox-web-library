@@ -49,10 +49,16 @@ export function Navigation({
     name: translate(section, locale),
   }));
   const contact = `${home}#${SECTION.contact.id}`;
+  const twoSwitches = configuration.groups.some((group) => group.name === "corner");
   return (
     <>
       <header
-        className={classNames(styles.navigation, scrolled && styles.scrolled, menu.open && styles.open)}
+        className={classNames(
+          styles.navigation,
+          scrolled && styles.scrolled,
+          menu.open && styles.open,
+          twoSwitches && styles["two-switches"],
+        )}
         {...menu.closer}
       >
         <div className={styles.inner}>

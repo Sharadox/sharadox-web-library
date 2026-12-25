@@ -20,6 +20,7 @@ test("Sharadox's bar by default: its logo, its section links and Start a Project
   expect(within(bar).getByRole("link", { name: "Portfolio" })).toBeTruthy();
   expect(within(bar).getByRole("link", { name: /Start a Project/ })).toBeTruthy();
   expect(within(bar).queryByRole("radiogroup", { name: "Corners" })).toBeNull();
+  expect(bar.className).not.toMatch(/two-switches/);
 });
 
 test("a site of the family gives its own logo, links and action, and its styles' switches", async () => {
@@ -40,6 +41,8 @@ test("a site of the family gives its own logo, links and action, and its styles'
   expect(within(bar).queryByRole("link", { name: /Start a Project/ })).toBeNull();
   expect(within(bar).getByRole("link", { name: "Sign In" })).toBeTruthy();
   expect(within(bar).getByRole("radiogroup", { name: "Corners" })).toBeTruthy();
+  // Two switches need more room: they move into the menu at a wider width (the stylesheet's "two-switches").
+  expect(bar.className).toMatch(/two-switches/);
   // The phone menu holds the action and the switches too.
   await act(async () => screen.getByRole("button", { name: "Open menu" }).click());
   const menu = document.getElementById("menu")!;
