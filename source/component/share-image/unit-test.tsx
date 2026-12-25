@@ -114,3 +114,21 @@ test("heads a main section's pages with its lockup, from the page's path; others
   await renderShareImage({ locale: "en", width: 1200, height: 630, title: "Privacy Policy", path: "/privacy" });
   expect(svg(0)).toContain('viewBox="0 0 138.406 32"');
 });
+
+test("a site of the family gives its own logo and headline, on plain black", async () => {
+  const logo = { src: "data:image/svg+xml;base64,PHN2Zy8+", width: 200, height: 36 };
+  await renderShareImage({
+    locale: "en",
+    width: 1200,
+    height: 630,
+    logo,
+    headline: ["Micael Pires"],
+    background: false,
+    site: "micaelpires.com",
+  });
+  expect(images().filter(([, type]) => type === "png")).toHaveLength(0);
+  expect(drawn()).toContain('"src":"data:image/svg+xml;base64,PHN2Zy8+"');
+  expect(drawn()).toContain('"Micael\u00a0Pires"');
+  expect(drawn()).not.toContain("Technologies");
+  expect(drawn()).toContain("micaelpires.com");
+});
