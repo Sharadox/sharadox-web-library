@@ -64,3 +64,11 @@ test("in Portuguese, without a slogan, social profiles or a review form", () => 
   expect(screen.queryByRole("navigation", { name: "Micael Pires noutros lugares" })).toBeNull();
   expect(container.querySelector('a[href="https://sharadox.com"]')!.closest("p")!.textContent).toContain("Website por");
 });
+
+test("the dispute notice's links are underlined, so color is never the only sign of a link (WCAG 1.4.1)", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { join } = await import("node:path");
+  const sheet = await readFile(join(import.meta.dirname, "index.module.scss"), "utf8");
+  const links = sheet.match(/\.disputes \{[\s\S]*?\n {2}a \{([\s\S]*?)\n {2}\}/)![1];
+  expect(links).toMatch(/text-decoration-line: underline;/);
+});

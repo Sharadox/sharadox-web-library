@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.60.1
+
+Text reaches WCAG AA contrast in every color style (foreground-3 #7d7d7d on Black, #6b6b6b on White), and the dispute notice's links are underlined.
+
 ## 0.60.0
 
 Sites of the family (micaelpires.com) get Sharadox's bar and footer with their own identity: PageFrame's navigation and footer settings (logo, links, action, styles; brand, sections, license, credit), the Website by Sharadox credit line, the corner styles (CORNER_STYLES) and CornerSwitch, PrivacyPage's policy, renderShareImage's logo, headline and background, and the base stylesheet as a Sass mixin (style/base). sharadox.com's defaults are unchanged.
