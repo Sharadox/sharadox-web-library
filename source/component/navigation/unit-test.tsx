@@ -16,7 +16,7 @@ afterEach(() => {
 test("Sharadox's bar by default: its logo, its section links and Start a Project", () => {
   render(<Navigation locale="en" />);
   const bar = screen.getByRole("banner");
-  expect(within(bar).getByRole("link", { name: "Sharadox" })).toBeTruthy();
+  expect(within(bar).getByRole("link", { name: "Sharadox Home" })).toBeTruthy();
   expect(within(bar).getByRole("link", { name: "Portfolio" })).toBeTruthy();
   expect(within(bar).getByRole("link", { name: /Start a Project/ })).toBeTruthy();
   expect(within(bar).queryByRole("radiogroup", { name: "Corners" })).toBeNull();
@@ -36,7 +36,7 @@ test("a site of the family gives its own logo, links and action, and its styles'
   );
   const bar = screen.getByRole("banner");
   expect(within(bar).getByRole("link", { name: "Micael Pires" })).toBeTruthy();
-  expect(within(bar).queryByRole("link", { name: "Sharadox" })).toBeNull();
+  expect(within(bar).queryByRole("link", { name: "Sharadox Home" })).toBeNull();
   expect(within(bar).queryByRole("link", { name: "Portfolio" })).toBeNull();
   expect(within(bar).queryByRole("link", { name: /Start a Project/ })).toBeNull();
   expect(within(bar).getByRole("link", { name: "Sign In" })).toBeTruthy();

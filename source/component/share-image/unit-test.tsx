@@ -86,21 +86,22 @@ test("sets a short title large and leaves out a missing description", async () =
   expect(fontSizes()).not.toContain(22);
 });
 
-test("heads a product's card with its lockup and names the site it is drawn for", async () => {
+test("heads a product's card with its lockup, the product's icon in it, and names the site it is drawn for", async () => {
   await renderShareImage({
     locale: "en",
     width: 1200,
     height: 630,
-    title: "Button",
-    description: "A button, or with an address a link that looks the same.",
-    product: "design",
-    site: "design.sharadox.com",
+    title: "Folders",
+    product: "calendar",
+    site: "calendar.sharadox.com",
   });
+  // The slash in the middleground, the logo parts in white, and no Sharadox name: "[icon] / [product icon] Calendar".
   expect(svg(0)).toContain('fill="#a1a1a1"');
-  expect(drawn()).toContain('"design.sharadox.com"');
+  expect(svg(0)).not.toContain('viewBox="0 0 138.406 32"');
+  expect(drawn()).toContain('"calendar.sharadox.com"');
 });
 
-test("heads a main section's pages with its lockup, from the page's path; others with the logotype", async () => {
+test("every other card, a main section's or a site's that isn't a product, is headed with the plain logotype", async () => {
   await renderShareImage({
     locale: "en",
     width: 1200,
@@ -108,10 +109,16 @@ test("heads a main section's pages with its lockup, from the page's path; others
     title: "Luis Pires Decor",
     path: "/portfolio/house",
   });
-  expect(svg(0)).toContain('fill="#a1a1a1"');
-  expect(svg(0)).not.toContain('viewBox="0 0 138.406 32"');
+  expect(svg(0)).toContain('viewBox="0 0 138.406 32"');
   shareImage.mockClear();
-  await renderShareImage({ locale: "en", width: 1200, height: 630, title: "Privacy Policy", path: "/privacy" });
+  await renderShareImage({
+    locale: "en",
+    width: 1200,
+    height: 630,
+    title: "Profile",
+    product: "account",
+    site: "account.sharadox.com",
+  });
   expect(svg(0)).toContain('viewBox="0 0 138.406 32"');
 });
 

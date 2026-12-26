@@ -280,21 +280,27 @@ describe("ContactForm", () => {
 });
 
 describe("Navigation logo", () => {
-  test("a main section's pages carry its lockup in the bar; the others the Sharadox logotype", () => {
+  test("every page, a main section's too, carries the plain Sharadox logo, the same on phones (owner's rule, 2026-12-26)", () => {
     const { rerender } = render(<Navigation locale="en" path="/portfolio/luis-pires-decor-website-and-rebranding" />);
     const header = () => document.querySelector("header")!;
-    expect(screen.getByRole("link", { name: "Sharadox Portfolio" }).getAttribute("href")).toBe("/en");
-    expect(header().querySelector(".lockup .product")).not.toBeNull();
-    for (const path of ["", "/license", "/privacy"]) {
+    for (const path of ["/portfolio/luis-pires-decor-website-and-rebranding", "", "/license", "/privacy"]) {
       rerender(<Navigation locale="en" path={path} />);
-      expect(screen.getByRole("link", { name: "Sharadox" })).toBeTruthy();
+      expect(screen.getByRole("link", { name: "Sharadox Home" }).getAttribute("href")).toBe("/en");
       expect(header().querySelector(".lockup")).toBeNull();
     }
+  });
+
+  test("a product's site shows its lockup as two links: the owner's icon to sharadox.com, the product to its home", () => {
+    render(<Navigation locale="en" mainSite="https://development.sharadox.com" product="credentials" />);
+    expect(screen.getByRole("link", { name: "Sharadox Home" }).getAttribute("href")).toBe(
+      "https://development.sharadox.com/en",
+    );
+    expect(screen.getByRole("link", { name: "Sharadox Credentials Home" }).getAttribute("href")).toBe("/en");
   });
 });
 
 describe("Navigation on a product's own site", () => {
-  test("leads its sections and Start a Project to sharadox.com on the same branch, and shows the product's lockup as two links", () => {
+  test("leads its sections and Start a Project to sharadox.com on the same branch, and shows the owner's plain logo, linking there", () => {
     render(
       <Navigation
         locale="pt"
@@ -305,10 +311,11 @@ describe("Navigation on a product's own site", () => {
       />,
     );
     const header = document.querySelector("header")!;
-    expect(screen.getByRole("link", { name: "Sharadox" }).getAttribute("href")).toBe(
+    // The account isn't a product: the owner's logo, one link to sharadox.com on the same branch.
+    expect(screen.getByRole("link", { name: "Página Inicial da Sharadox" }).getAttribute("href")).toBe(
       "https://development.sharadox.com/pt",
     );
-    expect(screen.getByRole("link", { name: "Sharadox Account" }).getAttribute("href")).toBe("/pt");
+    expect(screen.queryByRole("link", { name: /Sharadox Account/ })).toBeNull();
     const sections = [...header.querySelectorAll("nav a")].map((link) => link.getAttribute("href"));
     expect(sections[0]).toBe("https://development.sharadox.com/pt#about");
     expect(screen.getByRole("link", { name: "Iniciar Projeto" }).getAttribute("href")).toBe(

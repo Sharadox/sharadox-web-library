@@ -27,7 +27,7 @@ export interface NavigationProperties {
   path?: string;
   /** sharadox.com's address on the same branch, on a product's own site (see `PageFrameProperties`). */
   mainSite?: string;
-  /** The product whose lockup the logo is; by default the page's main section's (`mainSection(path)`). */
+  /** The site's product: a product with a header icon gets its lockup in two links (`Wordmark`), any other the plain logo. */
   product?: SharadoxProduct;
   /** The account's slots; nothing of the account without them. */
   account?: NavigationAccount;

@@ -45,13 +45,16 @@ Everything generic comes from the open-source Sharadox libraries, configured her
 - **Service card buttons:** each card's button scrolls to the contact form and ticks that card's choice (`requestContactNeeds`, the card's `key` in `content/services`), which glows for a moment. The form's choices come from the same cards, grouped like the services, then Something Else ("I don't know what I need", "What I need is not listed", which the invitation after the services ticks).
 - **Contact form checks:** it needs a name, an email or a phone (or both, each valid), at least one choice and a message of at least 20 characters (`utility/contact-problem`, the same rules the server applies). It says what's missing under each field before anything is sent.
 - **`action/contact-send`:** `sendContact(form, ip)`, the shared contact action set up for Sharadox ("Contact · Name (Company)" subjects, sent to contact@sharadox.com as "Sharadox"), with the form's rules, 5 messages an hour per address and 50 emails a day from everyone together, so a flood can't run up the email bill. What Vercel BotID calls a bot is refused before anything is counted or sent; the site protects the form's submissions with form-web-library's `protectFormSubmissions` in `src/instrumentation-client.ts`.
-- **Logo and main sections:** `component/logo` `Logo({ product?, compact? })` is every Sharadox site's logo at its one
-  size (28px high, `$height` in its stylesheet: sharadox.com's, used by the design site too, so they can't drift): the
-  logotype, or a product's or main section's lockup. `Wordmark({ href, compact?, product? })` links it home. A page
-  in a main section (`utility/main-section` `mainSection(path)`: the first path segment, when sharadox-brand-web-library
-  draws its name) carries its lockup in the bar ("[icon] Sharadox / Portfolio", "[icon] / Portfolio" below 1280px) and
-  on its share card; the home page and the others the logotype. A new main section (a Blog) is declared once, in the
-  brand library's configuration (its name `<key>/name`, the key its first path segment): nothing here changes.
+- **Header logos** (owner's rule, 2026-12-26): `component/logo` `Logo({ product? })` is every Sharadox site's logo at
+  its one size (28px high, `$height` in its stylesheet), the same on phones: the Sharadox logotype, or for a product
+  with a header icon (`utility/product-lockup-check` `hasProductLockup(product)`: Sharadox Calendar, Sharadox
+  Credentials) its lockup, "[icon] / [product icon] Calendar". `Wordmark({ href, home?, product?, locale? })` puts it
+  in the header: an owner's site, and every site or section that isn't a product (sharadox.com, the account, the
+  Portfolio), shows the plain logotype as one link to Sharadox's home (`home`, sharadox.com on the same branch, else
+  `href`), named "Sharadox Home"; a product shows sharadox-brand-web-library's `SharadoxProductLockup` in its three
+  parts, the owner's icon (a link to Sharadox's home), the slash (decoration) and the product's icon and name (a link
+  to `href`, "Sharadox Calendar Home"), names from `content/logo` `LOGO`. Share cards (`shareCardLogo`) follow the
+  same rule. A new product is declared in the brand library (its name, its header icon); nothing here changes.
 - **`utility/`:** `brandedEmail()` and `brandedEmailImages()` (any email in email-web-library's one layout, with Sharadox's logotype at the top left: black with a white outline, white in dark themes), `contactProblems()` (what the contact form still lacks), `requestContactNeeds()`, and the share card's pieces: `lines()` (a text broken into lines satori draws with even gaps, each line one run of no-break spaces, the last two words together, balanced if asked, ending at a word with an ellipsis past `most` lines), `fittedSize()` (the largest size at which lines fit a width), `textWidth()` (a text's width in Geist, from `content/font-advance`, which `fontAdvanceRead()` reads from the fonts), `shareCardLogo()`, `shareCardBackground()` (the globe background, written as `asset/share-card-background/index.png` with `pngEncode()`).
 - **`style/token`:** Sass helpers (`tint()`, `shade()`, `dashed()`, `on-scroll()`, `below()`, `skip-entrance()`) used by every component's styles. `skip-entrance` marks a time-based entrance animation so it shows its final state at once after a language switch.
 - **`style/object`:** the 3D objects' helpers (`centered()`, `face()`, `loop()`) and their one palette, so every object reads alike in every style: opaque surfaces (`surface()`, `$surface`, `$raised`) with one hairline `$edge`, and details by role (`$hint`, `$faint`, `$detail`, `$strong`, `$glow`); the point of the moment is the full foreground color.

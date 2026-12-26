@@ -54,8 +54,8 @@ importers:
         specifier: ^0.7.4
         version: 0.7.4(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/sharadox-brand-web-library':
-        specifier: ^0.5.0
-        version: 0.5.0(react@19.3.1)
+        specifier: 0.7.0-development.49
+        version: 0.7.0-development.49(react@19.3.1)
       '@sharadox/style-web-library':
         specifier: ^0.3.2
         version: 0.3.2(react@19.3.1)
@@ -1271,8 +1271,8 @@ packages:
       next: '>=16'
       react: '>=19'
 
-  '@sharadox/sharadox-brand-web-library@0.5.0':
-    resolution: {integrity: sha512-s47ugIWl1W6q1jwg+r8V9OIQCfp3DDIJQoo9gD8c+C2j24/AJE37rMhjXAFns5/bZqPTIaOOnqUFfjRGamI3cw==}
+  '@sharadox/sharadox-brand-web-library@0.7.0-development.49':
+    resolution: {integrity: sha512-IoDCWL7hBX/jBxSbclNZBadlENWcIGCy87QQtZMalGXv5A1Xrw+71Au/vNz+jv63zyDnwGCISxeRhNFimLNdhg==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -3999,7 +3999,7 @@ snapshots:
       - '@nuxt/kit'
       - vue
 
-  '@sharadox/sharadox-brand-web-library@0.5.0(react@19.3.1)':
+  '@sharadox/sharadox-brand-web-library@0.7.0-development.49(react@19.3.1)':
     dependencies:
       '@sharadox/icon-web-library': 0.9.1(react@19.3.1)
       '@sharadox/web-library': 0.12.1

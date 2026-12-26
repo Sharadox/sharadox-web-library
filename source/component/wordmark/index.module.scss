@@ -1,6 +1,4 @@
-@use "style/token" as *;
-
-// Every Sharadox site's logo is 28px high (see `Logo`); the split lockup's parts keep it, on the brand's 32 grid.
+// Every Sharadox site's logo is 28px high (see `Logo`), the same on phones; a product's lockup parts keep it.
 $height: 28px;
 
 .wordmark {
@@ -8,11 +6,12 @@ $height: 28px;
   align-items: center;
 }
 
-// The two links of a product's lockup, spaced like the lockup itself (8 of 32 between its parts).
+// A product's lockup in its three parts (owner, slash, product), side by side with the lockup's own gap (a quarter of
+// its height), so together they draw the whole lockup exactly.
 .lockup {
   display: inline-flex;
   align-items: center;
-  gap: calc($height / 4);
+  gap: 0.25em;
   font-size: $height;
   line-height: 1;
 }
@@ -20,43 +19,5 @@ $height: 28px;
 .part {
   display: inline-flex;
   align-items: center;
-  gap: calc($height / 4);
   border-radius: 6px;
-}
-
-.logotype,
-.icon,
-.product {
-  display: block;
-  flex: none;
-  width: auto;
-  height: $height;
-}
-
-.icon {
-  display: none;
-}
-
-// The slash's box is 32 wide, its ink 11.36 to 20.64: its margins take back 11.36, as the lockup's.
-.separator {
-  display: block;
-  flex: none;
-  margin-inline: calc(-11.36em / 32);
-  color: var(--sharadox-brand-color);
-
-  svg {
-    display: block;
-  }
-}
-
-// Below the design site's 1280px the bar keeps "[icon] / Account", as a lockup does.
-.compact {
-  @media (width < 1280px) {
-    .logotype {
-      display: none;
-    }
-    .icon {
-      display: block;
-    }
-  }
 }
