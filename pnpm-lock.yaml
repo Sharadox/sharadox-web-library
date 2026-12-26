@@ -9,56 +9,56 @@ importers:
   .:
     dependencies:
       '@sharadox/animation-web-library':
-        specifier: ^0.4.2
-        version: 0.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.5.0
+        version: 0.5.0(@react-three/fiber@9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)
       '@sharadox/consent-web-library':
-        specifier: ^0.4.2
-        version: 0.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.4.3
+        version: 0.4.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/email-web-library':
-        specifier: ^0.7.1
-        version: 0.7.1
+        specifier: ^0.10.1
+        version: 0.10.1
       '@sharadox/form-web-library':
-        specifier: 0.10.0-development.84
-        version: 0.10.0-development.84(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+        specifier: ^0.10.1
+        version: 0.10.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/globe-web-library':
-        specifier: ^0.2.4
-        version: 0.2.4(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.2.5
+        version: 0.2.5(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/icon-web-library':
-        specifier: ^0.6.2
-        version: 0.6.2(react@19.3.1)
+        specifier: ^0.9.1
+        version: 0.9.1(react@19.3.1)
       '@sharadox/internationalization-web-library':
-        specifier: 0.5.0-development.54
-        version: 0.5.0-development.54(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+        specifier: ^0.5.1
+        version: 0.5.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/legal-web-library':
         specifier: ^0.1.3
         version: 0.1.3(react@19.3.1)
       '@sharadox/menu-web-library':
-        specifier: ^0.1.3
-        version: 0.1.3(react@19.3.1)
+        specifier: ^0.1.4
+        version: 0.1.4(react@19.3.1)
       '@sharadox/metadata-web-library':
-        specifier: 0.13.0-development.90
-        version: 0.13.0-development.90(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+        specifier: ^0.13.1
+        version: 0.13.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/pointer-web-library':
         specifier: ^0.3.3
         version: 0.3.3(react@19.3.1)
       '@sharadox/privacy-web-library':
-        specifier: 0.2.0-development.33
-        version: 0.2.0-development.33(react@19.3.1)
-      '@sharadox/scroll-web-library':
         specifier: ^0.7.3
         version: 0.7.3(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+      '@sharadox/scroll-web-library':
+        specifier: ^0.7.4
+        version: 0.7.4(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/sharadox-brand-web-library':
-        specifier: 0.4.0-development.19
-        version: 0.4.0-development.19(react@19.3.1)
+        specifier: ^0.5.0
+        version: 0.5.0(react@19.3.1)
       '@sharadox/style-web-library':
-        specifier: ^0.3.1
-        version: 0.3.1(react@19.3.1)
+        specifier: ^0.3.2
+        version: 0.3.2(react@19.3.1)
       '@sharadox/time-web-library':
         specifier: ^0.2.3
         version: 0.2.3(react@19.3.1)
       '@sharadox/web-library':
-        specifier: ^0.11.1
-        version: 0.11.1
+        specifier: ^0.12.1
+        version: 0.12.1
       marked:
         specifier: ^17.0.6
         version: 17.0.6
@@ -67,26 +67,26 @@ importers:
         version: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
     devDependencies:
       '@sharadox/es-lint-configuration-web-library':
-        specifier: ^0.1.3
-        version: 0.1.3(eslint@9.39.5)(typescript@6.0.3)
-      '@sharadox/library-build-web-library':
-        specifier: ^0.2.1
-        version: 0.2.1(typescript@6.0.3)
-      '@sharadox/prettier-configuration-web-library':
-        specifier: ^0.1.2
-        version: 0.1.2
-      '@sharadox/test-web-library':
-        specifier: ^0.9.2
-        version: 0.9.2(motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vitest@5.1.0)
-      '@sharadox/turborepo-configuration-web-library':
         specifier: ^0.1.4
-        version: 0.1.4(turbo@2.11.10)
+        version: 0.1.4(eslint@9.39.5)(typescript@6.0.3)
+      '@sharadox/library-build-web-library':
+        specifier: ^0.3.1
+        version: 0.3.1(typescript@6.0.3)
+      '@sharadox/prettier-configuration-web-library':
+        specifier: ^0.1.3
+        version: 0.1.3
+      '@sharadox/test-web-library':
+        specifier: ^0.15.1
+        version: 0.15.1(motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vitest@5.1.0)
+      '@sharadox/turborepo-configuration-web-library':
+        specifier: ^0.1.5
+        version: 0.1.5(turbo@2.11.10)
       '@sharadox/type-script-configuration-web-library':
-        specifier: ^0.2.3
-        version: 0.2.3(typescript@6.0.3)
+        specifier: ^0.2.4
+        version: 0.2.4(typescript@6.0.3)
       '@sharadox/vitest-configuration-web-library':
-        specifier: ^0.2.1
-        version: 0.2.1(@vitest/coverage-v8@5.1.0)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))(vitest@5.1.0)
+        specifier: ^0.2.2
+        version: 0.2.2(@vitest/coverage-v8@5.1.0)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))(vitest@5.1.0)
       '@testing-library/dom':
         specifier: ^10.4.2
         version: 10.4.2
@@ -822,30 +822,34 @@ packages:
     cpu: [x64]
     os: [win32]
 
-  '@rolldown/pluginutils@1.1.0':
-    resolution: {integrity: sha512-K+NU2HDCEem4sClgHH4ZZXwdJeNFkJo+hRk479DIwdIviAPN2hFJH1KHHwg8CxHQXvi0M5XY4deTXINfIiSG6w==}
-
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@sharadox/animation-web-library@0.4.2':
-    resolution: {integrity: sha512-tF0s5CJA3LNrNEevCpmyhRjyAs3UXt+6ccihGuN+Nq2sTKAUXGCIGsmguMet4bDytHGs2orx5zhRdjuyVC/qEw==}
+  '@sharadox/animation-web-library@0.5.0':
+    resolution: {integrity: sha512-7j9+5gbw5GaYu4Kin1Un7hQ17w+FYF6Z9PCMXK8j4lpIREdTj3qFBIf8GFhjeHC/R5g9UqXS6Pho2lASakQK6w==}
+    engines: {node: '>=26'}
+    peerDependencies:
+      '@react-three/fiber': ^9.8.2
+      react: '>=19'
+      three: ^0.180.0
+    peerDependenciesMeta:
+      '@react-three/fiber':
+        optional: true
+      three:
+        optional: true
+
+  '@sharadox/consent-web-library@0.4.3':
+    resolution: {integrity: sha512-cdlnX6s+tCl6w7n2LmRg8vyODsMjAdjZyVqAZtekFT/npGlCEUxnT21SWnVBimt0Bfrlf/f5r2JoKRAa3v1t+Q==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
 
-  '@sharadox/consent-web-library@0.4.2':
-    resolution: {integrity: sha512-ORNj3nIDOhyGGKO+7TMt6ocSwJFfvET9ikN4mz7NY7Wgbq4+j2uPr6J8W0b2wrzYQfwXYLHG1H93t60AiPwF0g==}
-    engines: {node: '>=26'}
-    peerDependencies:
-      react: '>=19'
-
-  '@sharadox/email-web-library@0.7.1':
-    resolution: {integrity: sha512-jzfuRj+xy68bmteHqOgNZRrKfH8U6QF+Hx0R7UoINg8BWmVUFeT+zpXTUX+TG/ftypC4TqbpAuv0aRbRaEXaaw==}
+  '@sharadox/email-web-library@0.10.1':
+    resolution: {integrity: sha512-b34Ma05TsGPjt0fuF1sZrrSIu4IKGo6ZWt10lxHgijTJXGx5gqu7gJrhbBVdvcbaxUExFtiBOACI1/gylEQRsQ==}
     engines: {node: '>=26'}
 
-  '@sharadox/es-lint-configuration-web-library@0.1.3':
-    resolution: {integrity: sha512-ZwUnfURFAJ0j91FiSgQuNOa9JdWE+/a5EcLCAIeGrs2F2eTCOqLfud9qjnX1VKqEFUjpWecgDy6eVAdtul9sjg==}
+  '@sharadox/es-lint-configuration-web-library@0.1.4':
+    resolution: {integrity: sha512-Twi0G0HsLFwYcqF/2oeZpIZn94f4Qs2he7Q1Y7BUbmlPXSRsaLj1KrXjcVVIpOT0bxwgiKOYaqcvx+xzYSMlpQ==}
     engines: {node: '>=26'}
     peerDependencies:
       eslint: '>=9'
@@ -855,8 +859,8 @@ packages:
       eslint-config-next:
         optional: true
 
-  '@sharadox/form-web-library@0.10.0-development.84':
-    resolution: {integrity: sha512-IJAZSz2KbjuX0AG9OXRrUGZ2/VlNXu3tzmTME/LMvgOTk3IXWGqkDP+NRopvezh4nFteWbCiod6v/UiziG589Q==}
+  '@sharadox/form-web-library@0.10.1':
+    resolution: {integrity: sha512-70Taa+h7oR0ibamTTKvxPt/k3GwRySizzPROnuxRrOw4/hB3tg3m/aX28BNmonfDGfUy43/9IERGVBWPRMhZ7g==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -864,16 +868,16 @@ packages:
       react:
         optional: true
 
-  '@sharadox/globe-web-library@0.2.4':
-    resolution: {integrity: sha512-dD4+BPL1tNIb/4Rgd0N9F38N/VF0G8AcqCwqAe/7rsMmAEFaQUiDfmoIDAowKQ4g7RT3NzsVgxpD+I9XL4MrTA==}
+  '@sharadox/globe-web-library@0.2.5':
+    resolution: {integrity: sha512-9kmOP7zfKYQNWgElfC5cWUulEqXWI8nkvKbT8T+ii/dVTYiAoG5hmpcdeH2r8VZjtaAgO9mqHk3dr9kCxCE0oA==}
     engines: {node: '>=26'}
     hasBin: true
     peerDependencies:
       react: '>=19'
       react-dom: '>=19'
 
-  '@sharadox/icon-web-library@0.6.2':
-    resolution: {integrity: sha512-/XVRwyBru8PCFbfN0fYnPda7tcP8tLJ4FybGncbH7+24rzxt0ZmQlKJ5C/mbwxjTiMyJM1Qxc6ZUv0Zo1kt9Aw==}
+  '@sharadox/icon-web-library@0.9.1':
+    resolution: {integrity: sha512-4dwyMIRngTEWWZe8F3OIEB7ggphHFZe6vkNOIYpRbZJ34JXUwwxsZwj0KusSjwFUgl8/jc0kk1hvZqHyvzQKZw==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -881,17 +885,8 @@ packages:
       react:
         optional: true
 
-  '@sharadox/icon-web-library@0.9.1-development.87':
-    resolution: {integrity: sha512-DvRA+YLzveq4k8ogAubgknghDcet3YwjfA449+6tdGWXAhi1554b5Bvlt4XvcgcmLJW6OM4ARLasj0ZusYfQmw==}
-    engines: {node: '>=26'}
-    peerDependencies:
-      react: '>=19'
-    peerDependenciesMeta:
-      react:
-        optional: true
-
-  '@sharadox/internationalization-web-library@0.5.0-development.54':
-    resolution: {integrity: sha512-HH05LnXR2ODPguNj69tOKpxeEnOrW6qdoY8vXOeagAvGx7ZR/2SL3mQDaYPtjYPzZjhggK9s28UWucokqW6Flw==}
+  '@sharadox/internationalization-web-library@0.5.1':
+    resolution: {integrity: sha512-CmM15Cy3nkN/dh7hgYDOuFLE/zI/Qg0+F6L4L4uoRo6oiPXv+BiHg3bEm8j7+zGHn/1r19MiDQ9cNr9RTYqtdQ==}
     engines: {node: '>=26'}
     peerDependencies:
       next: '>=16'
@@ -906,15 +901,15 @@ packages:
       react:
         optional: true
 
-  '@sharadox/library-build-web-library@0.2.1':
-    resolution: {integrity: sha512-e4WXdeRUvaXYJUsBCD121NUMBrC6PUc9ucoiNiAsZhITMNmF2ZGzeXtDDjKY2azIpl16qHJSrmN9A5S1/KK8eQ==}
+  '@sharadox/library-build-web-library@0.3.1':
+    resolution: {integrity: sha512-6VWr8RIxm1HGDVneYO4sGfMHYA+0HiPiv4HBMDNSkW+ZMA469PUg97UDWweu+7okordM59q65+QTx+H5Qol8Ew==}
     engines: {node: '>=26'}
     hasBin: true
     peerDependencies:
       typescript: '>=6'
 
-  '@sharadox/menu-web-library@0.1.3':
-    resolution: {integrity: sha512-VVGsmWoOLbvmzV1tAAeDas7eb2hOxfejncGJMNvvQsp+WHp7VI5AFr8IGdFCDJqOiWO5ZRJsohBPKLqSXtgS7A==}
+  '@sharadox/menu-web-library@0.1.4':
+    resolution: {integrity: sha512-emSaer9SgrR5yXhylUMYkl5RkRh30+4VYnKzwXoad+6WU3naVQLL6tmuC2fxOlp4ZEL5XPQ2qMgPyyqKbDfQQg==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -922,8 +917,8 @@ packages:
       react:
         optional: true
 
-  '@sharadox/metadata-web-library@0.13.0-development.90':
-    resolution: {integrity: sha512-6XtoAb5MnO4CejQ7/MhGVcQqf0Gu0mlDnFxEWADqeIWWf7FZOKHi/ZzScAkceTwRmbst6jcRxaB9dNotqg3qcA==}
+  '@sharadox/metadata-web-library@0.13.1':
+    resolution: {integrity: sha512-/Ao9LZFIB8SMdQ6aoO4aGqo/uTgPRwxa0GUug4YxG1HryVyxzBuCPJFpD60AfVCXshM1D1xLEmtIBf5/DYThaA==}
     engines: {node: '>=26'}
     hasBin: true
     peerDependencies:
@@ -940,12 +935,12 @@ packages:
     peerDependencies:
       react: '>=19'
 
-  '@sharadox/prettier-configuration-web-library@0.1.2':
-    resolution: {integrity: sha512-SFqfnfMqr2KoK5w/KAwYOS4NQGkOYPLzLhY/O/pVNLpzGPC24C/djE/v/0Agh91HGaLQO591DV1QHvwJw07N3w==}
+  '@sharadox/prettier-configuration-web-library@0.1.3':
+    resolution: {integrity: sha512-LD/ItCg1SgBTP0m4b5p3BqLDwoIwj6TZigXDav4JZJW9+scfUPb1lpj9cZrSKyhXVxiWXSN0nXgvXoMsuKuOsQ==}
     engines: {node: '>=26'}
 
-  '@sharadox/privacy-web-library@0.2.0-development.33':
-    resolution: {integrity: sha512-7O8Z+08dtz8IsEdg/8H1xmRFcoglG7Hkv3kLQk35D1DbD2laq5qnT5VJdCxOh9xI7McAiGppIumZvqMeIetuMw==}
+  '@sharadox/privacy-web-library@0.7.3':
+    resolution: {integrity: sha512-8hItFK7SnTx76/aFYmzkXeME+WXV7I90oicGFwZwmv1CF5DLAmjuVch16wsUAEDBVSRo4e9ievBjSFp+IV2AiA==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -953,15 +948,15 @@ packages:
       react:
         optional: true
 
-  '@sharadox/scroll-web-library@0.7.3':
-    resolution: {integrity: sha512-FeeA6u36IWl90TE86NnJHS+CqAENIrJPIAA09pNBAk/OL89kt73Utmm+9UVuOy8jh95MrgdtKOYkGR11SnUpAw==}
+  '@sharadox/scroll-web-library@0.7.4':
+    resolution: {integrity: sha512-xmLgKFTfUT64wx4Rq4HK+aiBA2KEpOWKxyKra5d5tq81ESdtTWWQgkWSuMMAyMOnMRJrb6SvnxQsR2XBlScdRw==}
     engines: {node: '>=26'}
     peerDependencies:
       next: '>=16'
       react: '>=19'
 
-  '@sharadox/sharadox-brand-web-library@0.4.0-development.19':
-    resolution: {integrity: sha512-elUab1EFxlJkWNJqNuu9HIeTefJgEq01wisCdUjXsmeT5xl5TmuupPzyKyqkIgxu79877f9k5/gcM/BSjvS+9Q==}
+  '@sharadox/sharadox-brand-web-library@0.5.0':
+    resolution: {integrity: sha512-s47ugIWl1W6q1jwg+r8V9OIQCfp3DDIJQoo9gD8c+C2j24/AJE37rMhjXAFns5/bZqPTIaOOnqUFfjRGamI3cw==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
@@ -969,14 +964,14 @@ packages:
       react:
         optional: true
 
-  '@sharadox/style-web-library@0.3.1':
-    resolution: {integrity: sha512-0J4HZBE9ybOmv4siVaVlQL7tzesGjVq19v2cJwv8GOpS4v9ASMlcnsEV+Nq2f9VjV9vu2V9lZc6Zv0VvfDOuDA==}
+  '@sharadox/style-web-library@0.3.2':
+    resolution: {integrity: sha512-19GKytd0ohUW8TuhHVbIOYaKY2kLlSaTJWOvJjYajs4QffO6PUsynjhJnh/ZQX1OEcLki8/sWPYIFJFSSACgQw==}
     engines: {node: '>=26'}
     peerDependencies:
       react: '>=19'
 
-  '@sharadox/test-web-library@0.9.2':
-    resolution: {integrity: sha512-2UwULwDxH2Z7iFst+YW1UQ/5u4esg0DpivvncAxNWW//nb4nwVRWgJNJtPwJFeVURI520QFZnLYgqGHRk8LVaw==}
+  '@sharadox/test-web-library@0.15.1':
+    resolution: {integrity: sha512-+en0jm8UJ1uQFW4KriALOUfzYHos652dUUcWfrC3JbcrQY8d2qFgd1+1it8efKOF59nd5ycxDQN6UuqLJmB4jQ==}
     engines: {node: '>=26'}
     peerDependencies:
       '@playwright/test': '>=1.50'
@@ -999,21 +994,21 @@ packages:
     peerDependencies:
       react: '>=19'
 
-  '@sharadox/turborepo-configuration-web-library@0.1.4':
-    resolution: {integrity: sha512-HvLEItkOWwcKSkm4r9k23RLGJ4O9YedyNZxKdoyHQN8s5VeT3kzST8NgzvJSiAAxUS5DnmaqKDfWzykArdB8HA==}
+  '@sharadox/turborepo-configuration-web-library@0.1.5':
+    resolution: {integrity: sha512-T3qePaG7Zss/Mr0dbmspiuMxiDpTCwL2fFh1nbU5qFXa3QL9BFKHyQ2wXrQ9ssWJ7Ng/NTVSZGM/W2EiO+/gdg==}
     engines: {node: '>=26'}
     hasBin: true
     peerDependencies:
       turbo: '>=2'
 
-  '@sharadox/type-script-configuration-web-library@0.2.3':
-    resolution: {integrity: sha512-CmybB8AZbozgvmBTfChz1TEFwTJ93knF9bgAU2Yjbfqm5ADNsLdRS7IbF8E9cpi4Rr9/asRyQy8Bp1HEtK2Mag==}
+  '@sharadox/type-script-configuration-web-library@0.2.4':
+    resolution: {integrity: sha512-eA4FFa69h14Hbv68He75UxUrUC0BEsFxkqZuhrUp1RViAQMkMWYY9HToIOBllUWKO4e5svWkymJxlSvJKUFk9A==}
     engines: {node: '>=26'}
     peerDependencies:
       typescript: '>=6'
 
-  '@sharadox/vitest-configuration-web-library@0.2.1':
-    resolution: {integrity: sha512-CRUXEVjNjJGYQbzzICL355Aoy29mkmRToMKEBNHCQ+kCGyvoX3Ypnoj6ZvdFxeP3b6mPGomhfuujNInS9RUNNQ==}
+  '@sharadox/vitest-configuration-web-library@0.2.2':
+    resolution: {integrity: sha512-HXLgMMkpkZvU7/eGxWJHpliFUNvqOOtuDTCESM5QXw2WLTcy+oj+S0xXOWiwguQBwWsF9ZJvsCI7js+ERSmYxQ==}
     engines: {node: '>=26'}
     peerDependencies:
       '@vitest/coverage-v8': '>=5'
@@ -1021,6 +1016,10 @@ packages:
 
   '@sharadox/web-library@0.11.1':
     resolution: {integrity: sha512-8DZLPOh45wG/e0sdfR+dKEX33pOZzV5bNOfPS5MwQTu41mj+NyE4OWqO2XElacMUSA1EBhGF4Gpt5XVz/NWsaQ==}
+    engines: {node: '>=26'}
+
+  '@sharadox/web-library@0.12.1':
+    resolution: {integrity: sha512-RogkNUiR4hgkU/AGVyH5cVTG/BrNdzXSiVk92COAxRN//EIwnFWTWzCIekw8KV+IQyr5qZscoljxUc4EnmAqOg==}
     engines: {node: '>=26'}
 
   '@shikijs/engine-oniguruma@3.23.0':
@@ -3017,11 +3016,21 @@ snapshots:
   '@rolldown/binding-win32-x64-msvc@1.2.19':
     optional: true
 
-  '@rolldown/pluginutils@1.1.0': {}
-
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@sharadox/animation-web-library@0.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@sharadox/animation-web-library@0.5.0(@react-three/fiber@9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)':
+    dependencies:
+      '@sharadox/web-library': 0.12.1
+      motion: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      react: 19.3.1
+    optionalDependencies:
+      '@react-three/fiber': 9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)
+      three: 0.180.0
+    transitivePeerDependencies:
+      - react-dom
+      - remix
+
+  '@sharadox/consent-web-library@0.4.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@sharadox/web-library': 0.11.1
       motion: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3030,23 +3039,14 @@ snapshots:
       - react-dom
       - remix
 
-  '@sharadox/consent-web-library@0.4.2(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
-    dependencies:
-      '@sharadox/web-library': 0.11.1
-      motion: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
-      react: 19.3.1
-    transitivePeerDependencies:
-      - react-dom
-      - remix
-
-  '@sharadox/email-web-library@0.7.1':
+  '@sharadox/email-web-library@0.10.1':
     dependencies:
       '@aws-sdk/client-sesv2': 3.1175.0
-      '@sharadox/web-library': 0.11.1
+      '@sharadox/web-library': 0.12.1
       '@vercel/oidc-aws-credentials-provider': 3.3.21
       nodemailer: 10.6.1
 
-  '@sharadox/es-lint-configuration-web-library@0.1.3(eslint@9.39.5)(typescript@6.0.3)':
+  '@sharadox/es-lint-configuration-web-library@0.1.4(eslint@9.39.5)(typescript@6.0.3)':
     dependencies:
       '@eslint/js': 9.39.5
       eslint: 9.39.5
@@ -3058,19 +3058,19 @@ snapshots:
       - '@typescript/native'
       - supports-color
 
-  '@sharadox/form-web-library@0.10.0-development.84(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
+  '@sharadox/form-web-library@0.10.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
     dependencies:
-      '@sharadox/email-web-library': 0.7.1
-      '@sharadox/icon-web-library': 0.6.2(react@19.3.1)
-      '@sharadox/internationalization-web-library': 0.5.0-development.54(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
-      '@sharadox/web-library': 0.11.1
+      '@sharadox/email-web-library': 0.10.1
+      '@sharadox/icon-web-library': 0.9.1(react@19.3.1)
+      '@sharadox/internationalization-web-library': 0.5.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+      '@sharadox/web-library': 0.12.1
       botid: 1.5.14(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
     optionalDependencies:
       react: 19.3.1
     transitivePeerDependencies:
       - next
 
-  '@sharadox/globe-web-library@0.2.4(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@sharadox/globe-web-library@0.2.5(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@react-three/fiber': 9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)
       '@sharadox/web-library': 0.11.1
@@ -3089,17 +3089,13 @@ snapshots:
       - immer
       - react-native
 
-  '@sharadox/icon-web-library@0.6.2(react@19.3.1)':
+  '@sharadox/icon-web-library@0.9.1(react@19.3.1)':
     optionalDependencies:
       react: 19.3.1
 
-  '@sharadox/icon-web-library@0.9.1-development.87(react@19.3.1)':
-    optionalDependencies:
-      react: 19.3.1
-
-  '@sharadox/internationalization-web-library@0.5.0-development.54(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
+  '@sharadox/internationalization-web-library@0.5.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
     dependencies:
-      '@sharadox/web-library': 0.11.1
+      '@sharadox/web-library': 0.12.1
       next: 16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
       react: 19.3.1
 
@@ -3109,21 +3105,21 @@ snapshots:
     optionalDependencies:
       react: 19.3.1
 
-  '@sharadox/library-build-web-library@0.2.1(typescript@6.0.3)':
+  '@sharadox/library-build-web-library@0.3.1(typescript@6.0.3)':
     dependencies:
       sass: 1.108.2
       typescript: 6.0.3
 
-  '@sharadox/menu-web-library@0.1.3(react@19.3.1)':
+  '@sharadox/menu-web-library@0.1.4(react@19.3.1)':
     dependencies:
       '@sharadox/web-library': 0.11.1
     optionalDependencies:
       react: 19.3.1
 
-  '@sharadox/metadata-web-library@0.13.0-development.90(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
+  '@sharadox/metadata-web-library@0.13.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
     dependencies:
-      '@sharadox/internationalization-web-library': 0.5.0-development.54(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
-      '@sharadox/web-library': 0.11.1
+      '@sharadox/internationalization-web-library': 0.5.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+      '@sharadox/web-library': 0.12.1
       next: 16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
       react: 19.3.1
 
@@ -3132,15 +3128,18 @@ snapshots:
       '@sharadox/web-library': 0.11.1
       react: 19.3.1
 
-  '@sharadox/prettier-configuration-web-library@0.1.2': {}
+  '@sharadox/prettier-configuration-web-library@0.1.3': {}
 
-  '@sharadox/privacy-web-library@0.2.0-development.33(react@19.3.1)':
+  '@sharadox/privacy-web-library@0.7.3(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
     dependencies:
-      '@sharadox/web-library': 0.11.1
+      '@sharadox/internationalization-web-library': 0.5.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+      '@sharadox/web-library': 0.12.1
     optionalDependencies:
       react: 19.3.1
+    transitivePeerDependencies:
+      - next
 
-  '@sharadox/scroll-web-library@0.7.3(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
+  '@sharadox/scroll-web-library@0.7.4(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
     dependencies:
       '@sharadox/web-library': 0.11.1
       lenis: 1.3.27(react@19.3.1)
@@ -3150,21 +3149,21 @@ snapshots:
       - '@nuxt/kit'
       - vue
 
-  '@sharadox/sharadox-brand-web-library@0.4.0-development.19(react@19.3.1)':
+  '@sharadox/sharadox-brand-web-library@0.5.0(react@19.3.1)':
     dependencies:
-      '@sharadox/icon-web-library': 0.9.1-development.87(react@19.3.1)
-      '@sharadox/web-library': 0.11.1
+      '@sharadox/icon-web-library': 0.9.1(react@19.3.1)
+      '@sharadox/web-library': 0.12.1
     optionalDependencies:
       react: 19.3.1
 
-  '@sharadox/style-web-library@0.3.1(react@19.3.1)':
+  '@sharadox/style-web-library@0.3.2(react@19.3.1)':
     dependencies:
       '@sharadox/web-library': 0.11.1
       react: 19.3.1
 
-  '@sharadox/test-web-library@0.9.2(motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vitest@5.1.0)':
+  '@sharadox/test-web-library@0.15.1(motion@14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(react@19.3.1)(vitest@5.1.0)':
     dependencies:
-      '@sharadox/web-library': 0.11.1
+      '@sharadox/web-library': 0.12.1
     optionalDependencies:
       motion: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       react: 19.3.1
@@ -3175,15 +3174,15 @@ snapshots:
       '@sharadox/web-library': 0.11.1
       react: 19.3.1
 
-  '@sharadox/turborepo-configuration-web-library@0.1.4(turbo@2.11.10)':
+  '@sharadox/turborepo-configuration-web-library@0.1.5(turbo@2.11.10)':
     dependencies:
       turbo: 2.11.10
 
-  '@sharadox/type-script-configuration-web-library@0.2.3(typescript@6.0.3)':
+  '@sharadox/type-script-configuration-web-library@0.2.4(typescript@6.0.3)':
     dependencies:
       typescript: 6.0.3
 
-  '@sharadox/vitest-configuration-web-library@0.2.1(@vitest/coverage-v8@5.1.0)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))(vitest@5.1.0)':
+  '@sharadox/vitest-configuration-web-library@0.2.2(@vitest/coverage-v8@5.1.0)(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))(vitest@5.1.0)':
     dependencies:
       '@vitejs/plugin-react': 6.3.0(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))
       '@vitest/coverage-v8': 5.1.0(vitest@5.1.0)
@@ -3195,6 +3194,8 @@ snapshots:
       - vite
 
   '@sharadox/web-library@0.11.1': {}
+
+  '@sharadox/web-library@0.12.1': {}
 
   '@shikijs/engine-oniguruma@3.23.0':
     dependencies:
@@ -3466,7 +3467,7 @@ snapshots:
 
   '@vitejs/plugin-react@6.3.0(vite@8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1))':
     dependencies:
-      '@rolldown/pluginutils': 1.1.0
+      '@rolldown/pluginutils': 1.1.2
       vite: 8.3.8(@types/node@24.19.2)(sass@1.108.2)(yaml@2.9.1)
 
   '@vitest/coverage-v8@5.1.0(vitest@5.1.0)':
