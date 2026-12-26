@@ -104,7 +104,9 @@ describe("Navigation menu", () => {
     expect(document.documentElement.style.overflow).toBe("hidden");
     const menu = document.getElementById("menu")!;
     expect(menu.hasAttribute("data-lenis-prevent")).toBe(true);
-    const names = [...menu.querySelectorAll("a")].map((link) => link.textContent);
+    const names = [...menu.querySelectorAll("a")]
+      .filter((link) => !link.closest('[role="group"]'))
+      .map((link) => link.textContent);
     expect(names).toEqual([
       "01About",
       "02Services",
@@ -288,5 +290,63 @@ describe("Navigation logo", () => {
       expect(screen.getByRole("link", { name: "Sharadox" })).toBeTruthy();
       expect(header().querySelector(".lockup")).toBeNull();
     }
+  });
+});
+
+describe("Navigation on a product's own site", () => {
+  test("leads its sections and Start a Project to sharadox.com on the same branch, and shows the product's lockup as two links", () => {
+    render(
+      <Navigation
+        locale="pt"
+        path="/rules"
+        mainSite="https://development.sharadox.com"
+        product="account"
+        account={{ signedOut: <a href="/pt/authentication">Entrar</a>, signedIn: <i data-testid="avatar" /> }}
+      />,
+    );
+    const header = document.querySelector("header")!;
+    expect(screen.getByRole("link", { name: "Sharadox" }).getAttribute("href")).toBe(
+      "https://development.sharadox.com/pt",
+    );
+    expect(screen.getByRole("link", { name: "Sharadox Account" }).getAttribute("href")).toBe("/pt");
+    const sections = [...header.querySelectorAll("nav a")].map((link) => link.getAttribute("href"));
+    expect(sections[0]).toBe("https://development.sharadox.com/pt#about");
+    expect(screen.getByRole("link", { name: "Iniciar Projeto" }).getAttribute("href")).toBe(
+      "https://development.sharadox.com/pt#contact",
+    );
+  });
+
+  test("puts the Sign In button before the call to start a project, and the Avatar after it", () => {
+    render(
+      <Navigation
+        locale="en"
+        account={{ signedOut: <a href="/en/authentication">Sign In</a>, signedIn: <i data-testid="avatar" /> }}
+      />,
+    );
+    const end = [...document.querySelector("header [data-account]")!.parentElement!.children].map(
+      (element) => element.getAttribute("data-account") ?? element.textContent,
+    );
+    expect(end.indexOf("signed-out")).toBeLessThan(end.indexOf("Start a Project"));
+    expect(end.indexOf("signed-in")).toBeGreaterThan(end.indexOf("Start a Project"));
+    expect(screen.getByRole("link", { name: "Sign In" })).toBeTruthy();
+    expect(screen.getByTestId("avatar")).toBeTruthy();
+  });
+
+  test("below 720px the language switch leaves the bar for the menu, as the style switch does", () => {
+    render(<Navigation locale="en" path="/license" />);
+    const inBar = document.querySelector("header")!.querySelector('[role="group"][aria-label="Language"]')!;
+    expect(inBar.className).toContain("language");
+    fireEvent.click(screen.getByRole("button", { name: "Open menu" }));
+    const inMenu = document.getElementById("menu")!.querySelector('[role="group"][aria-label="Language"]')!;
+    expect(inMenu.className).toContain("menuLanguage");
+    expect([...inMenu.querySelectorAll("a")].map((link) => link.getAttribute("href"))).toEqual([
+      "/en/license",
+      "/pt/license",
+    ]);
+  });
+
+  test("without the account's slots the bar has nothing of the account", () => {
+    render(<Navigation locale="en" />);
+    expect(document.querySelector("header [data-account]")).toBeNull();
   });
 });

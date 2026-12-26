@@ -18,6 +18,7 @@ import { ComplaintsBookLink } from "@sharadox/legal-web-library/complaints-book-
 import { DisputeNotice } from "@sharadox/legal-web-library/dispute-notice";
 import { DISPUTE_RESOLUTION_CENTERS } from "@sharadox/legal-web-library/dispute-resolution";
 import { ACTION } from "@sharadox/sharadox-web-library/content/action";
+import { ACCOUNT } from "@sharadox/sharadox-web-library/content/account";
 import { FOOTER } from "@sharadox/sharadox-web-library/content/footer";
 import { PRIVACY_PAGE } from "@sharadox/sharadox-web-library/content/privacy";
 import { LICENSE } from "@sharadox/sharadox-web-library/content/license";
@@ -37,8 +38,10 @@ import { consentLabel } from "@sharadox/consent-web-library/consent-copy";
  * The footer, in the grid frame. Four columns: the brand (slogan, email and Start a Project), the services, the
  * studio's sections, and the language and style with the way back up under them. Then everything legal in a centered
  * row of its own: the copyright, the consumer dispute notice, and the links (license, privacy, cookie preferences,
- * Portugal's complaints book). Another site of the family gives its own `brand`, may leave out the home page's
- * `sections` and the `license` link, and adds Sharadox's `credit` line.
+ * Portugal's complaints book, and Account Settings when the site has the account). On a product's own site
+ * (`mainSite`), sharadox.com's sections and pages lead there on the same branch, and the logo is the product's lockup.
+ * Another site of the family gives its own `brand`, may leave out the home page's `sections` and the `license` link,
+ * and adds Sharadox's `credit` line.
  *
  * @example
  * <Footer locale="en" brand={{ name: "Micael Pires", logo, email, founded: 2026 }} sections={false} license={false} credit />
@@ -46,6 +49,9 @@ import { consentLabel } from "@sharadox/consent-web-library/consent-copy";
 export function Footer({
   locale,
   path = "",
+  mainSite,
+  product,
+  account,
   brand,
   sections = true,
   license = true,
@@ -54,14 +60,22 @@ export function Footer({
 }: FooterProperties) {
   const owner = brand ?? {
     name: SITE.name,
-    logo: <Wordmark href={`/${locale}`} />,
+    logo: (
+      <Wordmark
+        href={`/${locale}`}
+        home={mainSite && `${mainSite}/${locale}`}
+        product={mainSite ? product : undefined}
+      />
+    ),
     email: SITE.email,
     founded: FOUNDED,
     slogan: SLOGAN,
     social: SOCIAL,
     socialLabel: FOOTER.social,
   };
-  const home = path ? `/${locale}` : "";
+  // On a product's own site, sharadox.com's sections and pages, on the same branch.
+  const site = mainSite ?? "";
+  const home = mainSite ? `${mainSite}/${locale}` : path ? `/${locale}` : "";
   const studio = [
     SECTION.about,
     SECTION.capabilities,
@@ -137,13 +151,20 @@ export function Footer({
         </p>
         <nav aria-label={translate(FOOTER.legal, locale)} className={styles.links}>
           {license && (
-            <Link href={`/${locale}${LICENSE.path}`} aria-current={path === LICENSE.path ? "page" : undefined}>
+            <Link
+              href={`${site}/${locale}${LICENSE.path}`}
+              aria-current={!mainSite && path === LICENSE.path ? "page" : undefined}
+            >
               {translate(LICENSE.title, locale)}
             </Link>
           )}
-          <Link href={`/${locale}${PRIVACY_PAGE.path}`} aria-current={path === PRIVACY_PAGE.path ? "page" : undefined}>
+          <Link
+            href={`${site}/${locale}${PRIVACY_PAGE.path}`}
+            aria-current={!mainSite && path === PRIVACY_PAGE.path ? "page" : undefined}
+          >
             {translate(PRIVACY_PAGE.title, locale)}
           </Link>
+          {account && <Link href={account}>{translate(ACCOUNT.account, locale)}</Link>}
           <PreferencesLink label={consentLabel("preferences", locale)} />
           <ComplaintsBookLink locale={locale} />
           {!brand && (

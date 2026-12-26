@@ -1,0 +1,4 @@
+// The frame takes no room of its own: its children lay out as if it weren't there.
+.frame {
+  display: contents;
+}

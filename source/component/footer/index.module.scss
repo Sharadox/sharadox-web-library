@@ -146,6 +146,10 @@
       justify-self: center;
     }
   }
+  /* Two columns leave the Cookie Preferences button too narrow for its words on small phones: one column there. */
+  @include below(440px) {
+    grid-template-columns: 1fr;
+  }
 }
 /* The profiles' marks, on one line, centered like everything around them. */
 .social {

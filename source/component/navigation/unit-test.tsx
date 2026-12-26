@@ -54,5 +54,10 @@ test("no action at all leaves the bar and the menu without one", async () => {
   render(<Navigation locale="pt" logo={<a href="/pt">Micael Pires</a>} links={[]} action={null} />);
   expect(screen.queryByRole("link", { name: /Começar um Projeto|Iniciar/ })).toBeNull();
   await act(async () => screen.getByRole("button", { name: "Abrir menu" }).click());
-  expect(within(document.getElementById("menu")!).queryAllByRole("link")).toHaveLength(0);
+  // Only the language switch, which joins the menu on phones.
+  const menu = document.getElementById("menu")!;
+  const others = within(menu)
+    .queryAllByRole("link")
+    .filter((link) => !link.closest('[role="group"]'));
+  expect(others).toHaveLength(0);
 });
