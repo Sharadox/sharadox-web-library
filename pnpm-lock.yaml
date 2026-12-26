@@ -12,8 +12,8 @@ importers:
         specifier: ^0.31.19
         version: 0.31.19(@types/node@24.19.2)(eslint@9.39.5)(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/animation-web-library':
-        specifier: ^0.5.0
-        version: 0.5.0(@react-three/fiber@9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)
+        specifier: 0.5.1-development.99
+        version: 0.5.1-development.99(@react-three/fiber@9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)
       '@sharadox/consent-web-library':
         specifier: ^0.4.3
         version: 0.4.3(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -24,8 +24,8 @@ importers:
         specifier: ^0.10.1
         version: 0.10.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/globe-web-library':
-        specifier: ^0.2.5
-        version: 0.2.5(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.2.6-development.66
+        version: 0.2.6-development.66(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/icon-web-library':
         specifier: ^0.9.1
         version: 0.9.1(react@19.3.1)
@@ -1088,8 +1088,8 @@ packages:
       react-dom:
         optional: true
 
-  '@sharadox/animation-web-library@0.5.0':
-    resolution: {integrity: sha512-7j9+5gbw5GaYu4Kin1Un7hQ17w+FYF6Z9PCMXK8j4lpIREdTj3qFBIf8GFhjeHC/R5g9UqXS6Pho2lASakQK6w==}
+  '@sharadox/animation-web-library@0.5.1-development.99':
+    resolution: {integrity: sha512-lyyuSBjASX/m9aAwIvpSHJLTs2dfujeZGnMlY+gSPCtvXAU8wwXG622OyoHzDmJroKmB64CNdIjWSvApnORjpw==}
     engines: {node: '>=26'}
     peerDependencies:
       '@react-three/fiber': ^9.8.2
@@ -1155,8 +1155,8 @@ packages:
       react:
         optional: true
 
-  '@sharadox/globe-web-library@0.2.5':
-    resolution: {integrity: sha512-9kmOP7zfKYQNWgElfC5cWUulEqXWI8nkvKbT8T+ii/dVTYiAoG5hmpcdeH2r8VZjtaAgO9mqHk3dr9kCxCE0oA==}
+  '@sharadox/globe-web-library@0.2.6-development.66':
+    resolution: {integrity: sha512-w8RoJWr3/TlVYNYRjwu+fr+ZEdqM6AGqe0yllJ+5h/9ybZSuSE7S91jbCCRMl7gCcjvlJD+crTGcjW8EgVABfg==}
     engines: {node: '>=26'}
     hasBin: true
     peerDependencies:
@@ -3806,7 +3806,7 @@ snapshots:
       - eslint
       - vue
 
-  '@sharadox/animation-web-library@0.5.0(@react-three/fiber@9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)':
+  '@sharadox/animation-web-library@0.5.1-development.99(@react-three/fiber@9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)':
     dependencies:
       '@sharadox/web-library': 0.12.1
       motion: 14.14.0(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
@@ -3888,7 +3888,7 @@ snapshots:
     transitivePeerDependencies:
       - next
 
-  '@sharadox/globe-web-library@0.2.5(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@sharadox/globe-web-library@0.2.6-development.66(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@react-three/fiber': 9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)
       '@sharadox/web-library': 0.11.1

@@ -77,6 +77,26 @@ describe.each(["en", "pt"] as const)("the whole page in %s", (locale) => {
     ).toContain(
       '"logo":"https://sharadox.com/source/icon/rounded/black/brand/add/background/square/black/background/index.png"',
     );
+    // Headings never skip a level going down the page (Lighthouse's heading order).
+    let level = 1;
+    for (const heading of document.querySelectorAll("main h1, main h2, main h3, main h4, main h5, main h6")) {
+      const next = Number(heading.tagName[1]);
+      expect(next, heading.textContent ?? "").toBeLessThanOrEqual(level + 1);
+      level = next;
+    }
+    // Text waiting to light up is dimmed by its color, never by opacity, so it keeps its contrast.
+    const statement = document.querySelectorAll<HTMLElement>("#about > p:not([class*=eyebrow]) > span");
+    expect(statement.length).toBeGreaterThan(5);
+    for (const word of statement) {
+      expect(word.style.opacity).toBe("");
+      expect(word.style.getPropertyValue("--lit")).not.toBe("");
+    }
+    const steps = document.querySelectorAll<HTMLElement>("#process [data-dot]");
+    expect(steps).toHaveLength(4);
+    for (const dot of steps) {
+      expect(dot.parentElement!.style.opacity).toBe("");
+      expect(dot.parentElement!.style.getPropertyValue("--lit")).not.toBe("");
+    }
     await act(async () => {
       await vi.dynamicImportSettled();
     });
