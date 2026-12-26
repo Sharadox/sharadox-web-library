@@ -21,12 +21,12 @@ export function About({ locale }: AboutProperties) {
   return (
     <Section id={SECTION.about.id} className={styles.about}>
       <Eyebrow>{translate(SECTION.about, locale)}</Eyebrow>
-      <ScrollWords text={translate(ABOUT.statement, locale)} className={styles.statement} />
+      <ScrollWords text={translate(ABOUT.statement, locale)} className={styles.statement} variable="--lit" />
       <div className={styles.panels}>
         <Reveal className={styles.brand}>
           <div className={styles.copy}>
             <Eyebrow>{translate(brand.eyebrow, locale)}</Eyebrow>
-            <h3>{translate(brand.title, locale)}</h3>
+            <h2>{translate(brand.title, locale)}</h2>
             <p>{translate(brand.text, locale)}</p>
           </div>
           <ol className={styles.parts}>
@@ -38,7 +38,7 @@ export function About({ locale }: AboutProperties) {
         <Reveal delay={0.1} className={styles.business}>
           <div className={styles.copy}>
             <Eyebrow>{translate(business.eyebrow, locale)}</Eyebrow>
-            <h3>{translate(business.title, locale)}</h3>
+            <h2>{translate(business.title, locale)}</h2>
             <p>{translate(business.text, locale)}</p>
           </div>
           <Feed locale={locale} className={styles.feed} />
