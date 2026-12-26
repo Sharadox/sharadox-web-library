@@ -86,10 +86,10 @@ test("on a product's own site, leads sharadox.com's links there on the same bran
       account="https://development.account.sharadox.com/en"
     />,
   );
-  expect(screen.getByRole("link", { name: "Sharadox" }).getAttribute("href")).toBe(
+  expect(screen.getByRole("link", { name: "Sharadox Home" }).getAttribute("href")).toBe(
     "https://development.sharadox.com/en",
   );
-  expect(screen.getByRole("link", { name: "Sharadox Account" }).getAttribute("href")).toBe("/en");
+  expect(screen.queryByRole("link", { name: "Sharadox Account Home" })).toBeNull();
   expect(screen.getByRole("link", { name: "About" }).getAttribute("href")).toBe(
     "https://development.sharadox.com/en#about",
   );
@@ -104,7 +104,7 @@ test("on a product's own site, leads sharadox.com's links there on the same bran
 
 test("on sharadox.com, every link stays on the site and the Account link leads to Account Settings", () => {
   render(<Footer locale="pt" path="/privacy" account="https://account.sharadox.com/pt" />);
-  expect(screen.getByRole("link", { name: "Sharadox" }).getAttribute("href")).toBe("/pt");
+  expect(screen.getByRole("link", { name: "Página Inicial da Sharadox" }).getAttribute("href")).toBe("/pt");
   expect(screen.getByRole("link", { name: "Política de Privacidade" }).getAttribute("href")).toBe("/pt/privacy");
   expect(screen.getByRole("link", { name: "Conta" }).getAttribute("href")).toBe("https://account.sharadox.com/pt");
 });

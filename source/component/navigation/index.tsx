@@ -9,7 +9,6 @@ import { StyleSwitch } from "@sharadox/sharadox-web-library/component/style-swit
 import { CornerSwitch } from "@sharadox/sharadox-web-library/component/corner-switch";
 import { STYLES } from "@sharadox/sharadox-web-library/content/style";
 import { Wordmark } from "@sharadox/sharadox-web-library/component/wordmark";
-import { mainSection } from "@sharadox/sharadox-web-library/utility/main-section";
 import { NAVIGATION } from "@sharadox/sharadox-web-library/content/navigation";
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import { SECTION } from "@sharadox/sharadox-web-library/content/section";
@@ -28,8 +27,7 @@ const WIDE = "(min-width: 1321px)";
 
 /**
  * Fixed top bar that frosts once the page scrolls, with the logo (or a site of the family's own `logo`, `links`,
- * `action` and `styles`) (a main section's lockup on its pages, "[icon] Sharadox / Portfolio": `mainSection`, or the
- * product's on its own site, as two links), the style and language switches, and the account (the Sign In button
+ * `action` and `styles`) (the owner's logo, the same on phones, or a product's lockup in two links: `Wordmark`), the style and language switches, and the account (the Sign In button
  * before the call to start a project, the bell and the Avatar after it). Below 1320px the links open in a menu under
  * the bar (below 720px the style and language switches too), in the bar's frosted background; it scrolls when it
  * doesn't fit (a phone held sideways), and any tap on a link or button in the bar or menu closes it (`useMenu`). The
@@ -72,8 +70,8 @@ export function Navigation({
             <Wordmark
               href={`/${locale}`}
               home={mainSite && `${mainSite}/${locale}`}
-              compact
-              product={product ?? mainSection(path)}
+              product={product}
+              locale={locale}
             />
           )}
           <nav className={styles.links} aria-label={translate(NAVIGATION.main, locale)}>

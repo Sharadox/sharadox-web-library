@@ -65,6 +65,7 @@ export function Footer({
         href={`/${locale}`}
         home={mainSite && `${mainSite}/${locale}`}
         product={mainSite ? product : undefined}
+        locale={locale}
       />
     ),
     email: SITE.email,
