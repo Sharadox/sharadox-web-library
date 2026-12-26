@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@sharadox/account-web-library':
-        specifier: ^0.31.20
-        version: 0.31.20(@types/node@24.19.2)(eslint@9.39.5)(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.31.21-development.357
+        version: 0.31.21-development.357(@types/node@24.19.2)(eslint@9.39.5)(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/animation-web-library':
         specifier: ^0.5.1
         version: 0.5.1(@react-three/fiber@9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)
@@ -1073,8 +1073,8 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@sharadox/account-web-library@0.31.20':
-    resolution: {integrity: sha512-JV3h4EQQnUQVvC3gNx3Pp90k2tU98EgMr2i/T45CUgYftrOyx7XdXsqm1LTL9zYm8DWoVbolYYuxdLpaLIWOMw==}
+  '@sharadox/account-web-library@0.31.21-development.357':
+    resolution: {integrity: sha512-tWJzGBxMjYmPRJm0K4CXh3hUHb+JAw7jCgET+8SPmPI6Es1MHceLlxnzVz9cpauD2CtLDhosPfCPeqOItkV4UA==}
     engines: {node: '>=26'}
     peerDependencies:
       next: '>=16'
@@ -3781,7 +3781,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@sharadox/account-web-library@0.31.20(@types/node@24.19.2)(eslint@9.39.5)(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@sharadox/account-web-library@0.31.21-development.357(@types/node@24.19.2)(eslint@9.39.5)(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@sharadox/database-web-library': 0.8.1(eslint@9.39.5)
       '@sharadox/email-web-library': 0.10.1

@@ -69,7 +69,7 @@
   },
   "homepage": "https://github.com/Sharadox/sharadox-web-library#readme",
   "dependencies": {
-    "@sharadox/account-web-library": "^0.31.20",
+    "@sharadox/account-web-library": "0.31.21-development.357",
     "@sharadox/animation-web-library": "^0.5.1",
     "@sharadox/consent-web-library": "^0.4.3",
     "@sharadox/email-web-library": "^0.10.1",
