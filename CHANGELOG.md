@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.61.3
+
+Sharadox's sites keep the system cursor: PageFrame no longer draws the custom circular cursor (sharadox.com, micaelpires.com and account.sharadox.com).
+
 ## 0.61.2
 
 The bar's icons are 14 px, the size of its words: the style switches' and the account's (Sign In, the Avatar's account icon, the bell).
