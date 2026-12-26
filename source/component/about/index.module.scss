@@ -11,6 +11,10 @@
   letter-spacing: -0.045em;
   line-height: 1.08;
   max-width: 24ch;
+  /* Each word waits in the dimmest text color, which still reads on every ground, and lights up to the full one. */
+  > span {
+    color: color-mix(in srgb, var(--foreground) calc(var(--lit, 1) * 100%), var(--foreground-3));
+  }
 }
 /* The room inside each half. */
 $room: clamp(24px, 3.4vw, 48px);
@@ -29,7 +33,7 @@ $room: clamp(24px, 3.4vw, 48px);
     background: var(--background);
     padding: $room;
   }
-  h3 {
+  h2 {
     font-size: clamp(1.6rem, 2.8vw, 2.5rem);
     letter-spacing: -0.04em;
     text-wrap: balance;
