@@ -13,8 +13,11 @@ export const PRIVACY_PAGE = {
 } as const;
 
 /**
- * What sharadox.com really collects and who handles it: the contact form (checked for bots by Vercel BotID), and the
- * language and style it remembers.
+ * What sharadox.com really collects and who handles it: the contact form (checked for bots by Vercel BotID), the
+ * Sharadox Accounts on their own site, account.sharadox.com (account-web-library's model: Authentication Codes by
+ * email, Authenticator Applications, Avatars in Amazon S3, a Sign In's Access kept in a cookie for every sharadox.com
+ * site, Punishments, deletion after 2 years without signing in after warnings at 6, 3 and 1 months, daily encrypted
+ * backups kept 35 days), and the language, style and accounts it remembers.
  * Change it whenever any of that changes, and move `updated` to that day. The registered name, tax number and full
  * address of the business belong in `controller` once confirmed.
  */
@@ -25,7 +28,7 @@ export const PRIVACY: PrivacyOptions = {
     email: SITE.email,
     website: SITE.url,
   },
-  updated: "2026-12-06",
+  updated: "2026-12-25",
   consentRecord: true,
   contactForm: {
     fields: [
@@ -39,19 +42,39 @@ export const PRIVACY: PrivacyOptions = {
   remembered: [
     { en: "the language you chose", pt: "o idioma que escolheu" },
     { en: "the style you chose", pt: "o estilo que escolheu" },
+    {
+      en: "the accounts you sign in to on this browser, for every Sharadox site at sharadox.com",
+      pt: "as contas em que entra neste navegador, para todos os sites da Sharadox em sharadox.com",
+    },
   ],
+  botCheck: true,
+  accounts: {
+    cookieDays: 400,
+    backupDays: 35,
+    inactivityYears: 2,
+    inactivityWarningMonths: [6, 3, 1],
+    punishments: true,
+  },
   recipients: [
     {
       name: "Vercel",
       purpose: {
-        en: "hosts the website, and checks that the form is sent by a person, not a bot",
-        pt: "aloja o website, e verifica que o formulário é enviado por uma pessoa, e não por um robô",
+        en: "hosts the website and its Accounts, and checks that the forms are sent by a person, not a bot",
+        pt: "aloja o website e as suas Contas, e verifica que os formulários são enviados por uma pessoa, e não por um robô",
       },
       location: { en: "United States", pt: "Estados Unidos" },
     },
     {
+      name: "Neon",
+      purpose: { en: "keeps the Accounts' database", pt: "guarda a base de dados das Contas" },
+      location: { en: "United States", pt: "Estados Unidos" },
+    },
+    {
       name: "Amazon Web Services",
-      purpose: { en: "sends the form's messages by email", pt: "envia as mensagens do formulário por email" },
+      purpose: {
+        en: "sends the form's messages and the Accounts' emails (Authentication Codes and notices, such as inactivity warnings), keeps the Avatars, and keeps the database's encrypted backups in a storage place of their own for 35 days",
+        pt: "envia as mensagens do formulário e os emails das Contas (Códigos de Autenticação e avisos, como os de inatividade), guarda os Avatares, e guarda as cópias de segurança cifradas da base de dados num local próprio durante 35 dias",
+      },
       location: { en: "United States", pt: "Estados Unidos" },
     },
     {

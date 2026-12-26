@@ -39,7 +39,8 @@
 }
 .links {
   display: flex;
-  gap: 28px;
+  /* 20px apart (28px before the account joined the bar), so Portuguese's longer words still fit beside it. */
+  gap: 20px;
   /* Next to the wordmark; the switches and button stay on the right. */
   margin: 0 auto 0 28px;
   font-size: 14px;
@@ -67,7 +68,7 @@
       transform-origin: left;
     }
   }
-  @include below(1200px) {
+  @include below(1320px) {
     display: none;
   }
 }
@@ -75,7 +76,7 @@
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   @include below(520px) {
     gap: 6px;
     .callToAction {
@@ -109,7 +110,7 @@
   &[aria-expanded="true"] span:last-child {
     transform: translateY(-3.7px) rotate(-45deg);
   }
-  @include below(1200px) {
+  @include below(1320px) {
     display: flex;
   }
 }
@@ -152,7 +153,7 @@
       color: var(--foreground-3);
     }
   }
-  @media (min-width: 1201px) {
+  @media (min-width: 1321px) {
     display: none;
   }
 }
@@ -164,18 +165,59 @@
   gap: 16px;
   margin-top: 26px;
 }
-.menuStyle {
+/* Below 720px the style and language switches move into the menu, leaving the bar room for the logo (a product's
+   lockup too), the account and the menu button. */
+.menuStyle,
+.menuLanguage {
   display: none !important;
-  @include below(400px) {
+  @include below(720px) {
     display: flex !important;
   }
 }
-.style {
-  @include below(400px) {
+.style,
+.language {
+  @include below(720px) {
     display: none !important;
   }
 }
-/* With the corner switch beside the color one, the two leave the bar for the menu at a wider width. */
+
+/* The account's two places in the bar: each a box of its own, centered with the buttons beside it, its interface
+   buttons the bar's small size (as Start a Project). */
+.account {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  --interface-button-height: 36px;
+  --interface-button-padding: 0 16px;
+  --interface-button-size: 14px;
+  &:empty {
+    display: none;
+  }
+}
+
+/* The bar has no room for the Sign In button's words beside every link and Start a Project: it keeps its icon, a
+   round button of the bar's height, and its name for assistive technology (the label is its only span). */
+.account[data-account="signed-out"] {
+  a {
+    width: 36px;
+    padding: 0;
+  }
+  a > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+/* Signed in, the bell and the Avatar take Start a Project's place in the bar (it stays in the menu and on the home
+   page), so the bar keeps inside its frame in both languages. */
+.end:has(.account[data-account="signed-in"]:not(:empty)) .callToAction {
+  display: none;
+}
+/* With the corner switch beside the color one, the two leave the bar for the menu at 600px (the 720px rule above
+   now moves every switch first; this stays the floor should that rule change). */
 .two-switches {
   .menuStyle {
     @include below(600px) {

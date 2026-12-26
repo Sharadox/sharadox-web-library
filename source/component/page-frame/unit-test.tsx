@@ -3,19 +3,33 @@ import { cleanup, render } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
 vi.mock("@sharadox/pointer-web-library/cursor", () => ({ Cursor: () => <i data-testid="cursor" /> }));
+interface Seen {
+  path?: string;
+  mainSite?: string;
+  product?: string;
+  account?: unknown;
+}
+const navigation: Seen[] = [];
+const footer: Seen[] = [];
 vi.mock("@sharadox/sharadox-web-library/component/navigation", () => ({
-  Navigation: ({ path, links }: { path?: string; links?: unknown[] }) => (
-    <nav data-testid="navigation" data-links={links?.length}>
-      {path ?? "home"}
-    </nav>
-  ),
+  Navigation: (properties: Seen & { links?: unknown[] }) => {
+    navigation.push(properties);
+    return (
+      <nav data-testid="navigation" data-links={properties.links?.length}>
+        {properties.path ?? "home"}
+      </nav>
+    );
+  },
 }));
 vi.mock("@sharadox/sharadox-web-library/component/footer", () => ({
-  Footer: ({ path, credit }: { path?: string; credit?: boolean }) => (
-    <footer data-testid="footer" data-credit={credit}>
-      {path ?? "home"}
-    </footer>
-  ),
+  Footer: (properties: Seen & { credit?: boolean }) => {
+    footer.push(properties);
+    return (
+      <footer data-testid="footer" data-credit={properties.credit}>
+        {properties.path ?? "home"}
+      </footer>
+    );
+  },
 }));
 vi.mock("@sharadox/sharadox-web-library/component/consent", () => ({
   Consent: ({ locale }: { locale: string }) => <i data-testid="consent">{locale}</i>,
@@ -68,7 +82,48 @@ test("leads the home page's navigation and footer home, and leaves out empty slo
   expect(getByTestId("navigation").textContent).toBe("home");
 });
 
-test("passes a site of the family's own navigation and footer settings on", () => {
+test("reads the account from the account site on the same branch by default, its Account Settings in the footer", () => {
+  vi.stubEnv("VERCEL_ENV", "preview");
+  vi.stubEnv("VERCEL_GIT_COMMIT_REF", "development");
+  navigation.length = 0;
+  footer.length = 0;
+  render(
+    <PageFrame locale="pt">
+      <p>Início</p>
+    </PageFrame>,
+  );
+  const account = navigation[0]!.account as { href: string; signedOut: unknown; signedIn: unknown };
+  expect(account.href).toBe("https://development.account.sharadox.com/pt");
+  expect(footer[0]!.account).toBe("https://development.account.sharadox.com/pt");
+  vi.unstubAllEnvs();
+});
+
+test("a product's own site passes its account, sharadox.com's address and its lockup to the bar and the footer", () => {
+  navigation.length = 0;
+  footer.length = 0;
+  const account = { href: "/en", signedOut: <i />, signedIn: <i /> };
+  render(
+    <PageFrame locale="en" path="/rules" mainSite="https://sharadox.com" product="account" account={account}>
+      <p>Rules</p>
+    </PageFrame>,
+  );
+  expect(navigation[0]).toMatchObject({
+    path: "/rules",
+    mainSite: "https://sharadox.com",
+    product: "account",
+    account,
+  });
+  expect(footer[0]).toMatchObject({
+    path: "/rules",
+    mainSite: "https://sharadox.com",
+    product: "account",
+    account: "/en",
+  });
+});
+
+test("passes a site of the family's own navigation and footer settings on, without Sharadox's account", () => {
+  navigation.length = 0;
+  footer.length = 0;
   const { getByTestId } = render(
     <PageFrame locale="en" navigation={{ links: [] }} footer={{ credit: true }}>
       <p>Page</p>
@@ -76,4 +131,7 @@ test("passes a site of the family's own navigation and footer settings on", () =
   );
   expect(getByTestId("navigation").getAttribute("data-links")).toBe("0");
   expect(getByTestId("footer").getAttribute("data-credit")).toBe("true");
+  // Its own domain signs in apart: no account unless it passes one.
+  expect(navigation[0]!.account).toBeUndefined();
+  expect(footer[0]!.account).toBeUndefined();
 });

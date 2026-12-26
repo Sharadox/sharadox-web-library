@@ -1,6 +1,15 @@
 import type { ReactNode } from "react";
+import type { SharadoxProduct } from "@sharadox/sharadox-brand-web-library/sharadox-product-name/type";
 import type { StyleConfiguration } from "@sharadox/style-web-library/definition/type";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
+
+/** The account's two places in the bar. */
+export interface NavigationAccount {
+  /** Before the call to start a project while nobody is signed in: the Sign In button. */
+  signedOut: ReactNode;
+  /** After it while someone is: the Communication bell and the Avatar with its menu. */
+  signedIn: ReactNode;
+}
 
 /** A section the bar links to: its id on the home page and its name in each language. */
 export interface NavigationLink {
@@ -16,6 +25,12 @@ export interface NavigationProperties {
    * the home page, and the language links keep the visitor on this page.
    */
   path?: string;
+  /** sharadox.com's address on the same branch, on a product's own site (see `PageFrameProperties`). */
+  mainSite?: string;
+  /** The product whose lockup the logo is; by default the page's main section's (`mainSection(path)`). */
+  product?: SharadoxProduct;
+  /** The account's slots; nothing of the account without them. */
+  account?: NavigationAccount;
   /** The logo, linking home: Sharadox's `Wordmark` (with the page's section lockup) by default. */
   logo?: ReactNode;
   /** The home page's sections the bar links to: Sharadox's by default; none with `[]`. */

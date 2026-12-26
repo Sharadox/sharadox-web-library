@@ -6,7 +6,7 @@ import type { ConsentConfiguration } from "@sharadox/consent-web-library/consent
  */
 export const CONSENT_CONFIGURATION = {
   storageKey: "consent",
-  version: 1,
+  version: 2,
   categories: [{ key: "required", required: true }],
 } as const satisfies ConsentConfiguration;
 
@@ -14,15 +14,15 @@ export const CONSENT_CONFIGURATION = {
 export const CONSENT = {
   title: { en: "Cookies", pt: "Cookies" },
   text: {
-    en: "We keep only what the site needs to work: a cookie that remembers your language, and the style you chose, stored in your browser. Nothing tracks you.",
-    pt: "Guardamos apenas o que o site precisa para funcionar: um cookie que lembra o seu idioma, e o estilo que escolheu, guardado no seu browser. Nada o segue.",
+    en: "We keep only what the site needs to work: cookies that remember your language and, once you sign in, your account, and the style you chose, stored in your browser. Nothing tracks you.",
+    pt: "Guardamos apenas o que o site precisa para funcionar: cookies que lembram o seu idioma e, depois de entrar, a sua conta, e o estilo que escolheu, guardado no seu browser. Nada o segue.",
   },
   categories: {
     required: {
       title: { en: "Required", pt: "Necessários" },
       text: {
-        en: "Your language (a cookie) and style (in your browser's storage), and this answer.",
-        pt: "O seu idioma (um cookie) e estilo (no armazenamento do browser), e esta resposta.",
+        en: "Your language and the accounts signed in on this browser, for every sharadox.com site (cookies), your style (in your browser's storage), and this answer.",
+        pt: "O seu idioma e as contas com sessão iniciada neste browser, para todos os sites sharadox.com (cookies), o seu estilo (no armazenamento do browser), e esta resposta.",
       },
     },
   },

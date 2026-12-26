@@ -38,3 +38,24 @@ test("in a product or main section, its lockup links home, named after it", () =
   expect(link.querySelector(".lockup .product")).not.toBeNull();
   expect(link.querySelector(".logotype")).toBeNull();
 });
+
+test("on a product's own site, its lockup is two links: the icon and Sharadox home, the product's name its home", () => {
+  render(<Wordmark href="/pt" home="https://development.sharadox.com/pt" compact product="account" />);
+  const brand = screen.getByRole("link", { name: "Sharadox" });
+  expect(brand.getAttribute("href")).toBe("https://development.sharadox.com/pt");
+  expect(brand.querySelector(".logotype")).not.toBeNull();
+  // Where the bar has no room, the icon alone stands for the logotype ("[icon] / Account").
+  expect(brand.querySelector(".icon")!.getAttribute("viewBox")).toBe("0 0 32 32");
+  const product = screen.getByRole("link", { name: "Sharadox Account" });
+  expect(product.getAttribute("href")).toBe("/pt");
+  expect(product.querySelector(".separator svg")).not.toBeNull();
+  expect(product.querySelector(".product")!.getAttribute("aria-hidden")).toBe("true");
+  expect(brand.parentElement).toBe(product.parentElement);
+  expect(brand.parentElement!.className).toBe("lockup compact");
+});
+
+test("the footer's two links keep the full logotype", () => {
+  render(<Wordmark href="/en" home="https://sharadox.com/en" product="account" />);
+  expect(screen.getByRole("link", { name: "Sharadox" }).querySelector(".icon")).toBeNull();
+  expect(screen.getByRole("link", { name: "Sharadox" }).parentElement!.className).toBe("lockup");
+});

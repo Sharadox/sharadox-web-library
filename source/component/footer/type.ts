@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { SharadoxProduct } from "@sharadox/sharadox-brand-web-library/sharadox-product-name/type";
 import type { StyleConfiguration } from "@sharadox/style-web-library/definition/type";
 import type { Locale, Translated } from "@sharadox/sharadox-web-library/content/locale/type";
 
@@ -33,6 +34,12 @@ export interface FooterProperties {
    * the home page, and the language links keep the visitor on this page.
    */
   path?: string;
+  /** sharadox.com's address on the same branch, on a product's own site (see `PageFrameProperties`). */
+  mainSite?: string;
+  /** The product whose lockup the logo is, on its own site. */
+  product?: SharadoxProduct;
+  /** Account Settings' address, for the Account link; none without it. */
+  account?: string;
   /** Another site of the family's own brand; Sharadox's (with its slogan, profiles and review form) by default. */
   brand?: FooterBrand;
   /** The Services and Studio columns and Start a Project (the home page's sections). Default true. */
