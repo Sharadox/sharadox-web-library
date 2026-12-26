@@ -1,5 +1,4 @@
 import { OffscreenLoops } from "@sharadox/animation-web-library/offscreen-loops";
-import { Cursor } from "@sharadox/pointer-web-library/cursor";
 import { Consent } from "@sharadox/sharadox-web-library/component/consent";
 import { Footer } from "@sharadox/sharadox-web-library/component/footer";
 import { Navigation } from "@sharadox/sharadox-web-library/component/navigation";
@@ -11,7 +10,7 @@ import type { PageFrameProperties } from "@sharadox/sharadox-web-library/compone
 /**
  * Everything around a page of the Sharadox site, the same on every page: the navigation, the page's content in
  * `<main>` and the footer, with the site-wide behavior around them (endless animations rest while their section is off
- * screen). Page-specific pieces go in `before`, `aside` and
+ * screen). The pointer is the system's own: Sharadox's sites have no custom cursor. Page-specific pieces go in `before`, `aside` and
  * `after`; another site of the family sets its bar and footer with `navigation` and `footer`. The account is in the
  * bar and the footer on every page of a Sharadox site: read in the browser from the account site on the same branch
  * (`remoteAccount`), unless the site passes its own (the account site, `account`, with `mainSite` and its
@@ -38,7 +37,6 @@ export function PageFrame({
   const account = given ?? (family ? undefined : remoteAccount(locale, branchAddress(SITE.accountUrl)));
   return (
     <>
-      <Cursor />
       {before}
       <Navigation {...navigation} locale={locale} path={path} mainSite={mainSite} product={product} account={account} />
       {aside}

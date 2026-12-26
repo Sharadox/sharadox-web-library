@@ -2,7 +2,6 @@
 import { cleanup, render } from "@testing-library/react";
 import { afterEach, expect, test, vi } from "vitest";
 
-vi.mock("@sharadox/pointer-web-library/cursor", () => ({ Cursor: () => <i data-testid="cursor" /> }));
 interface Seen {
   path?: string;
   mainSite?: string;
@@ -56,17 +55,8 @@ test("puts the page between the navigation and the footer, with every slot in it
   const order = [...container.children].map(
     (element) => element.getAttribute("data-testid") ?? element.tagName.toLowerCase(),
   );
-  expect(order).toEqual([
-    "cursor",
-    "before",
-    "navigation",
-    "aside",
-    "main",
-    "offscreen-loops",
-    "footer",
-    "after",
-    "consent",
-  ]);
+  // Sharadox's sites keep the system cursor (owner, 2026-12-26): no custom cursor in the frame.
+  expect(order).toEqual(["before", "navigation", "aside", "main", "offscreen-loops", "footer", "after", "consent"]);
   expect(container.querySelector("main")!.textContent).toBe("Page");
   expect(getByTestId("navigation").textContent).toBe("/privacy");
   expect(getByTestId("footer").textContent).toBe("/privacy");
@@ -78,7 +68,8 @@ test("leads the home page's navigation and footer home, and leaves out empty slo
       <p>Início</p>
     </PageFrame>,
   );
-  expect(container.children).toHaveLength(1 + 5);
+  // The navigation, the page, the animation rest, the footer and the cookie panel: no cursor, no empty slots.
+  expect(container.children).toHaveLength(5);
   expect(getByTestId("navigation").textContent).toBe("home");
 });
 
