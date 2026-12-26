@@ -114,9 +114,10 @@ $glow: 35%;
     color: var(--foreground);
   }
 }
+// 14 px, the size of the bar's words and of every icon in it.
 @mixin style-switch-icon {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   fill: none;
   stroke: currentColor;
   stroke-width: 1.3;

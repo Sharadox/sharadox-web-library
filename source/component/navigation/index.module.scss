@@ -182,7 +182,8 @@
 }
 
 /* The account's two places in the bar: each a box of its own, centered with the buttons beside it, its interface
-   buttons the bar's small size (as Start a Project). */
+   buttons the bar's small size (as Start a Project), their icons 14 px like the bar's words and every other icon in
+   it (the Sign In button's and the Avatar button's account icon, the bell's). */
 .account {
   display: flex;
   align-items: center;
@@ -190,6 +191,7 @@
   --interface-button-height: 36px;
   --interface-button-padding: 0 16px;
   --interface-button-size: 14px;
+  --interface-button-icon-size: 14px;
   &:empty {
     display: none;
   }

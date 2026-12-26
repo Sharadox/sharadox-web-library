@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.61.2
+
+The bar's icons are 14 px, the size of its words: the style switches' and the account's (Sign In, the Avatar's account icon, the bell).
+
 ## 0.61.1
 
 Faster and fully accessible home page: the hero's entrance plays in CSS, so its text shows without waiting for scripts (mobile Largest Contentful Paint 7 s → 1.5 s); the About statement and the process steps wait in the dimmest text color (--foreground-3) instead of being faded by opacity, which failed the contrast check; the About halves' headings are level 2, so headings no longer skip a level; uses globe-web-library 0.2.6 (static sphere without a graphics card, three.js loaded only when it draws) and animation-web-library 0.5.1.
