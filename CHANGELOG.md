@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.61.4
+
+No client module reaches the database: a test walks every client module (the account pieces in the bar included) and fails on kysely or the database library; the account rules take the Ban Punishment's identifier from its browser-safe module.
+
 ## 0.61.3
 
 Sharadox's sites keep the system cursor: PageFrame no longer draws the custom circular cursor (sharadox.com, micaelpires.com and account.sharadox.com).
