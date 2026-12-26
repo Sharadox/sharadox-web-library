@@ -3,11 +3,13 @@ import type React from "react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { CONTACT_NEED_EVENT } from "@sharadox/sharadox-web-library/utility/contact-need";
 import { installBrowserEnvironment } from "@sharadox/test-web-library/browser-environment";
-import type { ContactState } from "@sharadox/sharadox-web-library/action/send-contact/type";
+import type { ContactState } from "@sharadox/sharadox-web-library/action/contact-send/type";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
 
-const Globe = vi.fn<(properties: { palette: { dark: boolean } }) => React.ReactNode>(() => <div data-testid="globe" />);
+const Globe = vi.fn<(properties: { palette: { dark: boolean }; landPoints?: string }) => React.ReactNode>(() => (
+  <div data-testid="globe" />
+));
 vi.mock("@sharadox/globe-web-library/globe", () => ({ Globe }));
 const { Navigation } = await import("@sharadox/sharadox-web-library/component/navigation");
 const { StyleSwitch } = await import("@sharadox/sharadox-web-library/component/style-switch");
@@ -164,6 +166,11 @@ describe("Globe", () => {
     render(<SharadoxGlobe />);
     expect(Globe.mock.lastCall![0].palette.dark).toBe(true);
   });
+
+  test("loads its land dots from the site's static folder", () => {
+    render(<SharadoxGlobe />);
+    expect(Globe.mock.lastCall![0]).toMatchObject({ landPoints: "/source/globe/land.bin" });
+  });
 });
 
 describe("Button", () => {
@@ -234,6 +241,10 @@ describe("ContactForm", () => {
     expect(field("phone").getAttribute("type")).toBe("tel");
     // A country picker (Portugal first) beside the digits, which the form receives with the calling code.
     expect(screen.getByRole("button", { name: "País: Portugal +351" })).toBeDefined();
+    // Countries are named in European Portuguese (pt-PT), never Intl's Brazilian default for a bare "pt".
+    fireEvent.click(screen.getByRole("button", { name: "País: Portugal +351" }));
+    expect(screen.getAllByRole("option").map((option) => option.textContent)).toContain("Irão+98");
+    fireEvent.click(screen.getByRole("button", { name: "País: Portugal +351" }));
     fill({ phone: "91a2 345-678" });
     expect(field("phone").value).toBe("912345678");
     expect(document.querySelector<HTMLInputElement>('[name="phone"]')!.value).toBe("+351 912345678");
@@ -263,5 +274,19 @@ describe("ContactForm", () => {
     await act(async () => fireEvent.submit(document.querySelector("form")!));
     expect(screen.getByRole("button", { name: /A enviar/ })).toBeTruthy();
     await act(async () => finish({ status: "idle" }));
+  });
+});
+
+describe("Navigation logo", () => {
+  test("a main section's pages carry its lockup in the bar; the others the Sharadox logotype", () => {
+    const { rerender } = render(<Navigation locale="en" path="/portfolio/luis-pires-decor-website-and-rebranding" />);
+    const header = () => document.querySelector("header")!;
+    expect(screen.getByRole("link", { name: "Sharadox Portfolio" }).getAttribute("href")).toBe("/en");
+    expect(header().querySelector(".lockup .product")).not.toBeNull();
+    for (const path of ["", "/license", "/privacy"]) {
+      rerender(<Navigation locale="en" path={path} />);
+      expect(screen.getByRole("link", { name: "Sharadox" })).toBeTruthy();
+      expect(header().querySelector(".lockup")).toBeNull();
+    }
   });
 });

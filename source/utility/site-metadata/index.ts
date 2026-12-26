@@ -6,7 +6,8 @@ import type { SiteMetadataOptions } from "@sharadox/sharadox-web-library/utility
 
 /**
  * A page's metadata for the Sharadox site: its title (the site's name follows it), description, address in every
- * language and share image; the rest is the site's own.
+ * language; its own share card is its segment's `opengraph-image` file (metadata-web-library's `pageShareImage`),
+ * which Next.js names itself; the rest is the site's own.
  *
  * @example
  * export const generateMetadata = async ({ params }) =>
@@ -21,6 +22,5 @@ export function siteMetadata({ locale, path, title, description }: SiteMetadataO
     path,
     title,
     description,
-    image: { path: `/${locale}/opengraph-image`, alt: SITE.name },
   });
 }

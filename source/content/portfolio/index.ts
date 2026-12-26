@@ -3,7 +3,7 @@ import { SITE } from "@sharadox/sharadox-web-library/content/site";
 /**
  * The portfolio: the work Sharadox has made, newest first, and the words around it. A project's `services` are
  * service card keys (content/services), so its chips use the cards' own names. Its screens are its first screen on a
- * computer and on a phone, kept in the site's `public/portfolio/<key>/` folder. Each project has a page of its own
+ * computer and on a phone, kept in the site's `public/source/portfolio/<key>/` folder (served at `/source/portfolio/<key>/`). Each project has a page of its own
  * (`/portfolio/<key>`), where its chapters show the website's own components running live.
  */
 export const PORTFOLIO = {
@@ -79,8 +79,16 @@ export const PORTFOLIO = {
       ],
       /** Its first screen, captured from the live site: on a computer (1440 by 900) and on a phone (390 by 844). */
       screens: {
-        computer: { src: "/portfolio/luis-pires-decor-website-and-rebranding/computer.webp", width: 1440, height: 900 },
-        phone: { src: "/portfolio/luis-pires-decor-website-and-rebranding/phone.webp", width: 520, height: 1125 },
+        computer: {
+          src: "/source/portfolio/luis-pires-decor-website-and-rebranding/computer.webp",
+          width: 1440,
+          height: 900,
+        },
+        phone: {
+          src: "/source/portfolio/luis-pires-decor-website-and-rebranding/phone.webp",
+          width: 520,
+          height: 1125,
+        },
       },
       /**
        * Its page's chapters, in order: each is one part of the website we're proud of, what it is, a few details of how

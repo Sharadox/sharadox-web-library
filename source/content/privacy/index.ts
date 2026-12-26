@@ -13,7 +13,8 @@ export const PRIVACY_PAGE = {
 } as const;
 
 /**
- * What sharadox.com really collects and who handles it: the contact form, and the language and style it remembers.
+ * What sharadox.com really collects and who handles it: the contact form (checked for bots by Vercel BotID), and the
+ * language and style it remembers.
  * Change it whenever any of that changes, and move `updated` to that day. The registered name, tax number and full
  * address of the business belong in `controller` once confirmed.
  */
@@ -24,7 +25,7 @@ export const PRIVACY: PrivacyOptions = {
     email: SITE.email,
     website: SITE.url,
   },
-  updated: "2026-11-13",
+  updated: "2026-12-06",
   consentRecord: true,
   contactForm: {
     fields: [
@@ -42,7 +43,10 @@ export const PRIVACY: PrivacyOptions = {
   recipients: [
     {
       name: "Vercel",
-      purpose: { en: "hosts the website", pt: "aloja o website" },
+      purpose: {
+        en: "hosts the website, and checks that the form is sent by a person, not a bot",
+        pt: "aloja o website, e verifica que o formulário é enviado por uma pessoa, e não por um robô",
+      },
       location: { en: "United States", pt: "Estados Unidos" },
     },
     {

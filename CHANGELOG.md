@@ -2,6 +2,66 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.60.1
+
+Text reaches WCAG AA contrast in every color style (foreground-3 #7d7d7d on Black, #6b6b6b on White), and the dispute notice's links are underlined.
+
+## 0.60.0
+
+Sites of the family (micaelpires.com) get Sharadox's bar and footer with their own identity: PageFrame's navigation and footer settings (logo, links, action, styles; brand, sections, license, credit), the Website by Sharadox credit line, the corner styles (CORNER_STYLES) and CornerSwitch, PrivacyPage's policy, renderShareImage's logo, headline and background, and the base stylesheet as a Sass mixin (style/base). sharadox.com's defaults are unchanged.
+
+## 0.59.0
+
+One logo for every Sharadox site: component/logo Logo({ product?, compact? }), 28px high (sharadox.com's size; the design site uses it too, so they cannot drift). Main sections: a page whose first path segment is a section the brand draws (mainSection(path), "/portfolio/…") carries its lockup "[icon] Sharadox / Portfolio" in the bar ("[icon] / Portfolio" below 1280px, the link named "Sharadox Portfolio") and on its share card (renderShareImage reads the page's path). Wordmark takes product. sharadox-brand-web-library 0.4.
+
+## 0.58.0
+
+The "Atlas" share card, approved by the owner: sharadox.com's hero as a card, its dotted globe turned to the Algarve with white arcs from Almancil to the world and its dashed guide lines (asset/share-card-background, drawn by `pnpm share-card-background:build` and checked by a test), the logotype or with `product` a product's lockup ("[icon] Sharadox / Design"), the slogan in the hero's lines (shrunk to fit in Portuguese) or the page's balanced title and its description in the middleground, ending at a word, and the site's address; no rainbow. Lines are broken by the library (`lines`, `fittedSize`, `textWidth` from Geist's advances in content/font-advance, `pnpm font-advance:build`), so satori draws even gaps between words. The horizon dots (utility/horizon-dots) are gone.
+
+## 0.57.0
+
+Every page's own share card: renderShareImage takes the page's title and description (and the site's address), the home page keeping the slogan; content/page lists every page with its title and description (sitePages, sitePage); siteMetadata names no image: each page's own card is its segment's opengraph-image file, which Next.js names (metadata-web-library 0.13's pageShareImage).
+
+## 0.56.1
+
+Every static file the site serves is under `/source/` (owner's rule, 2026-12-13): `content/static-file` (`STATIC_FILE`) names the profile picture, the brand's generated `/source/icon/rounded/black/brand/add/background/square/black/background/index.png` (the JSON-LD logo), and the globe's land dots, `/source/globe/land.bin`; the portfolio's screens are at `/source/portfolio/<key>/`.
+
+The bar shows only the Sharadox icon at the phone menu width (1200px and below); the footer keeps the full logotype. The logo is in the Sharadox brand color of the color style (sharadox-brand-web-library 0.2.0).
+
+## 0.56.0
+
+The new Sharadox brand from @sharadox/sharadox-brand-web-library: the bar and the footer show the logotype (Wordmark), the share card draws it at the top, and the social images draw the rounded icon.
+
+## 0.55.1
+
+Emails carry the new Sharadox logotype (the rounded icon and the name, one image, 141 by 34): black with a white outline, white in dark themes.
+
+## 0.55.0
+
+Actions named by their verb: `action/send-contact` → `action/contact-send`, `component/process/measure-stops` → `component/process/stop-measure`; uses form-web-library's `contact-send` (`createContactSend`); scripts `documentation:build`.
+
+## 0.54.11
+
+form-web-library 0.9.2: the contact form's phone field names countries in European Portuguese (pt-PT) on Portuguese pages, not Intl's Brazilian default for a bare `pt`.
+
+## 0.54.10
+
+Bare language tags (`<html lang>`, hreflang and structured data say `pt`, `en`); amounts and launch dates are formatted with LOCALES.regionalTag: English is now American (`November 17, 2026`).
+
+## 0.54.9
+
+Contact form behind Vercel BotID (through form-web-library 0.9.0): bots are refused before anything is counted or sent. The privacy policy says Vercel checks that the form is sent by a person (updated 2026-12-06). Section's default padding has no specificity (`:where`), so a section's own padding (About, the license page) wins whatever order the stylesheets load in; before, the winner changed with the bundle's chunking.
+
+PrivacyPage takes remembered: what else a site of the family keeps in the browser.
+
+## 0.54.8
+
+Headings are back in sentence case (the slogan, page and section titles, questions, project chapters); buttons, menus and labels stay in Title Case.
+
+## 0.54.7
+
+Every title is in Title Case ("Technologies That Simplify the World.", "Tecnologias que Simplificam o Mundo."), the questions and the 404 page too, except those shown in capitals.
+
 ## 0.54.6
 
 Workflows from git-hub-action-library v0.2.2: npm Trusted Publishing only
@@ -60,6 +120,16 @@ The tokens forward style-web-library's `style-helper` instead of defining $ease,
 ## 0.52.0
 
 Shared helpers instead of local copies: web-library separated (utility/separate is now a re-export, removed in 0.53) and twoDigits, animation-web-library EASE, scroll-web-library useScrolledPast (navigation), consent-web-library consentCopy and consentLabel (CONSENT holds only title, text and categories), form-web-library contactProblems and choice requests (contact-need wraps requestChoices), email-web-library subpaths and inlineImage
+
+## 0.51.2
+
+- Sass without deprecated functions; American spelling (#145)
+
+## 0.51.1
+
+- Workflows from the shared source (#139)
+- Workflows from the shared source (#140)
+- Latest Sharadox libraries: test-web-library ^0.3.2 (#144)
 
 ## 0.51.0
 
@@ -120,6 +190,10 @@ About redesigned as two numbered chapters, each words then one picture: 01 Brand
 ## 0.37.0
 
 Component/service-shortcut ServiceShortcut (number, name, kinds, chevron on hover, glow): the service index under the hero and the sticky capability column headings use the same shortcut. Dashed lines between the hero shortcuts and between capability columns; the footer's line under its columns is solid again. "Drag to explore" sits right under the globe body, clear of the shortcuts
+
+## 0.36.1
+
+- Email logo embedded (0.36.1) (#107)
 
 ## 0.36.0
 
@@ -208,3 +282,119 @@ Component/consent Consent back (consent-web-library 0.3, required only: Got It a
 ## 0.16.0
 
 Chevron icons from @sharadox/icon-web-library replace every text arrow (button, footer Back to top, 404)
+
+## 0.15.0
+
+- Privacy policy page (0.15.0) (#59)
+
+## 0.14.0
+
+- Separator ·, llms.txt, no cookie panel (0.14.0) (#57)
+
+## 0.13.3
+
+- Copyright years that move on by themselves (0.13.3) (#55)
+
+## 0.13.2
+
+- Technologies strip scrolls sideways too (0.13.2) (#53)
+
+## 0.13.1
+
+- Share card fonts and the contact form's fill-time check (0.13.1) (#51)
+
+## 0.13.0
+
+- Service card buttons that open the form with their choice (0.13.0) (#49)
+
+## 0.12.0
+
+- Language switch without replaying entrances (0.12.0) (#47)
+
+## 0.11.2
+
+- The globe's drag hint sits just below the body (0.11.2) (#45)
+
+## 0.11.1
+
+- Security policy; shared actions 0.1.6 (third-party actions pinned) (#41)
+- Hero globe aligned to the grid (0.11.1) (#43)
+
+## 0.11.0
+
+- American English; engines follows the Node.js LTS (#39)
+
+## 0.10.0
+
+- One importable source for shared copy; the slogan ends with a full stop (0.10.0) (#37)
+
+## 0.9.1
+
+- 404: globe centred between the fours, no gap on phones (0.9.1) (#35)
+
+## 0.9.0
+
+- A 404 page worth landing on (0.9.0) (#33)
+
+## 0.8.0
+
+- Licence page body and links from every page (0.8.0) (#31)
+
+## 0.7.1
+
+- Shared test helpers and classNames everywhere (0.7.1) (#29)
+
+## 0.7.0
+
+- Development branch flow through Sharadox/git-hub-action-library (#25)
+- Built on the shared topic libraries (0.7.0) (#27)
+
+## 0.6.6
+
+- Author contact is contact@sharadox.com (0.6.6) (#23)
+
+## 0.6.5
+
+- Contact address is contact@sharadox.com (0.6.5) (#21)
+
+## 0.6.4
+
+- Header links next to the wordmark (0.6.4) (#19)
+
+## 0.6.3
+
+- Footer style switch keeps its own look (0.6.3) (#17)
+
+## 0.6.2
+
+- Cookie panel in the bottom-left corner of the screen (0.6.2) (#15)
+
+## 0.6.1
+
+- Cookie panel bottom right, more space in the section indicator (0.6.1) (#13)
+
+## 0.6.0
+
+- Black by default, section indicator, cookie panel, three-line hero title (0.6.0) (#11)
+
+## 0.5.0
+
+- Review fixes: borders, platform copy, aligned capabilities, draggable marquee, simpler form choices, style switch order (0.5.0) (#9)
+
+## 0.4.0
+
+- A brand studio on a grid, with Black and White styles (0.4.0) (#7)
+
+## 0.3.0
+
+- Contact email from Sharadox Web Application, form order, seamless marquee (0.3.0) (#5)
+
+## 0.2.0
+
+- Start @sharadox/sharadox-web-library from the Sharadox library template
+- The Sharadox website's logic, moved from sharadox-web-application (#1)
+- One Sharadox text separator: · (version 0.2.0) (#3)
+
+## 0.1.0
+
+- Initial commit

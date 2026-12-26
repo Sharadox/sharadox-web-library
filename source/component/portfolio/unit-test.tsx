@@ -20,7 +20,7 @@ test("shows each project's first screen, its details with the launch day, its se
   expect(screen.getByText(/with what we made for it/)).toBeDefined();
   const project = screen.getByRole("article", { name: /Luis Pires Decor/ });
   expect(within(project).getByRole("img", { name: "Luis Pires Decor on a computer and on a phone" })).toBeDefined();
-  expect(within(project).getAllByText("17 November 2026")).toHaveLength(2);
+  expect(within(project).getAllByText("November 17, 2026")).toHaveLength(2);
   expect(
     within(project)
       .getAllByRole("listitem")
@@ -41,5 +41,5 @@ test("speaks Portuguese, and names an unknown service by its key", () => {
   expect(screen.getAllByText("17 de novembro de 2026")).toHaveLength(2);
   expect(screen.getByText("Design de Marca")).toBeDefined();
   expect(serviceName("something-else", "en")).toBe("something-else");
-  expect(launchDate("2027-01-04", "en")).toBe("4 January 2027");
+  expect(launchDate("2027-01-04", "en")).toBe("January 4, 2027");
 });

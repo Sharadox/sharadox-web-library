@@ -8,4 +8,6 @@ export const FOOTER = {
   /** The social links' label, for screen readers, and the link to Google's review form. */
   social: { en: "Sharadox elsewhere", pt: "A Sharadox noutros lugares" },
   review: { en: "Review us on Google", pt: "Avalie-nos no Google" },
+  /** The credit line's words before the Sharadox logotype, on the sites Sharadox makes. */
+  credit: { en: "Website by", pt: "Website por" },
 } as const;
