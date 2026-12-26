@@ -1,3 +1,4 @@
+import type { ShareCardLogo } from "@sharadox/sharadox-web-library/utility/share-card-logo/type";
 import type { SharadoxProduct } from "@sharadox/sharadox-brand-web-library/sharadox-product-name/type";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
 
@@ -21,4 +22,10 @@ export interface ShareImageOptions {
   product?: SharadoxProduct;
   /** The site's address under the text: "sharadox.com" by default. */
   site?: string;
+  /** Another site of the family's logo, in place of Sharadox's (white, for the black card). */
+  logo?: ShareCardLogo;
+  /** The home card's lines, in place of the Sharadox slogan. */
+  headline?: readonly string[];
+  /** The globe behind the words ("Atlas"); plain black without it. Default true. */
+  background?: boolean;
 }

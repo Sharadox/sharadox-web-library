@@ -12,15 +12,23 @@ interface Seen {
 const navigation: Seen[] = [];
 const footer: Seen[] = [];
 vi.mock("@sharadox/sharadox-web-library/component/navigation", () => ({
-  Navigation: (properties: Seen) => {
+  Navigation: (properties: Seen & { links?: unknown[] }) => {
     navigation.push(properties);
-    return <nav data-testid="navigation">{properties.path ?? "home"}</nav>;
+    return (
+      <nav data-testid="navigation" data-links={properties.links?.length}>
+        {properties.path ?? "home"}
+      </nav>
+    );
   },
 }));
 vi.mock("@sharadox/sharadox-web-library/component/footer", () => ({
-  Footer: (properties: Seen) => {
+  Footer: (properties: Seen & { credit?: boolean }) => {
     footer.push(properties);
-    return <footer data-testid="footer">{properties.path ?? "home"}</footer>;
+    return (
+      <footer data-testid="footer" data-credit={properties.credit}>
+        {properties.path ?? "home"}
+      </footer>
+    );
   },
 }));
 vi.mock("@sharadox/sharadox-web-library/component/consent", () => ({
@@ -111,4 +119,19 @@ test("a product's own site passes its account, sharadox.com's address and its lo
     product: "account",
     account: "/en",
   });
+});
+
+test("passes a site of the family's own navigation and footer settings on, without Sharadox's account", () => {
+  navigation.length = 0;
+  footer.length = 0;
+  const { getByTestId } = render(
+    <PageFrame locale="en" navigation={{ links: [] }} footer={{ credit: true }}>
+      <p>Page</p>
+    </PageFrame>,
+  );
+  expect(getByTestId("navigation").getAttribute("data-links")).toBe("0");
+  expect(getByTestId("footer").getAttribute("data-credit")).toBe("true");
+  // Its own domain signs in apart: no account unless it passes one.
+  expect(navigation[0]!.account).toBeUndefined();
+  expect(footer[0]!.account).toBeUndefined();
 });

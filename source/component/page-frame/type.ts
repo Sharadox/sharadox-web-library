@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
 import type { SharadoxProduct } from "@sharadox/sharadox-brand-web-library/sharadox-product-name/type";
-import type { NavigationAccount } from "@sharadox/sharadox-web-library/component/navigation/type";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
+import type { NavigationAccount, NavigationProperties } from "@sharadox/sharadox-web-library/component/navigation/type";
+import type { FooterProperties } from "@sharadox/sharadox-web-library/component/footer/type";
 
 /** The account's part of the frame: the bar's slots, and Account Settings' address for the footer's link. */
 export interface PageFrameAccount extends NavigationAccount {
@@ -24,9 +25,14 @@ export interface PageFrameProperties {
   product?: SharadoxProduct;
   /**
    * The account in the bar (its slots) and the footer (Account Settings' address): by default read in the browser
-   * from the account site on the same branch (`remoteAccount`); the account site passes its own.
+   * from the account site on the same branch (`remoteAccount`), none on another site of the family; the account site
+   * passes its own.
    */
   account?: PageFrameAccount;
+  /** The bar's settings for another site of the family (its logo, links, action, styles); Sharadox's by default. */
+  navigation?: Omit<NavigationProperties, "locale" | "path" | "mainSite" | "product" | "account">;
+  /** The footer's settings for another site of the family (its brand, sections, credit…); Sharadox's by default. */
+  footer?: Omit<FooterProperties, "locale" | "path" | "mainSite" | "product" | "account">;
   /** Before the navigation (a notice above the bar). */
   before?: ReactNode;
   /** Right after the navigation, outside the page's content (a section indicator). */

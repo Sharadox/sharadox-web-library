@@ -216,3 +216,17 @@
 .end:has(.account[data-account="signed-in"]:not(:empty)) .callToAction {
   display: none;
 }
+/* With the corner switch beside the color one, the two leave the bar for the menu at 600px (the 720px rule above
+   now moves every switch first; this stays the floor should that rule change). */
+.two-switches {
+  .menuStyle {
+    @include below(600px) {
+      display: flex !important;
+    }
+  }
+  .style {
+    @include below(600px) {
+      display: none !important;
+    }
+  }
+}

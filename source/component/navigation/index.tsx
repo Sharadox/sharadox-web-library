@@ -6,6 +6,8 @@ import { useMenu } from "@sharadox/menu-web-library/use-menu";
 import { Button } from "@sharadox/sharadox-web-library/component/button";
 import { LanguageSwitch } from "@sharadox/sharadox-web-library/component/language-switch";
 import { StyleSwitch } from "@sharadox/sharadox-web-library/component/style-switch";
+import { CornerSwitch } from "@sharadox/sharadox-web-library/component/corner-switch";
+import { STYLES } from "@sharadox/sharadox-web-library/content/style";
 import { Wordmark } from "@sharadox/sharadox-web-library/component/wordmark";
 import { mainSection } from "@sharadox/sharadox-web-library/utility/main-section";
 import { NAVIGATION } from "@sharadox/sharadox-web-library/content/navigation";
@@ -25,35 +27,55 @@ const MotionSectionLink = motion.create(SectionLink);
 const WIDE = "(min-width: 1321px)";
 
 /**
- * Fixed top bar that frosts once the page scrolls, with the logo (a main section's lockup on its pages, "[icon]
- * Sharadox / Portfolio": `mainSection`, or the product's on its own site, as two links), the style and language switches,
- * and the account (the Sign In button before the call to start a project, the bell and the Avatar after it). Below 1320px the links
- * open in a menu under the bar (below 720px the style and language switches too), in the bar's frosted background; it scrolls when it doesn't fit (a phone held
- * sideways), and any tap on a link or button in the bar or menu closes it (`useMenu`). The menu sits beside the bar, not in it: the bar's blur would otherwise make the menu the bar's size.
+ * Fixed top bar that frosts once the page scrolls, with the logo (or a site of the family's own `logo`, `links`,
+ * `action` and `styles`) (a main section's lockup on its pages, "[icon] Sharadox / Portfolio": `mainSection`, or the
+ * product's on its own site, as two links), the style and language switches, and the account (the Sign In button
+ * before the call to start a project, the bell and the Avatar after it). Below 1320px the links open in a menu under
+ * the bar (below 720px the style and language switches too), in the bar's frosted background; it scrolls when it
+ * doesn't fit (a phone held sideways), and any tap on a link or button in the bar or menu closes it (`useMenu`). The
+ * menu sits beside the bar, not in it: the bar's blur would otherwise make the menu the bar's size.
  */
-export function Navigation({ locale, path = "", mainSite, product, account }: NavigationProperties) {
+export function Navigation({
+  locale,
+  path = "",
+  mainSite,
+  product,
+  account,
+  logo,
+  links: sections = NAVIGATION.links,
+  action,
+  styles: configuration = STYLES,
+}: NavigationProperties) {
   // On a product's own site the sections are sharadox.com's, on the same branch.
   const home = mainSite ? `${mainSite}/${locale}` : path ? `/${locale}` : "";
   const scrolled = useScrolledPast(24);
   const menu = useMenu({ wide: WIDE });
-  const links = NAVIGATION.links.map((section) => ({
+  const links = sections.map((section) => ({
     href: `${home}#${section.id}`,
     name: translate(section, locale),
   }));
   const contact = `${home}#${SECTION.contact.id}`;
+  const twoSwitches = configuration.groups.some((group) => group.name === "corner");
   return (
     <>
       <header
-        className={classNames(styles.navigation, scrolled && styles.scrolled, menu.open && styles.open)}
+        className={classNames(
+          styles.navigation,
+          scrolled && styles.scrolled,
+          menu.open && styles.open,
+          twoSwitches && styles["two-switches"],
+        )}
         {...menu.closer}
       >
         <div className={styles.inner}>
-          <Wordmark
-            href={`/${locale}`}
-            home={mainSite && `${mainSite}/${locale}`}
-            compact
-            product={product ?? mainSection(path)}
-          />
+          {logo ?? (
+            <Wordmark
+              href={`/${locale}`}
+              home={mainSite && `${mainSite}/${locale}`}
+              compact
+              product={product ?? mainSection(path)}
+            />
+          )}
           <nav className={styles.links} aria-label={translate(NAVIGATION.main, locale)}>
             {links.map((link) => (
               <SectionLink key={link.href} href={link.href}>
@@ -63,15 +85,20 @@ export function Navigation({ locale, path = "", mainSite, product, account }: Na
           </nav>
           <div className={styles.end}>
             <StyleSwitch locale={locale} className={styles.style} />
+            <CornerSwitch locale={locale} configuration={configuration} className={styles.style} />
             <LanguageSwitch locale={locale} path={path} className={styles.language} />
             {account && (
               <div className={styles.account} data-account="signed-out">
                 {account.signedOut}
               </div>
             )}
-            <Button href={contact} size="small" className={styles.callToAction}>
-              {translate(ACTION.startProject, locale)}
-            </Button>
+            {action === undefined ? (
+              <Button href={contact} size="small" className={styles.callToAction}>
+                {translate(ACTION.startProject, locale)}
+              </Button>
+            ) : (
+              action
+            )}
             {account && (
               <div className={styles.account} data-account="signed-in">
                 {account.signedIn}
@@ -121,12 +148,17 @@ export function Navigation({ locale, path = "", mainSite, product, account }: Na
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.06 + links.length * 0.05, ease: EASE }}
             >
-              <Button href={contact} arrow>
-                {translate(ACTION.startProject, locale)}
-              </Button>
-              {/* Below 720px the style and language switches leave the bar, to keep room for the account and
-                  the menu button. */}
+              {action === undefined ? (
+                <Button href={contact} arrow>
+                  {translate(ACTION.startProject, locale)}
+                </Button>
+              ) : (
+                action
+              )}
+              {/* Below 720px the style and language switches leave the bar, to keep room for the account and the
+                  menu button. */}
               <StyleSwitch locale={locale} className={styles.menuStyle} />
+              <CornerSwitch locale={locale} configuration={configuration} className={styles.menuStyle} />
               <LanguageSwitch locale={locale} path={path} className={styles.menuLanguage} />
             </motion.div>
           </motion.nav>

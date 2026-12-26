@@ -12,9 +12,11 @@ import type { PageFrameProperties } from "@sharadox/sharadox-web-library/compone
  * Everything around a page of the Sharadox site, the same on every page: the navigation, the page's content in
  * `<main>` and the footer, with the site-wide behavior around them (endless animations rest while their section is off
  * screen). Page-specific pieces go in `before`, `aside` and
- * `after`. The account is in the bar and the footer on every page: read in the browser from the account site on the
- * same branch (`remoteAccount`), unless the site passes its own (the account site, `account`, with `mainSite` and
- * its `product`).
+ * `after`; another site of the family sets its bar and footer with `navigation` and `footer`. The account is in the
+ * bar and the footer on every page of a Sharadox site: read in the browser from the account site on the same branch
+ * (`remoteAccount`), unless the site passes its own (the account site, `account`, with `mainSite` and its
+ * `product`). Another site of the family (one that sets `navigation` or `footer`) has no account unless it passes one:
+ * its own domain signs in apart.
  *
  * @example
  * <PageFrame locale={locale} path={PRIVACY_PATH}><PrivacyPage locale={locale} /></PageFrame>
@@ -24,21 +26,25 @@ export function PageFrame({
   path,
   mainSite,
   product,
-  account = remoteAccount(locale, branchAddress(SITE.accountUrl)),
+  account: given,
+  navigation,
+  footer,
   before,
   aside,
   after,
   children,
 }: PageFrameProperties) {
+  const family = navigation !== undefined || footer !== undefined;
+  const account = given ?? (family ? undefined : remoteAccount(locale, branchAddress(SITE.accountUrl)));
   return (
     <>
       <Cursor />
       {before}
-      <Navigation locale={locale} path={path} mainSite={mainSite} product={product} account={account} />
+      <Navigation {...navigation} locale={locale} path={path} mainSite={mainSite} product={product} account={account} />
       {aside}
       <main>{children}</main>
       <OffscreenLoops />
-      <Footer locale={locale} path={path} mainSite={mainSite} product={product} account={account.href} />
+      <Footer {...footer} locale={locale} path={path} mainSite={mainSite} product={product} account={account?.href} />
       {after}
       <Consent locale={locale} />
     </>

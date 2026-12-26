@@ -193,8 +193,12 @@
   line-height: 1.6;
   color: var(--foreground-3);
   text-wrap: pretty;
+  /* Underlined: inside running text, color alone must not be what marks a link. */
   a {
     color: var(--foreground-2);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 2px;
     transition: color 0.2s;
   }
   a:hover {
@@ -229,4 +233,13 @@
   transition:
     border-color 0.3s,
     transform 0.4s $ease;
+}
+/* A site of the family without the home page's sections: the brand and the settings side by side. */
+.compact {
+  grid-template-columns: 1fr 1fr;
+}
+/* The credit line, under the legal links. */
+.credit {
+  font-size: 13px;
+  color: var(--foreground-3);
 }
