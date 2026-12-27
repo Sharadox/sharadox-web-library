@@ -22,7 +22,9 @@ test("lets the page reach the account site of the request's branch", () => {
   const policy = productProxy(new NextRequest("https://development.calendar.sharadox.com/pt")).headers.get(
     "Content-Security-Policy",
   )!;
-  expect(policy).toContain("connect-src 'self' https://development.account.sharadox.com;");
+  expect(policy).toContain(
+    "connect-src 'self' https://development.account.sharadox.com https://vercel.live wss://ws-us3.pusher.com;",
+  );
   expect(policy).not.toContain("unsafe-eval");
 });
 

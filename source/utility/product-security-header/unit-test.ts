@@ -60,9 +60,9 @@ test("the product's policy lets the page read the session from, show Avatars fro
     host: "development.credentials.sharadox.com",
     environment: DEVELOPMENT,
   });
-  expect(policy).toContain("script-src 'self' 'nonce-abc' 'strict-dynamic';");
-  expect(policy).toContain("connect-src 'self' https://development.account.sharadox.com;");
-  expect(policy).toContain("img-src 'self' data: blob: https://development.account.sharadox.com;");
+  expect(policy).toContain("script-src 'self' 'nonce-abc' 'strict-dynamic' https://vercel.live;");
+  expect(policy).toContain("connect-src 'self' https://development.account.sharadox.com https://vercel.live");
+  expect(policy).toContain("img-src 'self' data: blob: https://development.account.sharadox.com https://vercel.live");
   expect(policy).toContain("form-action 'self' https://development.account.sharadox.com;");
   expect(policy).not.toContain("https://account.sharadox.com");
   expect(policy).toContain("upgrade-insecure-requests");
@@ -98,4 +98,33 @@ test("a product's headers deny every powerful feature but passkeys and copying, 
   ]);
   expect(permissions(productSecurityHeaders({ allowed: ["camera"] }))).toContain("camera=(self)");
   expect(permissions(productSecurityHeaders({ allowed: ["camera"] }))).not.toContain("clipboard-write=(self)");
+});
+
+test("in production the policy stays strict: no Vercel Toolbar, style elements by nonce", () => {
+  const policy = productContentSecurityPolicy({
+    nonce: "abc",
+    host: "credentials.sharadox.com",
+    environment: PRODUCTION,
+  });
+  expect(policy).not.toMatch(/vercel|pusher/);
+  expect(policy).toContain("style-src 'self' 'nonce-abc';");
+  expect(policy).toContain("frame-src 'none';");
+});
+
+test("on a preview deployment the Vercel Toolbar is allowed", () => {
+  const policy = productContentSecurityPolicy({
+    nonce: "abc",
+    host: "development.credentials.sharadox.com",
+    environment: DEVELOPMENT,
+  });
+  expect(policy).toContain("style-src 'self' 'unsafe-inline' https://vercel.live;");
+  expect(policy).toContain("frame-src https://vercel.live;");
+  expect(policy).toContain("wss://ws-us3.pusher.com");
+  expect(policy).toContain("font-src 'self' https://vercel.live https://assets.vercel.com;");
+});
+
+test("outside Vercel (local, tests) the policy stays strict", () => {
+  const policy = productContentSecurityPolicy({ nonce: "abc", host: "localhost", environment: {} });
+  expect(policy).not.toMatch(/vercel|pusher/);
+  expect(policy).toContain("style-src 'self' 'nonce-abc';");
 });

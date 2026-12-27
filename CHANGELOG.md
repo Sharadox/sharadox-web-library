@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.64.2
+
+Products allow the Vercel Toolbar in their Content-Security-Policy on preview deployments only (web-library 0.14's vercelToolbar); production and local stay strict.
+
 ## 0.64.1
 
 interface-web-library 0.7.1-development.134, the build account-web-library 0.36 pins, so the frame's ToastProvider is the one the account pieces and the credential pieces use.
