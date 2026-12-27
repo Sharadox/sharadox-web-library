@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.65.1
+
+productContentSecurityPolicy and productProxy take connect: exact https origins a product's page reaches itself, added to connect-src only (checked by web-library); without it the policy is unchanged.
+
 ## 0.65.0
 
 The Sharadox products in the account system as shared plain data: Calendar and Credentials (content/product-application), Calendar's event-reminder Communication (content/event-reminder, eventReminder(shapes)) and their Communication words and descriptions (content/product-communication, included in accountWords).
