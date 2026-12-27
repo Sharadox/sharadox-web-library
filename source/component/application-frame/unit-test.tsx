@@ -27,12 +27,12 @@ test("the main site's frame is the index product", () => {
   expect(container.querySelector("[data-product]")!.getAttribute("data-product")).toBe("index");
 });
 
-test("its notifications are interface-web-library 0.7's, the build the product pieces use, so one provider serves both", async () => {
+test("its notifications are interface-web-library 0.7.1's, the build the account and product pieces use, so one provider serves them all", async () => {
   const { readFile } = await import("node:fs/promises");
   const { createRequire } = await import("node:module");
   const toast = createRequire(import.meta.url).resolve("@sharadox/interface-web-library/toast");
   const manifest = JSON.parse(await readFile(toast.replace(/distribution\/.*$/, "package.json"), "utf8")) as {
     version: string;
   };
-  expect(manifest.version).toMatch(/^0\.7\./);
+  expect(manifest.version).toMatch(/^0\.7\.[1-9]/);
 });

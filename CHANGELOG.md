@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.64.1
+
+interface-web-library 0.7.1-development.134, the build account-web-library 0.36 pins, so the frame's ToastProvider is the one the account pieces and the credential pieces use.
+
 ## 0.64.0
 
 Lighter product shell: the bar is drawn on the server (only NavigationBar runs in the browser) and its phone menu loads with its animations when first opened; the cookie panel loads only when it shows, and lists a site's own browser storage under Required (PageFrame's and Consent's storage); NotFound's entrance is CSS, so a page of the frame ships no animation library; productProxy hands the page its path (PATH_HEADER) for readPath(), so a product's 404 can be drawn on the server; interface-web-library 0.7 and icon-web-library 0.10, the product pieces' builds, so one ToastProvider (ApplicationFrame's) serves both.
