@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.63.0
+
+Product sites share one shell: ProductHero, PageHeading, ContentSection, FeatureGrid, StepList and MarkList; product addresses, the product Content-Security-Policy, security headers and proxy (on web-library 0.13's security modules); Section's labelledBy; the footer's privacyAddress and licenseAddress; the globe's land dots shipped in the package.
+
 ## 0.62.0
 
 Header logos by the owner's rule (2026-12-26): the plain Sharadox logotype everywhere, the same on phones, one link to Sharadox's home ("Sharadox Home"); only products with a header icon (Sharadox Calendar, Sharadox Credentials) show their lockup, the owner's icon and the product as two links. Share cards follow. mainSection and the compact logo are gone.

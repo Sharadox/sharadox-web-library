@@ -41,7 +41,8 @@ import { consentLabel } from "@sharadox/consent-web-library/consent-copy";
  * Portugal's complaints book, and Account Settings when the site has the account). On a product's own site
  * (`mainSite`), sharadox.com's sections and pages lead there on the same branch, and the logo is the product's lockup.
  * Another site of the family gives its own `brand`, may leave out the home page's `sections` and the `license` link,
- * and adds Sharadox's `credit` line.
+ * and adds Sharadox's `credit` line. A site with its own privacy policy or license gives its address
+ * (`privacyAddress`, `licenseAddress`).
  *
  * @example
  * <Footer locale="en" brand={{ name: "Micael Pires", logo, email, founded: 2026 }} sections={false} license={false} credit />
@@ -55,6 +56,8 @@ export function Footer({
   brand,
   sections = true,
   license = true,
+  licenseAddress,
+  privacyAddress,
   credit = false,
   styles: configuration = STYLES,
 }: FooterProperties) {
@@ -77,6 +80,9 @@ export function Footer({
   // On a product's own site, sharadox.com's sections and pages, on the same branch.
   const site = mainSite ?? "";
   const home = mainSite ? `${mainSite}/${locale}` : path ? `/${locale}` : "";
+  // A link given by the site is the current page when it is this page's own address.
+  const current = (address: string | undefined, page: string) =>
+    (address ? address === `/${locale}${path}` : !mainSite && path === page) ? "page" : undefined;
   const studio = [
     SECTION.about,
     SECTION.capabilities,
@@ -153,15 +159,15 @@ export function Footer({
         <nav aria-label={translate(FOOTER.legal, locale)} className={styles.links}>
           {license && (
             <Link
-              href={`${site}/${locale}${LICENSE.path}`}
-              aria-current={!mainSite && path === LICENSE.path ? "page" : undefined}
+              href={licenseAddress ?? `${site}/${locale}${LICENSE.path}`}
+              aria-current={current(licenseAddress, LICENSE.path)}
             >
               {translate(LICENSE.title, locale)}
             </Link>
           )}
           <Link
-            href={`${site}/${locale}${PRIVACY_PAGE.path}`}
-            aria-current={!mainSite && path === PRIVACY_PAGE.path ? "page" : undefined}
+            href={privacyAddress ?? `${site}/${locale}${PRIVACY_PAGE.path}`}
+            aria-current={current(privacyAddress, PRIVACY_PAGE.path)}
           >
             {translate(PRIVACY_PAGE.title, locale)}
           </Link>

@@ -7,5 +7,7 @@ export interface SectionProperties {
   padded?: boolean;
   /** "+" marks on the top corners, where the section's line meets the side rails. */
   crosses?: boolean;
+  /** The id of the heading that names the section (`aria-labelledby`), making it a region of the page. */
+  labelledBy?: string;
   children?: ReactNode;
 }

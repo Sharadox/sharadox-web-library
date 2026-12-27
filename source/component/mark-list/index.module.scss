@@ -1,0 +1,37 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--line);
+}
+.item {
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 14px;
+  padding: 18px var(--padding);
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+.mark {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-2);
+  border-radius: 50%;
+  svg {
+    width: 14px;
+    height: 14px;
+  }
+}
+.words {
+  padding-top: 2px;
+  color: var(--foreground-2);
+  text-wrap: pretty;
+}
+.meaning {
+  color: var(--foreground);
+  font-weight: 600;
+}
