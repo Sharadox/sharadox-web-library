@@ -31,7 +31,11 @@ vi.mock("@sharadox/sharadox-web-library/component/footer", () => ({
   },
 }));
 vi.mock("@sharadox/sharadox-web-library/component/consent", () => ({
-  Consent: ({ locale }: { locale: string }) => <i data-testid="consent">{locale}</i>,
+  Consent: ({ locale, storage }: { locale: string; storage?: { name: string }[] }) => (
+    <i data-testid="consent" data-storage={storage?.map((entry) => entry.name).join()}>
+      {locale}
+    </i>
+  ),
 }));
 vi.mock("@sharadox/animation-web-library/offscreen-loops", () => ({
   OffscreenLoops: () => <i data-testid="offscreen-loops" />,
@@ -125,4 +129,18 @@ test("passes a site of the family's own navigation and footer settings on, witho
   // Its own domain signs in apart: no account unless it passes one.
   expect(navigation[0]!.account).toBeUndefined();
   expect(footer[0]!.account).toBeUndefined();
+});
+
+test("a product's own browser storage reaches the cookie panel", () => {
+  const { getByTestId } = render(
+    <PageFrame
+      locale="en"
+      storage={[
+        { name: "credentials-lock-setting", place: "local-storage", text: { en: "Settings.", pt: "Definições." } },
+      ]}
+    >
+      <p>Page</p>
+    </PageFrame>,
+  );
+  expect(getByTestId("consent").getAttribute("data-storage")).toBe("credentials-lock-setting");
 });

@@ -4,6 +4,12 @@ import { installBrowserEnvironment } from "@sharadox/test-web-library/browser-en
 import { CORNER_STYLES } from "@sharadox/sharadox-web-library/content/style";
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
+// Counts whether the animation library has been loaded: the phone menu's code waits until the menu first opens.
+const loaded = vi.hoisted(() => ({ motion: 0 }));
+vi.mock("motion/react", async (original) => {
+  loaded.motion += 1;
+  return original();
+});
 const { Navigation } = await import("@sharadox/sharadox-web-library/component/navigation");
 
 beforeEach(() => installBrowserEnvironment());
@@ -11,6 +17,21 @@ afterEach(() => {
   cleanup();
   vi.restoreAllMocks();
   localStorage.clear();
+});
+
+// First, before any other test opens the menu: the module stays loaded for the rest of the file.
+test("the phone menu's code and its animations load only when the menu first opens, and it closes again", async () => {
+  render(<Navigation locale="en" />);
+  expect(loaded.motion).toBe(0);
+  expect(document.getElementById("menu")).toBeNull();
+  await act(async () => screen.getByRole("button", { name: "Open menu" }).click());
+  await vi.waitFor(() => expect(document.getElementById("menu")).toBeTruthy(), { timeout: 2000 });
+  const menu = document.getElementById("menu")!;
+  expect(loaded.motion).toBe(1);
+  expect(within(menu).getByRole("link", { name: /Portfolio/ })).toBeTruthy();
+  expect(within(menu).getByRole("link", { name: /Start a Project/ })).toBeTruthy();
+  await act(async () => screen.getByRole("button", { name: "Close menu" }).click());
+  await vi.waitFor(() => expect(document.getElementById("menu")).toBeNull(), { timeout: 2000 });
 });
 
 test("Sharadox's bar by default: its logo, its section links and Start a Project", () => {
@@ -45,6 +66,7 @@ test("a site of the family gives its own logo, links and action, and its styles'
   expect(bar.className).toMatch(/two-switches/);
   // The phone menu holds the action and the switches too.
   await act(async () => screen.getByRole("button", { name: "Open menu" }).click());
+  await vi.waitFor(() => expect(document.getElementById("menu")).toBeTruthy(), { timeout: 2000 });
   const menu = document.getElementById("menu")!;
   expect(within(menu).getByRole("link", { name: "Sign In" })).toBeTruthy();
   expect(within(menu).getByRole("radiogroup", { name: "Corners" })).toBeTruthy();
@@ -54,6 +76,7 @@ test("no action at all leaves the bar and the menu without one", async () => {
   render(<Navigation locale="pt" logo={<a href="/pt">Micael Pires</a>} links={[]} action={null} />);
   expect(screen.queryByRole("link", { name: /Começar um Projeto|Iniciar/ })).toBeNull();
   await act(async () => screen.getByRole("button", { name: "Abrir menu" }).click());
+  await vi.waitFor(() => expect(document.getElementById("menu")).toBeTruthy(), { timeout: 2000 });
   // Only the language switch, which joins the menu on phones.
   const menu = document.getElementById("menu")!;
   const others = within(menu)
