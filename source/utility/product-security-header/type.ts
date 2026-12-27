@@ -10,6 +10,11 @@ export interface ProductContentSecurityPolicyOptions {
   environment?: BranchEnvironment;
   /** The local development server: evaluating code allowed (React's debugging), and no upgrade to https. */
   development?: boolean;
+  /**
+   * Other origins the page connects to itself, each an exact `https://host` (web-library checks them), added to
+   * `connect-src` only: Sharadox Credentials' leak check adds `https://api.pwnedpasswords.com`. None by default.
+   */
+  connect?: readonly string[];
 }
 
 /** What `productSecurityHeaders` lets the product do. */

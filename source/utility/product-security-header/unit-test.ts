@@ -128,3 +128,27 @@ test("outside Vercel (local, tests) the policy stays strict", () => {
   expect(policy).not.toMatch(/vercel|pusher/);
   expect(policy).toContain("style-src 'self' 'nonce-abc';");
 });
+
+test("a product may add exact origins its page connects to, in connect-src only; the default is unchanged", () => {
+  const base = { nonce: "abc", host: "credentials.sharadox.com", environment: PRODUCTION };
+  const plain = productContentSecurityPolicy(base);
+  expect(productContentSecurityPolicy({ ...base, connect: [] })).toBe(plain);
+  const added = productContentSecurityPolicy({ ...base, connect: ["https://api.pwnedpasswords.com"] });
+  const directives = (policy: string) => new Map(policy.split("; ").map((part) => [part.split(" ")[0], part]));
+  for (const [name, directive] of directives(added))
+    if (name === "connect-src")
+      expect(directive).toBe("connect-src 'self' https://account.sharadox.com https://api.pwnedpasswords.com");
+    else expect(directive, name).toBe(directives(plain).get(name));
+  expect(added.match(/pwnedpasswords/g)).toHaveLength(1);
+});
+
+test("an added connect origin must be an exact https origin", () => {
+  const base = { nonce: "abc", host: "credentials.sharadox.com", environment: PRODUCTION };
+  for (const origin of [
+    "http://api.pwnedpasswords.com",
+    "https://api.pwnedpasswords.com/range",
+    "*",
+    "https://a.com; script-src *",
+  ])
+    expect(() => productContentSecurityPolicy({ ...base, connect: [origin] }), origin).toThrow("not an https origin");
+});

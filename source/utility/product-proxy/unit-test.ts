@@ -40,3 +40,15 @@ test("hands the page its own path, which a not-found page can't read otherwise",
   const response = productProxy(new NextRequest("https://credentials.sharadox.com/pt/old-page?x=1"));
   expect(response.headers.get(`x-middleware-request-${PATH_HEADER}`)).toBe("/pt/old-page");
 });
+
+test("passes a product's extra connect origins to its policy, and nothing else changes", () => {
+  const plain = productProxy(new NextRequest("https://credentials.sharadox.com/en")).headers.get(
+    "Content-Security-Policy",
+  )!;
+  const policy = productProxy(new NextRequest("https://credentials.sharadox.com/en"), {
+    connect: ["https://api.pwnedpasswords.com"],
+  }).headers.get("Content-Security-Policy")!;
+  expect(policy).toContain("connect-src 'self' https://account.sharadox.com https://api.pwnedpasswords.com;");
+  const withoutNonce = (text: string) => text.replace(/'nonce-[^']+'/g, "'nonce'");
+  expect(withoutNonce(policy).replace(" https://api.pwnedpasswords.com", "")).toBe(withoutNonce(plain));
+});
