@@ -5,7 +5,6 @@ import type { ShareImageOptions } from "@sharadox/sharadox-web-library/component
 import { SLOGAN_LINES } from "@sharadox/sharadox-web-library/content/slogan";
 import { fittedSize } from "@sharadox/sharadox-web-library/utility/fitted-size";
 import { lines } from "@sharadox/sharadox-web-library/utility/line";
-import { mainSection } from "@sharadox/sharadox-web-library/utility/main-section";
 import { shareCardLogo } from "@sharadox/sharadox-web-library/utility/share-card-logo";
 
 /**
@@ -32,13 +31,13 @@ const NO_BREAK_SPACE = " ";
  * Share card (Open Graph and Twitter), "Atlas": sharadox.com's hero as a card. On black, its dotted globe turned to the
  * Algarve, lit on the rim, with white arcs from Almancil to the world, and its dashed guide lines with a cross at each
  * corner (`asset/share-card-background`, drawn by `share-card-background:build`); on the left, the logotype (or a
- * product's lockup, or the lockup of the main section the page's `path` is in: "[icon] Sharadox / Portfolio"), then the slogan in the hero's lines (the last one fading) on the home page, or the page's title
+ * product's lockup, "[icon] / [product icon] Calendar", for a product with a header icon: `shareCardLogo`), then the slogan in the hero's lines (the last one fading) on the home page, or the page's title
  * (balanced, up to three lines) and its description (in the middleground, up to three lines, ending at a word), and the
  * site's address in Geist Mono. Another site of the family gives its own `logo` and home `headline`, and may leave
  * the globe out (`background: false`, plain black). Lines are broken here (`lines`), so satori draws even gaps between words.
  *
  * @example
- * renderShareImage({ locale: "en", width: 1200, height: 630, title: "Button", product: "design", site: "design.sharadox.com" });
+ * renderShareImage({ locale: "en", width: 1200, height: 630, title: "Button", product: "calendar", site: "calendar.sharadox.com" });
  */
 export async function renderShareImage({
   locale,
@@ -46,8 +45,7 @@ export async function renderShareImage({
   height,
   title,
   description,
-  path = "",
-  product = mainSection(path),
+  product,
   site = "sharadox.com",
   logo: ownLogo,
   headline,

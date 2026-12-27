@@ -2,6 +2,14 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.62.0
+
+Header logos by the owner's rule (2026-12-26): the plain Sharadox logotype everywhere, the same on phones, one link to Sharadox's home ("Sharadox Home"); only products with a header icon (Sharadox Calendar, Sharadox Credentials) show their lockup, the owner's icon and the product as two links. Share cards follow. mainSection and the compact logo are gone.
+
+## 0.61.4
+
+No client module reaches the database: a test walks every client module (the account pieces in the bar included) and fails on kysely or the database library; the account rules take the Ban Punishment's identifier from its browser-safe module.
+
 ## 0.61.3
 
 Sharadox's sites keep the system cursor: PageFrame no longer draws the custom circular cursor (sharadox.com, micaelpires.com and account.sharadox.com).

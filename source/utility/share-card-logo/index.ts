@@ -2,16 +2,17 @@ import { brandColor } from "@sharadox/sharadox-brand-web-library/brand-color";
 import {
   SHARADOX_ICON,
   SHARADOX_LOGOTYPE,
-  SHARADOX_NAME,
+  SHARADOX_PRODUCT_ICON,
   SHARADOX_PRODUCT_NAME,
 } from "@sharadox/sharadox-brand-web-library/brand-drawing";
 import { drawingSvg } from "@sharadox/sharadox-brand-web-library/drawing-svg";
 import type { Drawing } from "@sharadox/sharadox-brand-web-library/drawing-read/type";
 import type { SharadoxProduct } from "@sharadox/sharadox-brand-web-library/sharadox-product-name/type";
+import { hasProductLockup } from "@sharadox/sharadox-web-library/utility/product-lockup-check";
 import type { ShareCardLogo } from "@sharadox/sharadox-web-library/utility/share-card-logo/type";
 
 /**
- * icon-web-library's `slash` (square, on its 32 grid), drawn between the Sharadox name and a product's as
+ * icon-web-library's `slash` (square, on its 32 grid), drawn between the Sharadox icon and a product's as
  * `SharadoxProductLockup` draws it. Written out because this library still uses icon-web-library 0.6, which has no
  * `slash`; import `ICON_PATHS.slash.square` once it moves to 0.9.
  */
@@ -34,27 +35,29 @@ const placed = ({ paths }: Drawing, x: number) =>
 
 /**
  * The logo heading a share card, `height` pixels high, white on black (the brand's `black` color style): the Sharadox
- * logotype, or a product's lockup "[icon] Sharadox / Design" as the product's header draws it (the logo parts in the
- * brand color, the slash in the middleground).
+ * logotype, or for a product with a header icon (`hasProductLockup`) its lockup as its header draws it, "[icon] /
+ * [product icon] Calendar" (the logo parts in the brand color, the slash in the middleground). Any other product or
+ * section (the account, the Portfolio) gets the logotype.
  *
  * @example
- * const logo = shareCardLogo(36, "design");
+ * const logo = shareCardLogo(36, "calendar");
  * <img src={logo.src} width={logo.width} height={logo.height} alt="" />;
  */
 export function shareCardLogo(height: number, product?: SharadoxProduct): ShareCardLogo {
   const color = brandColor("black");
-  if (!product) {
+  if (!hasProductLockup(product)) {
     const svg = drawingSvg(SHARADOX_LOGOTYPE, { color, height });
     return { src: address(svg), width: (SHARADOX_LOGOTYPE.width * height) / SHARADOX_LOGOTYPE.height, height };
   }
-  const name = SHARADOX_ICON.width + GAP;
-  const slash = name + SHARADOX_NAME.width + GAP - SLASH_LEFT;
-  const productX = slash + 32 - SLASH_LEFT + GAP;
-  const total = productX + SHARADOX_PRODUCT_NAME[product].width;
+  const glyph = SHARADOX_PRODUCT_ICON[product];
+  const slash = SHARADOX_ICON.width + GAP - SLASH_LEFT;
+  const glyphX = slash + 32 - SLASH_LEFT + GAP;
+  const nameX = glyphX + glyph.width + GAP;
+  const total = nameX + SHARADOX_PRODUCT_NAME[product].width;
   const width = (total * height) / 32;
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${total} 32" width="${width}" height="${height}">` +
-    `<g fill="${color}">${placed(SHARADOX_ICON, 0)}${placed(SHARADOX_NAME, name)}${placed(SHARADOX_PRODUCT_NAME[product], productX)}</g>` +
+    `<g fill="${color}">${placed(SHARADOX_ICON, 0)}${placed(glyph, glyphX)}${placed(SHARADOX_PRODUCT_NAME[product], nameX)}</g>` +
     `<path d="${SLASH}" transform="translate(${slash} 0)" fill="${brandColor("black", "middleground")}"/></svg>`;
   return { src: address(svg), width, height };
 }

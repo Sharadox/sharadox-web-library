@@ -1,7 +1,7 @@
 import { accountIdentifierWords } from "@sharadox/account-web-library/identifier-words";
 import type { IdentifierWords } from "@sharadox/account-web-library/identifier-words/type";
 import type { PreparedRule } from "@sharadox/account-web-library/account-prepare/type";
-import { BAN_PUNISHMENT } from "@sharadox/account-web-library/account-application";
+import { BAN_PUNISHMENT } from "@sharadox/account-web-library/account-application-identifier";
 import { ACCOUNT_APPLICATION } from "@sharadox/sharadox-web-library/content/account";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
 import type { AccountRule } from "@sharadox/sharadox-web-library/content/account-rule/type";
