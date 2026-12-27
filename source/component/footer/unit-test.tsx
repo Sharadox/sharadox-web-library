@@ -113,3 +113,29 @@ test("without an account, no Account link", () => {
   render(<Footer locale="en" />);
   expect(screen.queryByRole("link", { name: "Account" })).toBeNull();
 });
+
+test("a site with its own privacy policy and license leads there; sharadox.com's by default", () => {
+  render(
+    <Footer
+      locale="pt"
+      path="/privacy"
+      mainSite="https://development.sharadox.com"
+      privacyAddress="/pt/privacy"
+      licenseAddress="https://example.com/license"
+    />,
+  );
+  const privacy = screen.getByRole("link", { name: "Política de Privacidade" });
+  expect(privacy.getAttribute("href")).toBe("/pt/privacy");
+  expect(privacy.getAttribute("aria-current")).toBe("page");
+  const license = screen.getByRole("link", { name: "Licença" });
+  expect(license.getAttribute("href")).toBe("https://example.com/license");
+  expect(license.getAttribute("aria-current")).toBeNull();
+  cleanup();
+  render(<Footer locale="pt" mainSite="https://development.sharadox.com" />);
+  expect(screen.getByRole("link", { name: "Política de Privacidade" }).getAttribute("href")).toBe(
+    "https://development.sharadox.com/pt/privacy",
+  );
+  expect(screen.getByRole("link", { name: "Licença" }).getAttribute("href")).toBe(
+    "https://development.sharadox.com/pt/license",
+  );
+});

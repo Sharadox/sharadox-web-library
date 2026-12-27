@@ -1,0 +1,101 @@
+import { expect, test } from "vitest";
+import {
+  PRODUCT_ALLOWED_FEATURES,
+  productAccountOrigin,
+  productContentSecurityPolicy,
+  productSecurityHeaders,
+} from "@sharadox/sharadox-web-library/utility/product-security-header";
+
+const PRODUCTION = { VERCEL_ENV: "production", VERCEL_GIT_COMMIT_REF: "index" };
+const DEVELOPMENT = { VERCEL_ENV: "preview", VERCEL_GIT_COMMIT_REF: "development" };
+
+test("the account site of the request's own branch, for any product", () => {
+  expect(productAccountOrigin("credentials.sharadox.com", {})).toBe("https://account.sharadox.com");
+  expect(productAccountOrigin("development.credentials.sharadox.com", DEVELOPMENT)).toBe(
+    "https://development.account.sharadox.com",
+  );
+  expect(productAccountOrigin("shared-shell.development.calendar.sharadox.com", DEVELOPMENT)).toBe(
+    "https://shared-shell.development.account.sharadox.com",
+  );
+  expect(productAccountOrigin("DEVELOPMENT.Calendar.sharadox.com:443", DEVELOPMENT)).toBe(
+    "https://development.account.sharadox.com",
+  );
+});
+
+test("production never allows a preview's account site, whatever the request says", () => {
+  for (const host of [
+    "development.credentials.sharadox.com",
+    "feature.development.calendar.sharadox.com",
+    "credentials-abc.vercel.app",
+  ])
+    expect(productAccountOrigin(host, PRODUCTION), host).toBe("https://account.sharadox.com");
+});
+
+test("another address (local, Vercel's own) takes the deployment's branch; outside Vercel, production's", () => {
+  expect(productAccountOrigin("localhost", {})).toBe("https://account.sharadox.com");
+  expect(productAccountOrigin("sharadox-credentials-abc.vercel.app", DEVELOPMENT)).toBe(
+    "https://development.account.sharadox.com",
+  );
+  // Not a product's own address: a look-alike domain, a deeper branch, a site that isn't a product.
+  for (const host of [
+    "credentials.sharadox.com.example.com",
+    "a.b.development.credentials.sharadox.com",
+    "sharadox.com",
+    "development.sharadox.com",
+  ])
+    expect(productAccountOrigin(host, {}), host).toBe("https://account.sharadox.com");
+  // sharadox.com's own development preview is no product called "development".
+  expect(productAccountOrigin("development.sharadox.com", DEVELOPMENT)).toBe(
+    "https://development.account.sharadox.com",
+  );
+});
+
+test("reads the deployment's own variables by default", () => {
+  expect(productAccountOrigin("localhost")).toBe(productAccountOrigin("localhost", process.env));
+});
+
+test("the product's policy lets the page read the session from, show Avatars from and send forms to that account site", () => {
+  const policy = productContentSecurityPolicy({
+    nonce: "abc",
+    host: "development.credentials.sharadox.com",
+    environment: DEVELOPMENT,
+  });
+  expect(policy).toContain("script-src 'self' 'nonce-abc' 'strict-dynamic';");
+  expect(policy).toContain("connect-src 'self' https://development.account.sharadox.com;");
+  expect(policy).toContain("img-src 'self' data: blob: https://development.account.sharadox.com;");
+  expect(policy).toContain("form-action 'self' https://development.account.sharadox.com;");
+  expect(policy).not.toContain("https://account.sharadox.com");
+  expect(policy).toContain("upgrade-insecure-requests");
+  expect(policy).not.toContain("unsafe-eval");
+});
+
+test("on the local development server, React's debugging may evaluate code", () => {
+  const policy = productContentSecurityPolicy({ nonce: "abc", host: "localhost", environment: {}, development: true });
+  expect(policy).toContain("'unsafe-eval'");
+  expect(policy).not.toContain("upgrade-insecure-requests");
+  expect(productContentSecurityPolicy({ nonce: "abc", host: "localhost" })).toBe(
+    productContentSecurityPolicy({ nonce: "abc", host: "localhost", environment: process.env, development: false }),
+  );
+});
+
+test("a product's headers deny every powerful feature but passkeys and copying, unless it allows others", () => {
+  expect(PRODUCT_ALLOWED_FEATURES).toEqual([
+    "publickey-credentials-get",
+    "publickey-credentials-create",
+    "clipboard-write",
+  ]);
+  const permissions = (headers: { key: string; value: string }[]) =>
+    headers.find(({ key }) => key === "Permissions-Policy")!.value.split(", ");
+  const policy = permissions(productSecurityHeaders());
+  for (const feature of PRODUCT_ALLOWED_FEATURES) expect(policy).toContain(`${feature}=(self)`);
+  expect(policy).toContain("camera=()");
+  expect(productSecurityHeaders().map(({ key }) => key)).toEqual([
+    "Referrer-Policy",
+    "X-Content-Type-Options",
+    "X-Frame-Options",
+    "Cross-Origin-Opener-Policy",
+    "Permissions-Policy",
+  ]);
+  expect(permissions(productSecurityHeaders({ allowed: ["camera"] }))).toContain("camera=(self)");
+  expect(permissions(productSecurityHeaders({ allowed: ["camera"] }))).not.toContain("clipboard-write=(self)");
+});
