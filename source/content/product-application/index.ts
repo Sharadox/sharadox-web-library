@@ -1,6 +1,6 @@
 import type { AccountAction } from "@sharadox/account-web-library/account-application/type";
-import type { SubApplicationSetUp } from "@sharadox/account-web-library/sub-application-set-up/type";
 import { ACCOUNT_APPLICATION } from "@sharadox/sharadox-web-library/content/account";
+import type { ProductApplicationSetUp } from "@sharadox/sharadox-web-library/content/product-application/type";
 
 /** Every way, asking for nothing beyond signing in. */
 const EVERY_WAY = {
@@ -16,8 +16,11 @@ const ACCOUNT_KEY_WAYS = {
   read: { requiresAuthentication: false },
 } as const;
 
-/** A product whose sign-in is the Sharadox Account's: its Action in every way, and account-key (create, read). */
-const product = (name: "calendar" | "credentials"): SubApplicationSetUp => {
+/**
+ * A product whose sign-in is the Sharadox Account's: its Action in every way, and account-key (create, read). Closed
+ * on every branch (owner's decision, 2026-12-27): only the owner and those given its entry Role get in.
+ */
+const product = (name: "calendar" | "credentials"): ProductApplicationSetUp => {
   const actions: readonly AccountAction[] = [
     { identifier: name, ways: EVERY_WAY },
     { identifier: "account-key", ways: ACCOUNT_KEY_WAYS },
@@ -34,30 +37,32 @@ const product = (name: "calendar" | "credentials"): SubApplicationSetUp => {
       },
     ],
     languages: ["pt"],
+    closed: true,
   };
 };
 
 /**
  * Sharadox Calendar in the account system (`sharadox-calendar-web-application`), a sub-Application of the Sharadox
  * Account's: Action `calendar` in every way and `account-key` (create, read), Index Role `calendar-index` (the Ban
- * Role `calendar-ban` comes by itself). Plain data: the account site (its seed) and the product (its deploy step)
+ * Role `calendar-ban` comes by itself), closed (`closed: true`: only the owner and the accounts holding `calendar-entry`
+ * get in). Plain data: the account site (its seed) and the product (its deploy step)
  * both pass it to account-web-library's `setUpSubApplication`, with its `communications` (`eventReminder`), so the
  * two declarations match exactly.
  *
  * @example
  * await setUpSubApplication(server, { ...CALENDAR_APPLICATION, communications: [EVENT_REMINDER] });
  */
-export const CALENDAR_APPLICATION: SubApplicationSetUp = product("calendar");
+export const CALENDAR_APPLICATION: ProductApplicationSetUp = product("calendar");
 
 /**
  * Sharadox Credentials in the account system (`sharadox-credentials-web-application`), a sub-Application of the
  * Sharadox Account's: Action `credentials` in every way and `account-key` (create, read), Index Role
- * `credentials-index`.
+ * `credentials-index`, closed like Calendar (`credentials-entry` lets in).
  *
  * @example
  * await setUpSubApplication(server, CREDENTIALS_APPLICATION);
  */
-export const CREDENTIALS_APPLICATION: SubApplicationSetUp = product("credentials");
+export const CREDENTIALS_APPLICATION: ProductApplicationSetUp = product("credentials");
 
 /**
  * Every Sharadox product signing in with the Sharadox Account, in order: Calendar, then Credentials.
@@ -65,4 +70,4 @@ export const CREDENTIALS_APPLICATION: SubApplicationSetUp = product("credentials
  * @example
  * await prepareAccountSystem(server, { owner, rules, subApplications: PRODUCT_APPLICATIONS });
  */
-export const PRODUCT_APPLICATIONS: readonly SubApplicationSetUp[] = [CALENDAR_APPLICATION, CREDENTIALS_APPLICATION];
+export const PRODUCT_APPLICATIONS: readonly ProductApplicationSetUp[] = [CALENDAR_APPLICATION, CREDENTIALS_APPLICATION];
