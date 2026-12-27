@@ -2,6 +2,30 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.65.1
+
+productContentSecurityPolicy and productProxy take connect: exact https origins a product's page reaches itself, added to connect-src only (checked by web-library); without it the policy is unchanged.
+
+## 0.65.0
+
+The Sharadox products in the account system as shared plain data: Calendar and Credentials (content/product-application), Calendar's event-reminder Communication (content/event-reminder, eventReminder(shapes)) and their Communication words and descriptions (content/product-communication, included in accountWords).
+
+## 0.64.2
+
+Products allow the Vercel Toolbar in their Content-Security-Policy on preview deployments only (web-library 0.14's vercelToolbar); production and local stay strict.
+
+## 0.64.1
+
+interface-web-library 0.7.1-development.134, the build account-web-library 0.36 pins, so the frame's ToastProvider is the one the account pieces and the credential pieces use.
+
+## 0.64.0
+
+Lighter product shell: the bar is drawn on the server (only NavigationBar runs in the browser) and its phone menu loads with its animations when first opened; the cookie panel loads only when it shows, and lists a site's own browser storage under Required (PageFrame's and Consent's storage); NotFound's entrance is CSS, so a page of the frame ships no animation library; productProxy hands the page its path (PATH_HEADER) for readPath(), so a product's 404 can be drawn on the server; interface-web-library 0.7 and icon-web-library 0.10, the product pieces' builds, so one ToastProvider (ApplicationFrame's) serves both.
+
+## 0.63.0
+
+Product sites share one shell: ProductHero, PageHeading, ContentSection, FeatureGrid, StepList and MarkList; product addresses, the product Content-Security-Policy, security headers and proxy (on web-library 0.13's security modules); Section's labelledBy; the footer's privacyAddress and licenseAddress; the globe's land dots shipped in the package.
+
 ## 0.62.0
 
 Header logos by the owner's rule (2026-12-26): the plain Sharadox logotype everywhere, the same on phones, one link to Sharadox's home ("Sharadox Home"); only products with a header icon (Sharadox Calendar, Sharadox Credentials) show their lockup, the owner's icon and the product as two links. Share cards follow. mainSection and the compact logo are gone.

@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import type { SharadoxProduct } from "@sharadox/sharadox-brand-web-library/sharadox-product-name/type";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
 import type { NavigationAccount, NavigationProperties } from "@sharadox/sharadox-web-library/component/navigation/type";
+import type { ConsentStorage } from "@sharadox/sharadox-web-library/component/consent/type";
 import type { FooterProperties } from "@sharadox/sharadox-web-library/component/footer/type";
 
 /** The account's part of the frame: the bar's slots, and Account Settings' address for the footer's link. */
@@ -39,6 +40,8 @@ export interface PageFrameProperties {
   aside?: ReactNode;
   /** After the footer (a bar fixed to the bottom of the screen). */
   after?: ReactNode;
+  /** The site's own browser storage, listed in the cookie panel under Required (see `Consent`). None by default. */
+  storage?: readonly ConsentStorage[];
   /** The page's own content, inside `<main>`. */
   children: ReactNode;
 }

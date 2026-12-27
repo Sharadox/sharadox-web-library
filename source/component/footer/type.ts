@@ -46,6 +46,13 @@ export interface FooterProperties {
   sections?: boolean;
   /** The link to the site's license page (/license). Default true. */
   license?: boolean;
+  /** Where the License link leads: sharadox.com's license page (on the same branch on a product's site) by default. */
+  licenseAddress?: string;
+  /**
+   * Where the Privacy Policy link leads, for a site with its own (a product's `/<locale>/privacy`): sharadox.com's
+   * privacy policy (on the same branch on a product's site) by default.
+   */
+  privacyAddress?: string;
   /** The credit line, "Website by [Sharadox]", for a site Sharadox made. Default false (sharadox.com itself). */
   credit?: boolean;
   /** The site's styles: a "corner" group adds the corner switch under the color one. Sharadox's by default. */

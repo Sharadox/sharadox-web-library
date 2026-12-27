@@ -1,0 +1,23 @@
+/* The frame is `Section`'s; the heading opens the section, and the content runs edge to edge under it. */
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: clamp(64px, 9vw, 112px) var(--padding) clamp(36px, 5vw, 56px);
+}
+.title {
+  margin-top: 16px;
+  max-width: 22ch;
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  letter-spacing: -0.05em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+.text {
+  max-width: 60ch;
+  margin-top: 20px;
+  color: var(--foreground-2);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-wrap: pretty;
+}
