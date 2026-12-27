@@ -29,15 +29,33 @@ test("Sharadox Calendar and Sharadox Credentials, sub-Applications of the Sharad
           identifier: "account-key",
           ways: { create: { requiresAuthentication: false }, read: { requiresAuthentication: false } },
         },
+        // The folder API's Actions (encrypted-folder-web-library's FOLDER_ACTIONS), each route one of their ways.
+        { identifier: "folder", ways: EVERY_WAY },
+        { identifier: "item", ways: EVERY_WAY },
+        { identifier: "folder-member", ways: EVERY_WAY },
       ],
       roles: [
         {
           identifier: `${name}-index`,
-          actions: { [name]: ["create", "read", "write", "delete"], "account-key": ["create", "read"] },
+          actions: {
+            [name]: ["create", "read", "write", "delete"],
+            "account-key": ["create", "read"],
+            folder: ["create", "read", "write", "delete"],
+            item: ["create", "read", "write", "delete"],
+            "folder-member": ["create", "read", "write", "delete"],
+          },
         },
       ],
       languages: ["pt"],
       closed: true,
+      // A banned account still reads (and so exports) its own data: every other way is prohibited.
+      banExceptions: [
+        { action: name, way: "read" },
+        { action: "account-key", way: "read" },
+        { action: "folder", way: "read" },
+        { action: "item", way: "read" },
+        { action: "folder-member", way: "read" },
+      ],
     });
 });
 

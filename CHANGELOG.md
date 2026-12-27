@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.66.0
+
+Products declare the folder API's Actions (folder, item, folder-member) and ban exceptions: a banned account keeps every read.
+
 ## 0.65.2
 
 Sharadox Calendar and Sharadox Credentials are declared closed (`closed: true`): only the owner and the accounts holding their entry Role get in. New type `ProductApplicationSetUp`.
