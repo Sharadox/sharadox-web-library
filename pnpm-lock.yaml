@@ -63,8 +63,8 @@ importers:
         specifier: ^0.5.1
         version: 0.5.1(react@19.3.1)
       '@sharadox/web-library':
-        specifier: 0.13.0-development.80
-        version: 0.13.0-development.80
+        specifier: 0.14.0-development.83
+        version: 0.14.0-development.83
       marked:
         specifier: ^17.0.6
         version: 17.0.6
@@ -1425,8 +1425,8 @@ packages:
     resolution: {integrity: sha512-RogkNUiR4hgkU/AGVyH5cVTG/BrNdzXSiVk92COAxRN//EIwnFWTWzCIekw8KV+IQyr5qZscoljxUc4EnmAqOg==}
     engines: {node: '>=26'}
 
-  '@sharadox/web-library@0.13.0-development.80':
-    resolution: {integrity: sha512-r8gSPxmWH2kO481wJPlBwMnqYMszKOmDUfzTlp2+qn3HHLJKLTyP8uEeEEJ+B0Qsb1SUIQ0fPCMMBz+ggnU+pg==}
+  '@sharadox/web-library@0.14.0-development.83':
+    resolution: {integrity: sha512-NnB3LIexmipMfyHtxApcqEgJkj9xy2rs84ztAXO4Wcumj0Sb3qOB+KB9aQKE0/2dtitcKnxHEvQTiNeHilor7g==}
     engines: {node: '>=26'}
 
   '@shikijs/engine-oniguruma@3.23.0':
@@ -4303,7 +4303,7 @@ snapshots:
 
   '@sharadox/web-library@0.12.1': {}
 
-  '@sharadox/web-library@0.13.0-development.80': {}
+  '@sharadox/web-library@0.14.0-development.83': {}
 
   '@shikijs/engine-oniguruma@3.23.0':
     dependencies:

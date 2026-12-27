@@ -46,7 +46,8 @@ export function productAccountOrigin(host: string, environment: BranchEnvironmen
 /**
  * A Sharadox product's Content-Security-Policy (web-library's strict `contentSecurityPolicy`): the account site of
  * the request's branch is the one other origin allowed, as the bar reads the session from it (`RemoteAccountButton`),
- * shows its Avatars and signs in there.
+ * shows its Avatars and signs in there. On a preview deployment (`VERCEL_ENV` "preview") the Vercel Toolbar is allowed
+ * too (`vercelToolbar`); production and anywhere outside Vercel stay strict.
  *
  * @example
  * response.headers.set("Content-Security-Policy", productContentSecurityPolicy({ nonce, host: request.nextUrl.hostname }));
@@ -58,7 +59,14 @@ export function productContentSecurityPolicy({
   development = false,
 }: ProductContentSecurityPolicyOptions): string {
   const account = productAccountOrigin(host, environment);
-  return contentSecurityPolicy({ nonce, connect: [account], image: [account], form: [account], development });
+  return contentSecurityPolicy({
+    nonce,
+    connect: [account],
+    image: [account],
+    form: [account],
+    development,
+    vercelToolbar: environment.VERCEL_ENV === "preview",
+  });
 }
 
 /**
