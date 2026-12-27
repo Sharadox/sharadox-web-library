@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.65.0
+
+The Sharadox products in the account system as shared plain data: Calendar and Credentials (content/product-application), Calendar's event-reminder Communication (content/event-reminder, eventReminder(shapes)) and their Communication words and descriptions (content/product-communication, included in accountWords).
+
 ## 0.64.2
 
 Products allow the Vercel Toolbar in their Content-Security-Policy on preview deployments only (web-library 0.14's vercelToolbar); production and local stay strict.
