@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.64.0
+
+Lighter product shell: the bar is drawn on the server (only NavigationBar runs in the browser) and its phone menu loads with its animations when first opened; the cookie panel loads only when it shows, and lists a site's own browser storage under Required (PageFrame's and Consent's storage); NotFound's entrance is CSS, so a page of the frame ships no animation library; productProxy hands the page its path (PATH_HEADER) for readPath(), so a product's 404 can be drawn on the server; interface-web-library 0.7 and icon-web-library 0.10, the product pieces' builds, so one ToastProvider (ApplicationFrame's) serves both.
+
 ## 0.63.0
 
 Product sites share one shell: ProductHero, PageHeading, ContentSection, FeatureGrid, StepList and MarkList; product addresses, the product Content-Security-Policy, security headers and proxy (on web-library 0.13's security modules); Section's labelledBy; the footer's privacyAddress and licenseAddress; the globe's land dots shipped in the package.

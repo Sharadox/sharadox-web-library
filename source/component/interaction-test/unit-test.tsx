@@ -102,6 +102,8 @@ describe("Navigation menu", () => {
     expect(toggle.getAttribute("aria-expanded")).toBe("true");
     expect(container.querySelector("header")!.className).toContain("open");
     expect(document.documentElement.style.overflow).toBe("hidden");
+    // The menu's code loads when it first opens.
+    await vi.waitFor(() => expect(document.getElementById("menu")).toBeTruthy(), { timeout: 2000 });
     const menu = document.getElementById("menu")!;
     expect(menu.hasAttribute("data-lenis-prevent")).toBe(true);
     const names = [...menu.querySelectorAll("a")]

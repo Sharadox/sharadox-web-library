@@ -5,6 +5,12 @@ import { beginSoftNavigation } from "@sharadox/web-library/navigation/soft-navig
 
 vi.mock("next/navigation", () => ({ useRouter: () => ({ push: () => {} }) }));
 
+// Counts whether the animation library has been loaded: the 404's entrance is CSS.
+const loaded = vi.hoisted(() => ({ motion: 0 }));
+vi.mock("motion/react", async (original) => {
+  loaded.motion += 1;
+  return original();
+});
 vi.mock("@sharadox/globe-web-library/globe", () => ({ Globe: () => <div data-testid="globe" /> }));
 const { NotFound } = await import("@sharadox/sharadox-web-library/component/not-found");
 const { ServiceIndex } = await import("@sharadox/sharadox-web-library/component/service-index");
@@ -17,6 +23,12 @@ afterEach(() => {
 });
 
 describe("the 404 page", () => {
+  test("its entrance plays in CSS from the page as sent: the animation library never loads", () => {
+    const { container } = render(<NotFound locale="en" path="/en/x" />);
+    expect(loaded.motion).toBe(0);
+    expect(container.querySelector("section")!.className).not.toMatch(/settled/);
+  });
+
   test.each([
     ["en", "This page is off the map.", "Back to Home", "Error · 404"],
     ["pt", "Esta página está fora do mapa.", "Voltar ao Início", "Erro · 404"],
@@ -45,6 +57,8 @@ describe("the 404 page", () => {
       </>,
     );
     beginSoftNavigation(0);
+    expect(document.querySelector("section[data-settled]")).not.toBeNull();
+    expect(screen.getByText("/pt/x").closest("section")!.className).toMatch(/settled/);
     for (const heading of screen.getAllByRole("heading", { level: 1 })) {
       expect((heading.firstElementChild!.firstElementChild as HTMLElement).style.transform).not.toContain("110%");
     }

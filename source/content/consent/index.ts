@@ -27,3 +27,20 @@ export const CONSENT = {
     },
   },
 } as const;
+
+/**
+ * How the panel lists a site's own browser storage under Required, after what every Sharadox site keeps: an
+ * introduction, then each entry as "<name> (<where>): <what for>".
+ */
+export const CONSENT_STORAGE = {
+  intro: { en: "This site also keeps:", pt: "Este site também guarda:" },
+  places: {
+    "local-storage": { en: "in your browser's storage", pt: "no armazenamento do browser" },
+    "session-storage": {
+      en: "in your browser's storage, until you close the tab",
+      pt: "no armazenamento do browser, até fechar o separador",
+    },
+    "indexed-database": { en: "in your browser's database, IndexedDB", pt: "na base de dados do browser, IndexedDB" },
+    cookie: { en: "a cookie", pt: "um cookie" },
+  },
+} as const;

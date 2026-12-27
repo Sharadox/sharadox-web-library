@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { afterEach, expect, test, vi } from "vitest";
-import { NONCE_HEADER, productProxy } from "@sharadox/sharadox-web-library/utility/product-proxy";
+import { NONCE_HEADER, PATH_HEADER, productProxy } from "@sharadox/sharadox-web-library/utility/product-proxy";
 
 afterEach(() => vi.unstubAllEnvs());
 
@@ -31,4 +31,10 @@ test("on the local development server, React's debugging may evaluate code", () 
   const policy = productProxy(new NextRequest("http://localhost:3000/en")).headers.get("Content-Security-Policy")!;
   expect(policy).toContain("'unsafe-eval'");
   expect(policy).toContain("connect-src 'self' https://account.sharadox.com;");
+});
+
+test("hands the page its own path, which a not-found page can't read otherwise", () => {
+  expect(PATH_HEADER).toBe("x-path");
+  const response = productProxy(new NextRequest("https://credentials.sharadox.com/pt/old-page?x=1"));
+  expect(response.headers.get(`x-middleware-request-${PATH_HEADER}`)).toBe("/pt/old-page");
 });
