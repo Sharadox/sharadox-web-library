@@ -3,6 +3,7 @@ import type { IdentifierWords } from "@sharadox/account-web-library/identifier-w
 import type { PreparedRule } from "@sharadox/account-web-library/account-prepare/type";
 import { BAN_PUNISHMENT } from "@sharadox/account-web-library/account-application-identifier";
 import { ACCOUNT_APPLICATION } from "@sharadox/sharadox-web-library/content/account";
+import { productCommunicationWords } from "@sharadox/sharadox-web-library/content/product-communication";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
 import type { AccountRule } from "@sharadox/sharadox-web-library/content/account-rule/type";
 
@@ -107,7 +108,7 @@ export function preparedRules(): PreparedRule[] {
 /**
  * Every word the account's screens need for identifiers (`IdentifierWords`): the account system's own Actions,
  * Communications, Roles and Punishments (plain and under the site's Application), and the site's Rules by
- * `<application identifier>.<rule identifier>`.
+ * `<application identifier>.<rule identifier>`, and the products' Communications (`productCommunicationWords`).
  *
  * @example
  * <RuleList locale={locale} applicationIdentifier={ACCOUNT_APPLICATION.identifier} rules={rules} words={accountWords(locale)} />
@@ -119,5 +120,6 @@ export function accountWords(locale: Locale): IdentifierWords {
     ...Object.fromEntries(
       ACCOUNT_RULES.map((rule) => [`${ACCOUNT_APPLICATION.identifier}.${rule.identifier}`, rule.title[locale]]),
     ),
+    ...productCommunicationWords(locale),
   };
 }
