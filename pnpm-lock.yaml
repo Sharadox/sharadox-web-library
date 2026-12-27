@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@sharadox/account-web-library':
-        specifier: 0.42.0-may-enforce.415
-        version: 0.42.0-may-enforce.415(@types/node@24.19.2)(eslint@9.39.5)(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: 0.42.0-may-enforce.420
+        version: 0.42.0-may-enforce.420(@types/node@24.19.2)(eslint@9.39.5)(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       '@sharadox/animation-web-library':
         specifier: ^0.5.1
         version: 0.5.1(@react-three/fiber@9.8.2(@types/react@19.3.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(three@0.180.0)
@@ -21,8 +21,8 @@ importers:
         specifier: ^0.10.1
         version: 0.10.1
       '@sharadox/encrypted-folder-web-library':
-        specifier: 0.5.0-may-enforce.30
-        version: 0.5.0-may-enforce.30(eslint@9.39.5)
+        specifier: 0.5.0-may-enforce.33
+        version: 0.5.0-may-enforce.33(eslint@9.39.5)
       '@sharadox/form-web-library':
         specifier: ^0.10.1
         version: 0.10.1(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
@@ -1151,8 +1151,8 @@ packages:
   '@scure/bip39@2.5.0':
     resolution: {integrity: sha512-xkr8ksnPEvrofXL/xO/hPejbGKQgWY7+trEyCOdV7ZcY+mZFbTHCgZEcEaRg73gU8UXXl1NxAlNRKwalsksLnA==}
 
-  '@sharadox/account-web-library@0.42.0-may-enforce.415':
-    resolution: {integrity: sha512-LGF8NHc5ngWGef7jaedrdpAsZ46gJifJBaaR8RaTB39RDj/M5zPRDRnMFimH3MeiooKxBoyVYTL8OTEjxR3auQ==}
+  '@sharadox/account-web-library@0.42.0-may-enforce.420':
+    resolution: {integrity: sha512-SKawzFoAFRYDnHaz0O4206I9SC5j5s5E330xVnpC9n4oxR7N+ieykmlBFxhiiYe/AN0Dgo+IsEVsyLc84q7i3w==}
     engines: {node: '>=26'}
     peerDependencies:
       next: '>=16'
@@ -1213,12 +1213,12 @@ packages:
     resolution: {integrity: sha512-b34Ma05TsGPjt0fuF1sZrrSIu4IKGo6ZWt10lxHgijTJXGx5gqu7gJrhbBVdvcbaxUExFtiBOACI1/gylEQRsQ==}
     engines: {node: '>=26'}
 
-  '@sharadox/encrypted-folder-web-library@0.5.0-may-enforce.30':
-    resolution: {integrity: sha512-Cjmmq0p0lmOm8+0god530JjPsp/xYjdX6A4R7YsCgtOIoxVU0PiSqKp1IPFfUWIcduEraPaxXxP2Old6mttupQ==}
+  '@sharadox/encrypted-folder-web-library@0.5.0-may-enforce.33':
+    resolution: {integrity: sha512-G1LRuf6CFO9QyGq1PBIUxFQR38JYacS7s6ecKD1gye5Ta58n+Zkix1SAFlmjai9+UjN8xQbzJJ26Srxf+4WnCg==}
     engines: {node: '>=26'}
 
-  '@sharadox/end-to-end-encryption-web-library@0.3.0':
-    resolution: {integrity: sha512-ElBrLMkhuDkk4s8i+U9HJdOtk5fGQtEdmSJ273+EDs0gZOlimr92sBf9ADXCTupAZ7niW0s3n6RT7Ms2ZZD2zw==}
+  '@sharadox/end-to-end-encryption-web-library@0.4.0-may-enforce.24':
+    resolution: {integrity: sha512-oLkpfH/TSPj3LI/JzpowJqw11nzJkWnFkj30nuP3W4bWFtHuW7/ld9aGILHiFI8pl5sS86ag3iRx8y7bBbY5eg==}
     engines: {node: '>=26'}
     hasBin: true
 
@@ -4073,11 +4073,11 @@ snapshots:
     dependencies:
       '@noble/hashes': 2.5.0
 
-  '@sharadox/account-web-library@0.42.0-may-enforce.415(@types/node@24.19.2)(eslint@9.39.5)(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@sharadox/account-web-library@0.42.0-may-enforce.420(@types/node@24.19.2)(eslint@9.39.5)(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@sharadox/database-web-library': 0.9.0(eslint@9.39.5)
       '@sharadox/email-web-library': 0.10.1
-      '@sharadox/end-to-end-encryption-web-library': 0.3.0
+      '@sharadox/end-to-end-encryption-web-library': 0.4.0-may-enforce.24
       '@sharadox/field-encryption-web-library': 0.1.2(kysely@0.28.21)
       '@sharadox/file-web-library': 0.1.15(@types/node@24.19.2)(eslint@9.39.5)(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/icon-web-library': 0.10.0(react@19.3.1)
@@ -4154,10 +4154,10 @@ snapshots:
       '@vercel/oidc-aws-credentials-provider': 3.3.21
       nodemailer: 10.6.1
 
-  '@sharadox/encrypted-folder-web-library@0.5.0-may-enforce.30(eslint@9.39.5)':
+  '@sharadox/encrypted-folder-web-library@0.5.0-may-enforce.33(eslint@9.39.5)':
     dependencies:
       '@sharadox/database-web-library': 0.9.0(eslint@9.39.5)
-      '@sharadox/end-to-end-encryption-web-library': 0.3.0
+      '@sharadox/end-to-end-encryption-web-library': 0.4.0-may-enforce.24
       '@sharadox/web-library': 0.14.0
       kysely: 0.28.21
       zod: 4.6.7
@@ -4165,7 +4165,7 @@ snapshots:
       - '@electric-sql/pglite'
       - eslint
 
-  '@sharadox/end-to-end-encryption-web-library@0.3.0':
+  '@sharadox/end-to-end-encryption-web-library@0.4.0-may-enforce.24':
     dependencies:
       '@scure/bip39': 2.5.0
       '@sharadox/web-library': 0.14.0
