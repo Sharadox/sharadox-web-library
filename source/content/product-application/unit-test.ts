@@ -37,5 +37,11 @@ test("Sharadox Calendar and Sharadox Credentials, sub-Applications of the Sharad
         },
       ],
       languages: ["pt"],
+      closed: true,
     });
+});
+
+test("Sharadox Calendar and Sharadox Credentials are closed: only the owner and those let in get in", () => {
+  expect(CALENDAR_APPLICATION.closed).toBe(true);
+  expect(CREDENTIALS_APPLICATION.closed).toBe(true);
 });

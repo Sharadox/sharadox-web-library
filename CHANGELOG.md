@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.65.2
+
+Sharadox Calendar and Sharadox Credentials are declared closed (`closed: true`): only the owner and the accounts holding their entry Role get in. New type `ProductApplicationSetUp`.
+
 ## 0.65.1
 
 productContentSecurityPolicy and productProxy take connect: exact https origins a product's page reaches itself, added to connect-src only (checked by web-library); without it the policy is unchanged.
