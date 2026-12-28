@@ -69,11 +69,11 @@
   },
   "homepage": "https://github.com/Sharadox/sharadox-web-library#readme",
   "dependencies": {
-    "@sharadox/account-web-library": "0.42.0-may-enforce.420",
+    "@sharadox/account-web-library": "0.42.0-development.422",
     "@sharadox/animation-web-library": "^0.5.1",
     "@sharadox/consent-web-library": "^0.4.3",
     "@sharadox/email-web-library": "^0.10.1",
-    "@sharadox/encrypted-folder-web-library": "0.5.0-may-enforce.33",
+    "@sharadox/encrypted-folder-web-library": "0.5.0-development.35",
     "@sharadox/form-web-library": "^0.10.1",
     "@sharadox/globe-web-library": "^0.2.6",
     "@sharadox/icon-web-library": "^0.10.0",
