@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.66.1
+
+account 0.43.1 and encrypted-folder 0.7.0, on end-to-end-encryption 0.5.0: one copy for the products' folder rotation.
+
 ## 0.66.0
 
 Products declare the folder API's Actions (folder, item, folder-member) and ban exceptions: a banned account keeps every read.
