@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.66.3
+
+Anonymous former members and unverified items (through end-to-end-encryption-web-library).
+
 ## 0.66.2
 
 The event reminder names the event's time zone after its time, in the language's own words.
