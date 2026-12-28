@@ -29,13 +29,13 @@ test("its words in English and Portuguese, at the event's time in its time zone,
   const { words } = eventReminder(SHAPES);
   const button = (label: string) => ({ label, address: ADDRESS });
   expect(words.en(TIMED)).toEqual({
-    subject: "You Have an Event at 14:00",
-    text: "You have an event at 14:00",
+    subject: "You Have an Event at 14:00 (Portugal Time)",
+    text: "You have an event at 14:00 (Portugal Time)",
     button: button("Open Your Calendar"),
   });
   expect(words.pt(TIMED)).toEqual({
-    subject: "Tem um Evento às 14:00",
-    text: "Tem um evento às 14:00",
+    subject: "Tem um Evento às 14:00 (Hora da Europa Ocidental)",
+    text: "Tem um evento às 14:00 (Hora da Europa Ocidental)",
     button: button("Abrir o Seu Calendário"),
   });
   const allDay = { ...TIMED, allDay: true };
@@ -49,4 +49,14 @@ test("its words in English and Portuguese, at the event's time in its time zone,
     text: "Tem um evento de dia inteiro hoje",
     button: button("Abrir o Seu Calendário"),
   });
+});
+
+test("the time always names the event's time zone, in the language's own words, wherever the reader is", () => {
+  const { words } = eventReminder(SHAPES);
+  const at = (timeZone: string) => ({ ...TIMED, startsAt: "2027-01-04T14:30:00Z", timeZone });
+  expect(words.en(at("America/New_York")).text).toBe("You have an event at 09:30 (Eastern Time)");
+  expect(words.pt(at("America/New_York")).text).toBe("Tem um evento às 09:30 (Hora de Nova Iorque)");
+  expect(words.en(at("Europe/Lisbon")).subject).toBe("You Have an Event at 14:30 (Portugal Time)");
+  expect(words.en(at("UTC")).text).toBe("You have an event at 14:30 (GMT+0)");
+  expect(words.pt(at("UTC")).text).toBe("Tem um evento às 14:30 (GMT+0)");
 });
