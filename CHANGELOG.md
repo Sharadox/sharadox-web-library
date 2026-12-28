@@ -4,7 +4,7 @@ What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
 ## 0.67.0
 
-productGateProxy and productGate: a product's site opens only to the Sharadox Accounts it lets in (sign-in redirect, 401/403 JSON, closed and banned pages drawn as the application's home), with security.txt, robots.txt and the icons public; productProxy's rewrite option; productCookieNames.
+productGateProxy and productGate: a product's site opens only to the Sharadox Accounts it lets in (sign-in redirect, 401/403 JSON, closed and banned pages drawn as the application's home), with security.txt, robots.txt and the icons public; productProxy's rewrite option; productCookieNames. The deciding is account-web-library's answerApplicationGate (0.44.0), shared with every client application.
 
 ## 0.66.3
 

@@ -1,4 +1,5 @@
-import { NextResponse, type NextRequest } from "next/server";
+import type { NextRequest } from "next/server";
+import { answerApplicationGate, isApplicationPublicPath } from "@sharadox/account-web-library/application-gate";
 import { readCallerAccess } from "@sharadox/account-web-library/access-caller-read";
 import { mayEach } from "@sharadox/account-web-library/authorization-check";
 import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
@@ -13,20 +14,8 @@ import type {
 
 type Environment = Record<string, string | undefined>;
 
-/** The files anyone may read: the security contact (RFC 9116), the crawlers' rules, and the icons. */
-const PUBLIC_FILES = new Set([
-  "/.well-known/security.txt",
-  "/robots.txt",
-  "/favicon.ico",
-  "/icon.svg",
-  "/apple-icon.png",
-]);
-
-/** The folders anyone may read: the brand's static files and Next.js's own build files (no data in either). */
-const PUBLIC_FOLDERS = ["/source/", "/_next/"];
-
-/** A file the site draws (a share card) rather than a page, whatever its name lacks. */
-const DRAWN_FILE = /\/(?:opengraph|twitter)-image(?:[-/][^/]*)?$/;
+/** What anyone may read besides account-web-library's `APPLICATION_PUBLIC_PATHS`: the brand's static files. */
+const PRODUCT_PUBLIC_PATHS = ["/source/"];
 
 /**
  * Whether anyone may read a path of a Sharadox product without signing in: only `/.well-known/security.txt`,
@@ -39,7 +28,7 @@ const DRAWN_FILE = /\/(?:opengraph|twitter)-image(?:[-/][^/]*)?$/;
  * isPublicProductPath("/en/privacy"); // false
  */
 export function isPublicProductPath(path: string): boolean {
-  return PUBLIC_FILES.has(path) || PUBLIC_FOLDERS.some((folder) => path.startsWith(folder));
+  return isApplicationPublicPath(path, PRODUCT_PUBLIC_PATHS);
 }
 
 /**
@@ -54,36 +43,6 @@ export function productCookieNames(environment: Environment = process.env): { ac
   const prefix = environment.VERCEL_ENV === "production" ? "__Secure-" : "__Secure-development-";
   return { access: `${prefix}access`, current: `${prefix}access-current` };
 }
-
-/** The language a path starts with, else the default one (the home before its redirect, a file at the root). */
-const localeOf = (path: string) => {
-  const first = path.split("/")[1]!;
-  return LOCALES.isLocale(first) ? first : LOCALES.defaultLocale;
-};
-
-/** Whether a path is a page: it starts with a language, and names no file (an extension, a share card). */
-const isPage = (path: string) => {
-  const first = path.split("/")[1]!;
-  return LOCALES.isLocale(first) && !/\.[A-Za-z0-9]+$/.test(path) && !DRAWN_FILE.test(path);
-};
-
-/** Whether a path is one of the routes that check their own secret (a prefix when it ends in `/`). */
-const ownCheck = (path: string, paths: readonly string[]) =>
-  paths.some((own) => (own.endsWith("/") ? path.startsWith(own) : path === own));
-
-/**
- * Whether a script asks for the page (the router's prefetch or a client navigation's payload) rather than the browser
- * loading it, by the browser's Fetch Metadata (`Sec-Fetch-Dest`): Next.js takes its own router headers off before the
- * proxy sees them. Without the header (another client), it is a page load.
- */
-const isRouterRead = (request: NextRequest) => {
-  const destination = request.headers.get("sec-fetch-dest");
-  return destination !== null && destination !== "document";
-};
-
-/** A refusal in JSON, never cached. */
-const refuse = (status: 401 | 403, refused: string) =>
-  NextResponse.json({ refused }, { status, headers: { "cache-control": "no-store" } });
 
 /**
  * Who may open a Sharadox product's site (owner's decision, 2026-12-28): only a Sharadox Account signed in on the
@@ -116,40 +75,41 @@ export async function productGate(
     environment = process.env,
     now,
   }: ProductGateOptions,
-): Promise<NextResponse | ProductGatePass> {
-  const { pathname, search } = request.nextUrl;
-  const go: ProductGatePass = { rewrite: null };
-  if (isPublicProductPath(pathname) || ownCheck(pathname, ownCheckPaths)) return go;
+): Promise<Response | ProductGatePass> {
   const application = PRODUCT_APPLICATIONS.find((entry) => entry.rolePrefix === product)!;
-  const accounts = await database();
-  const { access } = await readCallerAccess(request, {
-    database: accounts,
-    applicationIdentifier: application.identifier,
-    parentApplicationIdentifier: application.parentIdentifier,
-    cookieNames: productCookieNames(environment),
-    now,
+  const { account, product: home } = productAddresses(product, environment);
+  return answerApplicationGate(request, {
+    readAccess: async (caller) =>
+      (
+        await readCallerAccess(caller, {
+          database: await database(),
+          applicationIdentifier: application.identifier,
+          parentApplicationIdentifier: application.parentIdentifier,
+          cookieNames: productCookieNames(environment),
+          now,
+        })
+      ).access,
+    readEntry: async (access) => {
+      const [read, write] = await mayEach(await database(), {
+        access,
+        applicationIdentifier: application.identifier,
+        ways: [
+          { actionIdentifier: product, way: "read" },
+          { actionIdentifier: product, way: "write" },
+        ],
+        now,
+      });
+      if (!read!.allowed) return { allowed: false, reason: read!.reason! };
+      return write!.allowed ? { allowed: true } : { allowed: false, reason: write!.reason! };
+    },
+    signInAddress: (locale, back) =>
+      `${account}/${locale}/authentication?return=${encodeURIComponent(`${home}${back}`)}`,
+    locales: LOCALES,
+    applicationPath,
+    applicationHome,
+    publicPaths: PRODUCT_PUBLIC_PATHS,
+    ownCheckPaths,
   });
-  const api = pathname === "/api" || pathname.startsWith("/api/");
-  if (!access) {
-    if (api) return refuse(401, "access");
-    if (isRouterRead(request)) return new NextResponse(null, { status: 204, headers: { "cache-control": "no-store" } });
-    const { account, product: home } = productAddresses(product, environment);
-    const back = encodeURIComponent(`${home}${pathname}${search}`);
-    return NextResponse.redirect(`${account}/${localeOf(pathname)}/authentication?return=${back}`, 307);
-  }
-  const [read, write] = await mayEach(accounts, {
-    access,
-    applicationIdentifier: application.identifier,
-    ways: [
-      { actionIdentifier: product, way: "read" },
-      { actionIdentifier: product, way: "write" },
-    ],
-    now,
-  });
-  if (api) return read!.allowed || read!.reason !== "closed" ? go : refuse(403, "closed");
-  if (write!.allowed || applicationPath(pathname)) return go;
-  if (isPage(pathname)) return { rewrite: `/${localeOf(pathname)}${applicationHome}` };
-  return refuse(403, (read!.allowed ? write!.reason : read!.reason)!);
 }
 
 /**
@@ -165,8 +125,8 @@ export async function productGate(
 export async function productGateProxy(
   request: NextRequest,
   { connect, gate }: ProductGateProxyOptions,
-): Promise<NextResponse> {
+): Promise<Response> {
   const answer = await productGate(request, gate);
-  if (answer instanceof NextResponse) return answer;
+  if (answer instanceof Response) return answer;
   return productProxy(request, { connect, rewrite: answer.rewrite ?? undefined });
 }
