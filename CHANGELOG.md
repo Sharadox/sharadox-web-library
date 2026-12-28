@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.66.2
+
+The event reminder names the event's time zone after its time, in the language's own words.
+
 ## 0.66.1
 
 account 0.43.1 and encrypted-folder 0.7.0, on end-to-end-encryption 0.5.0: one copy for the products' folder rotation.
