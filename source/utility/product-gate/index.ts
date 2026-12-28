@@ -1,5 +1,7 @@
 import type { NextRequest } from "next/server";
 import { answerApplicationGate, isApplicationPublicPath } from "@sharadox/account-web-library/application-gate";
+import { accessCookieNames } from "@sharadox/account-web-library/access-cookie";
+import { deploymentEnvironment } from "@sharadox/account-web-library/deployment-environment";
 import { readCallerAccess } from "@sharadox/account-web-library/access-caller-read";
 import { mayEach } from "@sharadox/account-web-library/authorization-check";
 import { LOCALES } from "@sharadox/sharadox-web-library/content/locale";
@@ -40,8 +42,7 @@ export function isPublicProductPath(path: string): boolean {
  * productCookieNames({ VERCEL_ENV: "production" }).access; // "__Secure-access"
  */
 export function productCookieNames(environment: Environment = process.env): { access: string; current: string } {
-  const prefix = environment.VERCEL_ENV === "production" ? "__Secure-" : "__Secure-development-";
-  return { access: `${prefix}access`, current: `${prefix}access-current` };
+  return accessCookieNames(deploymentEnvironment(environment.VERCEL_ENV));
 }
 
 /**
