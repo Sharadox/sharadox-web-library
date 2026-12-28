@@ -2,6 +2,18 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.66.2
+
+The event reminder names the event's time zone after its time, in the language's own words.
+
+## 0.66.1
+
+account 0.43.1 and encrypted-folder 0.7.0, on end-to-end-encryption 0.5.0: one copy for the products' folder rotation.
+
+## 0.66.0
+
+Products declare the folder API's Actions (folder, item, folder-member) and ban exceptions: a banned account keeps every read.
+
 ## 0.65.2
 
 Sharadox Calendar and Sharadox Credentials are declared closed (`closed: true`): only the owner and the accounts holding their entry Role get in. New type `ProductApplicationSetUp`.
