@@ -15,7 +15,8 @@ export const PATH_HEADER = "x-path";
  * policy in the request. The account site of the request's branch is the one other origin allowed. The page also gets
  * its own path (`PATH_HEADER`), for a not-found page drawn on the server (`readPath`). The site's
  * `proxy.ts` calls it and keeps its own `config` (Next.js reads the matcher from that file). `connect` adds exact
- * https origins the page itself reaches (`productContentSecurityPolicy`'s, to `connect-src` only).
+ * https origins the page itself reaches (`productContentSecurityPolicy`'s, to `connect-src` only). `rewrite` draws another
+ * path of the site instead, at the same address (`productGateProxy`'s, for a page closed to the account).
  *
  * @example
  * // src/proxy.ts
@@ -24,7 +25,7 @@ export const PATH_HEADER = "x-path";
  * productProxy(request, { connect: ["https://api.pwnedpasswords.com"] });
  * export const config = { matcher: ["/((?!_next/|.*\\.[A-Za-z0-9]+$).*)"] };
  */
-export function productProxy(request: NextRequest, { connect }: ProductProxyOptions = {}): NextResponse {
+export function productProxy(request: NextRequest, { connect, rewrite }: ProductProxyOptions = {}): NextResponse {
   const nonce = createNonce();
   const policy = productContentSecurityPolicy({
     nonce,
@@ -36,7 +37,9 @@ export function productProxy(request: NextRequest, { connect }: ProductProxyOpti
   headers.set(NONCE_HEADER, nonce);
   headers.set(PATH_HEADER, request.nextUrl.pathname);
   headers.set("Content-Security-Policy", policy);
-  const response = NextResponse.next({ request: { headers } });
+  const response = rewrite
+    ? NextResponse.rewrite(new URL(rewrite, request.nextUrl), { request: { headers } })
+    : NextResponse.next({ request: { headers } });
   response.headers.set("Content-Security-Policy", policy);
   return response;
 }
