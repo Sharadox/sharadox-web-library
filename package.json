@@ -69,7 +69,7 @@
   },
   "homepage": "https://github.com/Sharadox/sharadox-web-library#readme",
   "dependencies": {
-    "@sharadox/account-web-library": "0.46.0-encryption-unlock-origin.467",
+    "@sharadox/account-web-library": "0.47.0-development.472",
     "@sharadox/animation-web-library": "^0.5.1",
     "@sharadox/consent-web-library": "^0.4.4",
     "@sharadox/email-web-library": "^0.10.1",
