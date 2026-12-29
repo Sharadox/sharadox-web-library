@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.67.1
+
+account-web-library pinned to 0.45.0-development.464 (relying party, application gate, sub-Application return addresses), the build the account site and the Micael Pires Application pin, so one copy of account-web-library is installed.
+
 ## 0.67.0
 
 productGateProxy and productGate: a product's site opens only to the Sharadox Accounts it lets in (sign-in redirect, 401/403 JSON, closed and banned pages drawn as the application's home), with security.txt, robots.txt and the icons public; productProxy's rewrite option; productCookieNames. The deciding is account-web-library's answerApplicationGate (0.44.0), shared with every client application.
