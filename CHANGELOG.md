@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.67.2
+
+account-web-library pinned to 0.47.0-development.472 (EncryptionUnlock keyOrigin and accountOrigin; Applications show banned accounts why they are closed), the build the Micael Pires Application pins.
+
 ## 0.67.1
 
 account-web-library pinned to 0.45.0-development.464 (relying party, application gate, sub-Application return addresses), the build the account site and the Micael Pires Application pin, so one copy of account-web-library is installed.
