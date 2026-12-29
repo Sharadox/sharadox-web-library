@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.67.2
+
+account-web-library pinned to 0.46.0-encryption-unlock-origin.467 (EncryptionUnlock keyOrigin and accountOrigin), for the Micael Pires Application's preview.
+
 ## 0.67.1
 
 account-web-library pinned to 0.45.0-development.464 (relying party, application gate, sub-Application return addresses), the build the account site and the Micael Pires Application pin, so one copy of account-web-library is installed.
