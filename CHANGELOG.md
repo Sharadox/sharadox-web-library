@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.67.3
+
+The bar's action sits in its own slot that may grow narrower than its content, so a ButtonGroup there (Sign Out on application.micaelpires.com) shows only its icon on phones and the menu button stays on screen. The scrolled bar and the phone menu are denser frosted glass (shade 94%, blur 24px), so tables and headings no longer read through behind the switches, in every color style. The cookie panel's Required names the site's own domain (Consent's and PageFrame's domain, sharadox.com by default) in English and Portuguese.
+
 ## 0.67.2
 
 account-web-library pinned to 0.47.0-development.472 (EncryptionUnlock keyOrigin and accountOrigin; Applications show banned accounts why they are closed), the build the Micael Pires Application pins.

@@ -84,3 +84,38 @@ test("no action at all leaves the bar and the menu without one", async () => {
     .filter((link) => !link.closest('[role="group"]'));
   expect(others).toHaveLength(0);
 });
+
+test("the bar's action sits in a slot that may grow narrower than its content, so a ButtonGroup shrinks to its icon", async () => {
+  render(
+    <Navigation
+      locale="en"
+      logo={<a href="/en">Micael Pires</a>}
+      links={[]}
+      action={<button type="submit">Sign Out</button>}
+      styles={CORNER_STYLES}
+    />,
+  );
+  const bar = screen.getByRole("banner");
+  const slot = within(bar).getByRole("button", { name: "Sign Out" }).parentElement!;
+  expect(slot.className).toMatch(/action/);
+  // The menu button never gives up its room.
+  const { readFile } = await import("node:fs/promises");
+  const { join } = await import("node:path");
+  const sheet = await readFile(join(import.meta.dirname, "index.module.scss"), "utf8");
+  const block = (name: string) => sheet.match(new RegExp(`\\n\\.${name} \\{([\\s\\S]*?)\\n\\}`))![1];
+  expect(block("end")).toMatch(/min-width: 0;/);
+  expect(block("action")).toMatch(/min-width: 0;/);
+  expect(block("action")).toMatch(/> \* \{\s*min-width: 0;/);
+  expect(block("toggle")).toMatch(/flex-shrink: 0;/);
+});
+
+test("the scrolled bar and the menu are a frosted surface dense enough to hide what scrolls under them", async () => {
+  const { readFile } = await import("node:fs/promises");
+  const { join } = await import("node:path");
+  const sheet = await readFile(join(import.meta.dirname, "index.module.scss"), "utf8");
+  for (const name of ["scrolled", "menu"]) {
+    const block = sheet.match(new RegExp(`\\n\\.${name} \\{([\\s\\S]*?)\\n\\}`))![1]!;
+    expect(Number(block.match(/background: shade\((\d+)%\)/)![1])).toBeGreaterThanOrEqual(94);
+    expect(Number(block.match(/backdrop-filter: blur\((\d+)px\)/)![1])).toBeGreaterThanOrEqual(24);
+  }
+});

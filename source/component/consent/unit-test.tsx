@@ -73,3 +73,23 @@ test("a product lists its own browser storage under Required, in the visitor's l
     "Este site também guarda: credentials-lock-setting (no armazenamento do browser): As definições de bloqueio, não secretas. Device key (na base de dados do browser, IndexedDB): Não abre nada sozinha.",
   );
 });
+
+test("Required names the site's own domain, sharadox.com by default, in both languages", async () => {
+  render(<Consent locale="en" domain="micaelpires.com" />);
+  await act(async () => (await screen.findByRole("button", { name: "Details" }, { timeout: 3000 })).click());
+  const english = screen.getByText(/accounts signed in on this browser/).textContent;
+  expect(english).toContain("for every site at micaelpires.com (cookies)");
+  expect(english).not.toContain("sharadox.com");
+  cleanup();
+  render(<Consent locale="pt" domain="micaelpires.com" storage={[]} />);
+  await act(async () => (await screen.findByRole("button", { name: "Detalhes" }, { timeout: 3000 })).click());
+  const portuguese = screen.getByText(/contas com sessão iniciada/).textContent;
+  expect(portuguese).toContain("para todos os sites em micaelpires.com (cookies)");
+  expect(portuguese).not.toContain("sharadox.com");
+  cleanup();
+  render(<Consent locale="en" />);
+  await act(async () => (await screen.findByRole("button", { name: "Details" }, { timeout: 3000 })).click());
+  expect(screen.getByText(/accounts signed in on this browser/).textContent).toContain(
+    "for every site at sharadox.com (cookies)",
+  );
+});

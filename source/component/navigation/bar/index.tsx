@@ -67,7 +67,7 @@ export function NavigationBar({
                 {account.signedOut}
               </div>
             )}
-            {action}
+            {action && <div className={styles.action}>{action}</div>}
             {account && (
               <div className={styles.account} data-account="signed-in">
                 {account.signedIn}

@@ -31,8 +31,8 @@ vi.mock("@sharadox/sharadox-web-library/component/footer", () => ({
   },
 }));
 vi.mock("@sharadox/sharadox-web-library/component/consent", () => ({
-  Consent: ({ locale, storage }: { locale: string; storage?: { name: string }[] }) => (
-    <i data-testid="consent" data-storage={storage?.map((entry) => entry.name).join()}>
+  Consent: ({ locale, storage, domain }: { locale: string; storage?: { name: string }[]; domain?: string }) => (
+    <i data-testid="consent" data-storage={storage?.map((entry) => entry.name).join()} data-domain={domain}>
       {locale}
     </i>
   ),
@@ -143,4 +143,13 @@ test("a product's own browser storage reaches the cookie panel", () => {
     </PageFrame>,
   );
   expect(getByTestId("consent").getAttribute("data-storage")).toBe("credentials-lock-setting");
+});
+
+test("a site of the family names its own domain in the cookie panel", () => {
+  const { getByTestId } = render(
+    <PageFrame locale="en" domain="micaelpires.com">
+      <p>Page</p>
+    </PageFrame>,
+  );
+  expect(getByTestId("consent").getAttribute("data-domain")).toBe("micaelpires.com");
 });
