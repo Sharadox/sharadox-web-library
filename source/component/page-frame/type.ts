@@ -40,6 +40,8 @@ export interface PageFrameProperties {
   aside?: ReactNode;
   /** After the footer (a bar fixed to the bottom of the screen). */
   after?: ReactNode;
+  /** The site's domain, named in the cookie panel under Required (see `Consent`); sharadox.com by default. */
+  domain?: string;
   /** The site's own browser storage, listed in the cookie panel under Required (see `Consent`). None by default. */
   storage?: readonly ConsentStorage[];
   /** The page's own content, inside `<main>`. */

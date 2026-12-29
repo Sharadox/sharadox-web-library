@@ -15,6 +15,8 @@ export interface ConsentStorage {
 
 export interface ConsentProperties {
   locale: Locale;
+  /** The site's domain, named under Required ("for every site at micaelpires.com"); sharadox.com's by default. */
+  domain?: string;
   /** The site's own browser storage, listed under Required after what every Sharadox site keeps. None by default. */
   storage?: readonly ConsentStorage[];
 }

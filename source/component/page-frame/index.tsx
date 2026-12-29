@@ -15,8 +15,8 @@ import type { PageFrameProperties } from "@sharadox/sharadox-web-library/compone
  * bar and the footer on every page of a Sharadox site: read in the browser from the account site on the same branch
  * (`remoteAccount`), unless the site passes its own (the account site, `account`, with `mainSite` and its
  * `product`). Another site of the family (one that sets `navigation` or `footer`) has no account unless it passes one:
- * its own domain signs in apart. A site that keeps something of its own in the browser lists it in the cookie panel
- * (`storage`).
+ * its own domain signs in apart, and names that domain in the cookie panel (`domain`). A site that keeps something of
+ * its own in the browser lists it in the cookie panel (`storage`).
  *
  * @example
  * <PageFrame locale={locale} path={PRIVACY_PATH}><PrivacyPage locale={locale} /></PageFrame>
@@ -33,6 +33,7 @@ export function PageFrame({
   aside,
   after,
   storage,
+  domain,
   children,
 }: PageFrameProperties) {
   const family = navigation !== undefined || footer !== undefined;
@@ -46,7 +47,7 @@ export function PageFrame({
       <OffscreenLoops />
       <Footer {...footer} locale={locale} path={path} mainSite={mainSite} product={product} account={account?.href} />
       {after}
-      <Consent locale={locale} storage={storage} />
+      <Consent locale={locale} storage={storage} {...(domain ? { domain } : {})} />
     </>
   );
 }

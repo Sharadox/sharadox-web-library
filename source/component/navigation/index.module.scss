@@ -12,9 +12,11 @@
     border-color 0.4s,
     backdrop-filter 0.4s;
 }
+/* Frosted, as sharadox.com draws it, and dense enough that nothing scrolling under it (a table, a heading) reads
+   through behind the switches and the buttons. */
 .scrolled {
-  background: shade(65%);
-  backdrop-filter: blur(16px) saturate(1.6);
+  background: shade(94%);
+  backdrop-filter: blur(24px) saturate(1.6);
   border-color: var(--line);
 }
 /* With the menu open, the bar sits on the menu's own frosted surface, which runs from the top of the screen: one
@@ -72,16 +74,29 @@
     display: none;
   }
 }
+/* It gives up room before the logo and the menu button do: its action narrows (a ButtonGroup shows only its icons). */
 .end {
+  min-width: 0;
   margin-left: auto;
   display: flex;
   align-items: center;
   gap: 8px;
   @include below(520px) {
     gap: 6px;
-    .callToAction {
+    .action:has(> .callToAction) {
       display: none;
     }
+  }
+}
+
+/* The bar's action (a site's own, like Sign Out): it may grow narrower than its content, and so may what it holds (a
+   form around a ButtonGroup), so a ButtonGroup fits itself to the room left and keeps only its icon. */
+.action {
+  display: flex;
+  justify-content: flex-end;
+  min-width: 0;
+  > * {
+    min-width: 0;
   }
 }
 
@@ -92,6 +107,7 @@
   flex-direction: column;
   justify-content: center;
   gap: 6px;
+  flex-shrink: 0;
   width: 36px;
   height: 36px;
   padding: 0 9px;
@@ -123,8 +139,8 @@
   z-index: 49;
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: shade(65%);
-  backdrop-filter: blur(16px) saturate(1.6);
+  background: shade(94%);
+  backdrop-filter: blur(24px) saturate(1.6);
   display: flex;
   flex-direction: column;
   padding: calc(65px + 16px) max(var(--gutter), 20px) calc(28px + env(safe-area-inset-bottom));
@@ -215,7 +231,7 @@
 }
 /* Signed in, the bell and the Avatar take Start a Project's place in the bar (it stays in the menu and on the home
    page), so the bar keeps inside its frame in both languages. */
-.end:has(.account[data-account="signed-in"]:not(:empty)) .callToAction {
+.end:has(.account[data-account="signed-in"]:not(:empty)) .action:has(> .callToAction) {
   display: none;
 }
 /* With the corner switch beside the color one, the two leave the bar for the menu at 600px (the 720px rule above

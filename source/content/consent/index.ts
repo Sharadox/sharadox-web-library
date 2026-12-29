@@ -10,7 +10,10 @@ export const CONSENT_CONFIGURATION = {
   categories: [{ key: "required", required: true }],
 } as const satisfies ConsentConfiguration;
 
-/** Cookie panel copy: the title, the text and the categories (the buttons' labels are consent-web-library's). */
+/**
+ * Cookie panel copy: the title, the text and the categories (the buttons' labels are consent-web-library's). Required
+ * names the site's domain where it says `{domain}` (`Consent`'s `domain`: sharadox.com, micaelpires.com…).
+ */
 export const CONSENT = {
   title: { en: "Cookies", pt: "Cookies" },
   text: {
@@ -21,8 +24,8 @@ export const CONSENT = {
     required: {
       title: { en: "Required", pt: "Necessários" },
       text: {
-        en: "Your language and the accounts signed in on this browser, for every sharadox.com site (cookies), your style (in your browser's storage), and this answer.",
-        pt: "O seu idioma e as contas com sessão iniciada neste browser, para todos os sites sharadox.com (cookies), o seu estilo (no armazenamento do browser), e esta resposta.",
+        en: "Your language and the accounts signed in on this browser, for every site at {domain} (cookies), your style (in your browser's storage), and this answer.",
+        pt: "O seu idioma e as contas com sessão iniciada neste browser, para todos os sites em {domain} (cookies), o seu estilo (no armazenamento do browser), e esta resposta.",
       },
     },
   },
