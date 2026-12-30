@@ -11,6 +11,8 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
+  /* Clear of a fixed bar (`--page-bar-room`: 0 on sharadox.com, whose header sits above the page). */
+  margin-top: var(--page-bar-room, 64px);
   @include below(1000px) {
     grid-template-columns: minmax(0, 1fr);
   }

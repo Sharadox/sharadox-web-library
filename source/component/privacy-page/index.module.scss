@@ -3,8 +3,9 @@
 .page {
   /* Its text reads from the left (the page default is centered). */
   text-align: start;
-  /* Under the layout's header, never behind it: only the room a section keeps above its heading. */
-  padding-top: clamp(40px, 6vw, 72px);
+  /* The room above it: under a fixed bar by default, or what a site's layout sets (`--page-top-room`: sharadox.com's
+     header sits above the page, so only a section's own room). */
+  padding-top: var(--page-top-room, clamp(140px, 16vw, 200px));
 }
 .title {
   margin: 28px 0 0;
@@ -12,8 +13,10 @@
   line-height: 1.05;
   letter-spacing: -0.03em;
 }
-/* As wide as the content: the layout keeps no reading width (owner's design, 2026-12-30). */
+/* A reading width by default, or the site's (`--reading-width`: `none` on sharadox.com, where the content is as wide
+   as the layout leaves it, owner's design 2026-12-30). */
 .text {
+  max-width: var(--reading-width, 72ch);
   margin-top: 12px;
   color: var(--foreground-2);
   line-height: 1.7;

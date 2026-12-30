@@ -1,8 +1,8 @@
 @use "style/token" as *;
 
-/* The room the bar takes over the hero (none: the layout's header sits above the page, never over it), and the room
-   kept above and below the copy. */
-$bar: 0px;
+/* The room a fixed bar takes over the hero (`--page-bar-room`: 0 on sharadox.com, whose header sits above the page,
+   never over it), and the room kept above and below the copy. */
+$bar: var(--page-bar-room, 64px);
 $room: 40px;
 
 .hero {
@@ -29,7 +29,8 @@ $room: 40px;
   }
   @include below(900px) {
     grid-template-columns: 1fr;
-    padding-top: 32px;
+    /* Under a fixed bar by default, or the site's (`--hero-top-room`: 32 on sharadox.com). */
+    padding-top: var(--hero-top-room, 72px);
     gap: 0;
   }
 }
