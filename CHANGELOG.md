@@ -6,6 +6,8 @@ What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
 sharadox.com's one layout (owner's design, 2026-12-30): SiteLayout with SiteHeader (global navigation, Settings with color, corners, language and Cookie Settings, communications kept in the browser, Sign In to the site's own coming-soon page), AreaBody and AreaNavigation (the Portfolio's and the legal pages' local navigation), SiteOutline (On This Page) and SiteFooter; content for the layout's words, storage, interface and styles; the Portfolio's own page (level 1 headings) and sign-in page in sitePages; sections drawn full width under the header (no bar room, no reading width on the legal texts, logical text alignment).
 
+Its third round: the logo is 24px high, and the logotype and the owner's icon follow the corner style (`CornerLogo`), switching at once and with no flash on load.
+
 Its second round: the logo is 32px high on every Sharadox site; Settings' color and corners are icon choices, and a new Hide Header on Scroll switch (on by default, remembered) turns the header's hiding off; the skip link says Skip to Main Content; the keyboard's focus ring is in the brand color; the header's dropdowns sit centered under their buttons, 16 below.
 
 ## 0.67.2
