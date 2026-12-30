@@ -10,9 +10,11 @@
     grid-template-columns: 1fr;
   }
 }
+/* Sticky 56 under the header while it shows, 56 from the top while it hides, gliding with it. */
 .aside {
   position: sticky;
-  top: 120px;
+  top: calc(var(--application-header-offset, 0px) + 56px);
+  transition: top var(--duration) var(--easing);
   display: grid;
   justify-content: stretch;
   justify-items: start;

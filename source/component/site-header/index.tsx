@@ -17,7 +17,8 @@ import type { SiteHeaderProperties } from "@sharadox/sharadox-web-library/compon
  * Legal), and its outlined 32 square icon buttons: Settings, Communications and the Account (signed out, it leads to
  * signing in: for now a page saying the Sharadox Account is coming). It hides on scroll unless the visitor turned
  * that off in Settings (`useHeaderHideSetting`). On a phone the navigation is in the menu its
- * menu button opens, after the same buttons.
+ * menu button opens, after the same buttons: the whole screen under the header, its pages full-width rows and Legal a
+ * submenu row (">") with its way back, as in the local navigation.
  *
  * @example
  * <SiteHeader locale="en" />
@@ -45,7 +46,14 @@ export function SiteHeader({ locale }: SiteHeaderProperties) {
           />
         </>
       }
-      menu={<GlobalNavigation label={label} items={items} orientation="vertical" />}
+      menu={
+        <GlobalNavigation
+          label={label}
+          items={items}
+          orientation="vertical"
+          backLabel={translate(LAYOUT.back, locale)}
+        />
+      }
       menuLabel={translate(LAYOUT.menu, locale)}
       closeLabel={translate(LAYOUT.closeMenu, locale)}
     />
