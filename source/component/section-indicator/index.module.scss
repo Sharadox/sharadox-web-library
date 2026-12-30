@@ -6,7 +6,7 @@ $frame-right: calc(50% + min(100% - 2 * var(--gutter), var(--maximum-width)) / 2
 /* In the margin right of the grid frame, from just past its line to the window's edge, so nothing ever crosses into
    the frame. */
 .indicator {
-  text-align: left;
+  text-align: start;
   --page: 0;
   --within: 0;
   position: fixed;

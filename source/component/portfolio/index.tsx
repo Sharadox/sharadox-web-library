@@ -10,9 +10,10 @@ import type { PortfolioProperties } from "@sharadox/sharadox-web-library/compone
 
 /**
  * "Portfolio": the work we've made, newest first. Each project shows its first screen on a computer and a phone
- * beside its story, its details and the services we made for it, and leads to its own page.
+ * beside its story, its details and the services we made for it, and leads to its own page. On the Portfolio's own
+ * page its title is the page's heading (`level={1}`).
  */
-export function Portfolio({ locale }: PortfolioProperties) {
+export function Portfolio({ locale, level }: PortfolioProperties) {
   return (
     <Section id={SECTION.portfolio.id} padded={false}>
       <div className={styles.heading}>
@@ -20,11 +21,12 @@ export function Portfolio({ locale }: PortfolioProperties) {
           eyebrow={translate(SECTION.portfolio, locale)}
           title={translate(PORTFOLIO.title, locale)}
           text={translate(PORTFOLIO.text, locale)}
+          {...(level && { level })}
         />
       </div>
       {PORTFOLIO.projects.map((project, index) => (
         <Reveal key={project.key}>
-          <Project project={project} index={index} locale={locale} />
+          <Project project={project} index={index} locale={locale} {...(level === 1 && { level: 2 as const })} />
         </Reveal>
       ))}
     </Section>

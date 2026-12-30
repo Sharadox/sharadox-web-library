@@ -4,4 +4,6 @@ export interface SectionHeadProperties {
   title: string;
   /** A sentence or two under the title. */
   text?: string;
+  /** The title's heading level: 2 (a section of a page) by default, 1 when the section is the page itself. */
+  level?: 1 | 2;
 }

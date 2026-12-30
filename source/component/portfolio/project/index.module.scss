@@ -19,7 +19,7 @@
   gap: 22px;
   padding: clamp(28px, 4vw, 56px) var(--padding);
   border-left: 1px solid var(--line);
-  text-align: left;
+  text-align: start;
   @include below(960px) {
     border-left: 0;
     border-top: 1px dashed var(--line-2);
@@ -33,7 +33,7 @@
   text-transform: uppercase;
   letter-spacing: 0.04em;
 }
-.project h3 {
+.project .heading {
   display: grid;
   justify-content: stretch;
   gap: 8px;

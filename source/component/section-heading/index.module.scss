@@ -1,5 +1,10 @@
 .heading {
   margin-bottom: clamp(40px, 6vw, 72px);
+  /* The same title, a section's (h2) or a page's own (h1, at the site's h2 size). */
+  h1 {
+    font-size: clamp(2.4rem, 5.6vw, 4.6rem);
+  }
+  h1,
   h2 {
     margin-top: 16px;
     max-width: 14ch;

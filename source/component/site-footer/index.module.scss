@@ -1,0 +1,50 @@
+// Its rows across the whole width, 8 apart, their words from the start.
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--scale-8, 8px);
+  font-size: 14px;
+  text-align: start;
+  color: var(--foreground-2);
+}
+
+// The brand at the start, the profiles at the end; one under the other when they don't fit side by side.
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--scale-8, 8px);
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--scale-8, 8px);
+}
+
+.slogan,
+.notice,
+.copyright {
+  margin: 0;
+}
+
+.email {
+  color: var(--foreground);
+}
+
+.social,
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: start;
+  gap: var(--scale-8, 8px);
+}
+
+.copyright {
+  font-family: var(--monospace);
+  font-size: 12px;
+}

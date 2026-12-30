@@ -1,0 +1,12 @@
+import { expect, test } from "vitest";
+import { siteArea } from "@sharadox/sharadox-web-library/content/site-area";
+
+test("the area with a local navigation an address after its locale belongs to, or none", () => {
+  expect(siteArea("/portfolio")).toBe("portfolio");
+  expect(siteArea("/portfolio/luis-pires-decor-website-and-rebranding")).toBe("portfolio");
+  expect(siteArea("/privacy")).toBe("legal");
+  expect(siteArea("/license")).toBe("legal");
+  expect(siteArea("")).toBeUndefined();
+  expect(siteArea("/portfolios")).toBeUndefined();
+  expect(siteArea("/sign-in")).toBeUndefined();
+});
