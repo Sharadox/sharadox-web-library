@@ -1,0 +1,14 @@
+// Each corner style's drawing shows only under its corner style, through the design system's icon switches
+// (`--icon-corner-*`, set with `data-style-corner` before the first paint, so no other drawing flashes); with none,
+// the rounded one.
+.corner[data-corner="circle"] {
+  display: var(--icon-corner-circle, none);
+}
+
+.corner[data-corner="rounded"] {
+  display: var(--icon-corner-rounded, inline);
+}
+
+.corner[data-corner="square"] {
+  display: var(--icon-corner-square, none);
+}

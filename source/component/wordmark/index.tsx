@@ -3,6 +3,7 @@ import { translate } from "@sharadox/internationalization-web-library/translate"
 import { SHARADOX_PRODUCT_LABEL } from "@sharadox/sharadox-brand-web-library/sharadox-product-name";
 import { SharadoxProductLockup } from "@sharadox/sharadox-brand-web-library/sharadox-product-lockup";
 import { LOGO } from "@sharadox/sharadox-web-library/content/logo";
+import { CornerLogo } from "@sharadox/sharadox-web-library/component/corner-logo";
 import { Logo } from "@sharadox/sharadox-web-library/component/logo";
 import { hasProductLockup } from "@sharadox/sharadox-web-library/utility/product-lockup-check";
 import styles from "./index.module.scss";
@@ -16,7 +17,7 @@ import type { WordmarkProperties } from "@sharadox/sharadox-web-library/componen
  *   the Sharadox logotype, one link to Sharadox's home (`home`, sharadox.com on the same branch, on another site of
  *   the family; else `href`), named "Sharadox Home".
  * - **A product** with a header icon (`hasProductLockup`: Sharadox Calendar, Sharadox Credentials): its lockup "[icon]
- *   / [product icon] Calendar" in its three parts side by side, which draw the whole exactly: the owner's icon, one
+ *   / [product icon] Calendar" in its three parts side by side: the owner's icon (in the page's corner style), one
  *   link to Sharadox's home; the slash, decoration; the product's icon and name, one link to the product's home
  *   (`href`), named "Sharadox Calendar Home". Each link has its own focus ring.
  *
@@ -37,7 +38,7 @@ export function Wordmark({ href, home, product, locale = "en" }: WordmarkPropert
   return (
     <span className={styles.lockup}>
       <Link href={ownerHome} className={styles.part} aria-label={ownerName}>
-        <SharadoxProductLockup product={product} part="owner" label="" />
+        <CornerLogo part="icon" className={styles.owner} />
       </Link>
       <SharadoxProductLockup product={product} part="separator" label="" />
       <Link

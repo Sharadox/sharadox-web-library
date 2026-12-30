@@ -1,5 +1,5 @@
-// Every Sharadox site's logo is 32px high (see `Logo`), the same on phones; a product's lockup parts keep it.
-$height: 32px;
+// Every Sharadox site's logo is 24px high (see `Logo`), the same on phones; a product's lockup parts keep it.
+$height: 24px;
 
 .wordmark {
   display: inline-flex;
@@ -20,4 +20,11 @@ $height: 32px;
   display: inline-flex;
   align-items: center;
   border-radius: 6px;
+}
+
+// The owner's icon, one em high like the lockup's other parts.
+.owner {
+  display: block;
+  width: auto;
+  height: 1em;
 }

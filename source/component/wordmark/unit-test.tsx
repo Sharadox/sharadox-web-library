@@ -11,13 +11,14 @@ test("an owner's site: the Sharadox logotype, the same on phones, one link to Sh
   render(<Wordmark href="/pt" locale="pt" />);
   const link = screen.getByRole("link", { name: "Página Inicial da Sharadox" });
   expect(link.getAttribute("href")).toBe("/pt");
-  const drawings = link.querySelectorAll("svg");
-  // The logotype alone: no icon swapped in on phones.
-  expect(drawings).toHaveLength(1);
-  const logotype = drawings[0]!;
-  expect(logotype.getAttribute("class")).toBe("drawing logotype");
-  expect(logotype.style.getPropertyValue("--sharadox-brand-color")).toBe("light-dark(#000000, #ffffff)");
-  expect(logotype.getAttribute("aria-hidden")).toBe("true");
+  // The logotype in each corner style (the page's shows), no icon swapped in on phones.
+  const drawings = [...link.querySelectorAll("svg")];
+  expect(drawings.map((drawing) => drawing.getAttribute("data-corner"))).toEqual(["circle", "rounded", "square"]);
+  for (const logotype of drawings) {
+    expect(logotype.classList.contains("logotype")).toBe(true);
+    expect(logotype.style.fill).toBe("light-dark(#000000, #ffffff)");
+    expect(logotype.getAttribute("aria-hidden")).toBe("true");
+  }
   expect(link.textContent).toBe("");
 });
 
@@ -25,8 +26,7 @@ test("a site that isn't a product (the account, a main section): the owner's pla
   render(<Wordmark href="/en" home="https://development.sharadox.com/en" product="account" />);
   const link = screen.getByRole("link", { name: "Sharadox Home" });
   expect(link.getAttribute("href")).toBe("https://development.sharadox.com/en");
-  expect(link.querySelectorAll("svg")).toHaveLength(1);
-  expect(link.querySelector(".logotype")).not.toBeNull();
+  expect(link.querySelectorAll("svg.logotype")).toHaveLength(3);
   expect(screen.getAllByRole("link")).toHaveLength(1);
   render(<Wordmark href="/en" product="portfolio" />);
   expect(screen.getAllByRole("link", { name: "Sharadox Home" })[1]!.querySelector(".product")).toBeNull();
@@ -36,8 +36,10 @@ test("a product: the owner's icon to sharadox.com, the slash between, the produc
   render(<Wordmark href="/en" home="https://development.sharadox.com/en" product="calendar" />);
   const owner = screen.getByRole("link", { name: "Sharadox Home" });
   expect(owner.getAttribute("href")).toBe("https://development.sharadox.com/en");
-  expect(owner.querySelectorAll("svg")).toHaveLength(1);
-  expect(owner.querySelector(".icon")!.getAttribute("viewBox")).toBe("0 0 32 32");
+  // The owner's icon in each corner style (the page's shows).
+  const icons = [...owner.querySelectorAll("svg")];
+  expect(icons.map((icon) => icon.getAttribute("data-corner"))).toEqual(["circle", "rounded", "square"]);
+  expect(icons.every((icon) => icon.getAttribute("viewBox") === "0 0 32 32")).toBe(true);
   const product = screen.getByRole("link", { name: "Sharadox Calendar Home" });
   expect(product.getAttribute("href")).toBe("/en");
   expect(product.querySelector(".glyph")).not.toBeNull();
@@ -55,4 +57,13 @@ test("in Portuguese, a product's links are named in Portuguese; without sharadox
   render(<Wordmark href="/pt" locale="pt" product="credentials" />);
   expect(screen.getByRole("link", { name: "Página Inicial da Sharadox" }).getAttribute("href")).toBe("/pt");
   expect(screen.getByRole("link", { name: "Página Inicial do Sharadox Credentials" }).getAttribute("href")).toBe("/pt");
+});
+
+test("each corner style's drawing shows only under its corner style (the design system's icon switches), rounded at first", async () => {
+  const { readFileSync } = await import("node:fs");
+  const { join } = await import("node:path");
+  const sheet = readFileSync(join(process.cwd(), "source/component/corner-logo/index.module.scss"), "utf8");
+  expect(sheet).toMatch(/\[data-corner="circle"\] \{\s*display: var\(--icon-corner-circle, none\);/);
+  expect(sheet).toMatch(/\[data-corner="rounded"\] \{\s*display: var\(--icon-corner-rounded, inline\);/);
+  expect(sheet).toMatch(/\[data-corner="square"\] \{\s*display: var\(--icon-corner-square, none\);/);
 });
