@@ -1,3 +1,4 @@
+"use client";
 import { ApplicationHeader } from "@sharadox/sharadox-design-web-library/application-header";
 import { Button } from "@sharadox/sharadox-design-web-library/button";
 import { GlobalNavigation } from "@sharadox/sharadox-design-web-library/global-navigation";
@@ -8,12 +9,14 @@ import { Wordmark } from "@sharadox/sharadox-web-library/component/wordmark";
 import { globalNavigation } from "@sharadox/sharadox-web-library/content/global-navigation";
 import { LAYOUT } from "@sharadox/sharadox-web-library/content/layout";
 import { SIGN_IN_PATH } from "@sharadox/sharadox-web-library/content/sign-in";
+import { useHeaderHideSetting } from "@sharadox/sharadox-web-library/utility/header-hide-setting";
 import type { SiteHeaderProperties } from "@sharadox/sharadox-web-library/component/site-header/type";
 
 /**
  * sharadox.com's header (owner's design, 2026-12-30): the Sharadox logotype, the global navigation (Home, Portfolio,
  * Legal), and its outlined 32 square icon buttons: Settings, Communications and the Account (signed out, it leads to
- * signing in: for now a page saying the Sharadox Account is coming). On a phone the navigation is in the menu its
+ * signing in: for now a page saying the Sharadox Account is coming). It hides on scroll unless the visitor turned
+ * that off in Settings (`useHeaderHideSetting`). On a phone the navigation is in the menu its
  * menu button opens, after the same buttons.
  *
  * @example
@@ -22,8 +25,10 @@ import type { SiteHeaderProperties } from "@sharadox/sharadox-web-library/compon
 export function SiteHeader({ locale }: SiteHeaderProperties) {
   const items = globalNavigation(locale);
   const label = translate(LAYOUT.main, locale);
+  const headerHide = useHeaderHideSetting();
   return (
     <ApplicationHeader
+      hideOnScroll={headerHide.value}
       start={<Wordmark href={`/${locale}`} locale={locale} />}
       navigation={<GlobalNavigation label={label} items={items} />}
       end={

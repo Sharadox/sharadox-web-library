@@ -5,7 +5,7 @@ import type { LogoProperties } from "@sharadox/sharadox-web-library/component/lo
 import styles from "./index.module.scss";
 
 /**
- * The logo of every Sharadox site, at its one size (28px high) and the same at every width (owner's rule, 2026-12-26):
+ * The logo of every Sharadox site, at its one size (32px high) and the same at every width (owner's rule, 2026-12-26):
  * the Sharadox logotype, or a product's lockup, "[icon] / [product icon] Calendar", for the products with a header
  * icon (`hasProductLockup`), always in the Sharadox brand color of the color style. Only decoration: the link around
  * it names it (`Wordmark` makes a product's lockup two links).

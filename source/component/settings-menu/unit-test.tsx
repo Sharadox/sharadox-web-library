@@ -33,18 +33,20 @@ test("an outlined 32 square button opening the color, the corners, the language 
   expect(button.getAttribute("data-variant")).toBe("outlined");
   expect(button.getAttribute("data-size")).toBe("32");
   open();
+  // Each a 32 framed group of icon buttons, named by its words (in the browser's tip).
   const colors = within(panel()).getByRole("radiogroup", { name: "Color" });
-  expect(
-    within(colors)
-      .getAllByRole("radio")
-      .map((each) => each.textContent),
-  ).toEqual(["System", "Black", "White"]);
+  expect(colors.getAttribute("data-variant")).toBe("outlined");
+  expect(colors.getAttribute("data-size")).toBe("32");
+  const colorRadios = within(colors).getAllByRole("radio");
+  expect(colorRadios.map((each) => each.getAttribute("aria-label"))).toEqual(["System", "Black", "White"]);
+  expect(colorRadios.map((each) => each.getAttribute("title"))).toEqual(["System", "Black", "White"]);
+  expect(colorRadios.map((each) => each.textContent)).toEqual(["", "", ""]);
   expect(within(colors).getByRole("radio", { name: "System" }).getAttribute("aria-checked")).toBe("true");
   const corners = within(panel()).getByRole("radiogroup", { name: "Corners" });
   expect(
     within(corners)
       .getAllByRole("radio")
-      .map((each) => each.textContent),
+      .map((each) => each.getAttribute("aria-label")),
   ).toEqual(["Circle", "Rounded", "Square"]);
   expect(within(corners).getByRole("radio", { name: "Rounded" }).getAttribute("aria-checked")).toBe("true");
 });
@@ -91,4 +93,32 @@ test("choosing another language goes to this page in it, remembered; the same on
   });
   expect(push).toHaveBeenCalledWith("/pt/privacy", { scroll: false });
   expect(document.cookie).toContain("pt");
+});
+
+test("Hide Header on Scroll: a switch, on at first, remembered on this device", () => {
+  render(<SettingsMenu locale="en" />);
+  open();
+  const toggle = within(panel()).getByRole("switch", { name: "Hide Header on Scroll" });
+  expect(toggle.getAttribute("aria-checked")).toBe("true");
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute("aria-checked")).toBe("false");
+  expect(localStorage.getItem("header-hide-on-scroll")).toBe("false");
+});
+
+test("its words in Portuguese include the switch's", () => {
+  render(<SettingsMenu locale="pt" />);
+  fireEvent.click(screen.getByRole("button", { name: "Definições" }));
+  expect(screen.getByRole("switch", { name: "Esconder o Cabeçalho ao Deslizar" })).toBeTruthy();
+});
+
+test("its color and corners show their names above them, like the language's, for sight only (each group is named)", () => {
+  render(<SettingsMenu locale="en" />);
+  open();
+  const colors = within(panel()).getByRole("radiogroup", { name: "Color" });
+  const shown = colors.previousElementSibling!;
+  expect(shown.textContent).toBe("Color");
+  expect(shown.getAttribute("aria-hidden")).toBe("true");
+  expect(within(panel()).getByRole("radiogroup", { name: "Corners" }).previousElementSibling!.textContent).toBe(
+    "Corners",
+  );
 });

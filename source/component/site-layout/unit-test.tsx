@@ -34,7 +34,7 @@ test("the skip link, the header, the page and the footer", () => {
       <main id="content">Page</main>
     </SiteLayout>,
   );
-  expect(screen.getByRole("link", { name: "Skip to Content" }).getAttribute("href")).toBe("#content");
+  expect(screen.getByRole("link", { name: "Skip to Main Content" }).getAttribute("href")).toBe("#content");
   expect(screen.getByRole("banner")).toBeTruthy();
   expect(screen.getByRole("main").textContent).toBe("Page");
   expect(screen.getByRole("contentinfo")).toBeTruthy();
