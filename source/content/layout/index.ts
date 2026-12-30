@@ -11,7 +11,7 @@ export const LAYOUT = {
   menu: { en: "Open the Menu", pt: "Abrir o Menu" },
   closeMenu: { en: "Close the Menu", pt: "Fechar o Menu" },
   /** The skip link to the page's content. */
-  skip: { en: "Skip to Content", pt: "Saltar para o Conteúdo" },
+  skip: { en: "Skip to Main Content", pt: "Saltar para o Conteúdo Principal" },
   /** The global navigation's items. */
   home: { en: "Home", pt: "Início" },
   legal: { en: "Legal", pt: "Legal" },
@@ -32,6 +32,7 @@ export const LAYOUT = {
     system: { en: "System", pt: "Sistema" },
     corner: { en: "Corners", pt: "Cantos" },
     language: { en: "Language", pt: "Idioma" },
+    headerHide: { en: "Hide Header on Scroll", pt: "Esconder o Cabeçalho ao Deslizar" },
     cookies: { en: "Cookie Settings", pt: "Definições de Cookies" },
   },
   communications: {
@@ -62,6 +63,7 @@ export const LAYOUT_STORAGE_KEY = {
   localNavigation: "local-navigation",
   outline: "page-outline",
   communication: "communication",
+  headerHide: "header-hide-on-scroll",
 } as const;
 
 /** What the layout keeps in the browser, for the cookie panel and the privacy policy. */
@@ -70,8 +72,8 @@ export const LAYOUT_STORAGE: ReadonlyArray<{ name: string; place: "local-storage
     name: `${LAYOUT_STORAGE_KEY.localNavigation}-…`,
     place: "local-storage",
     text: {
-      en: "how wide the side menu is, whether it is open, folded or hidden, and where you dragged its button on a phone",
-      pt: "a largura do menu lateral, se está aberto, recolhido ou escondido, e onde arrastou o seu botão num telemóvel",
+      en: "how wide the side menu is, and whether it is open, folded or hidden",
+      pt: "a largura do menu lateral, e se está aberto, recolhido ou escondido",
     },
   },
   {
@@ -80,6 +82,14 @@ export const LAYOUT_STORAGE: ReadonlyArray<{ name: string; place: "local-storage
     text: {
       en: "how wide On This Page is, and whether it is open, folded or hidden",
       pt: "a largura de Nesta Página, e se está aberta, recolhida ou escondida",
+    },
+  },
+  {
+    name: LAYOUT_STORAGE_KEY.headerHide,
+    place: "local-storage",
+    text: {
+      en: "whether the header hides as you scroll down",
+      pt: "se o cabeçalho se esconde ao deslizar para baixo",
     },
   },
   {

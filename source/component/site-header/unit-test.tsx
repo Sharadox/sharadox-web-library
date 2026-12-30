@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { SiteHeader } from "@sharadox/sharadox-web-library/component/site-header";
 
@@ -37,4 +37,23 @@ test("the phone's menu holds the navigation as a list", () => {
   const lists = screen.getAllByRole("navigation", { name: "Principal" });
   expect(lists.at(-1)!.getAttribute("data-orientation")).toBe("vertical");
   expect(within(lists.at(-1)!).getByRole("group", { name: "Legal" })).toBeTruthy();
+});
+
+test("it hides on scroll unless the visitor turned it off in Settings, which it follows at once", () => {
+  localStorage.clear();
+  render(<SiteHeader locale="en" />);
+  const header = screen.getByRole("banner");
+  const scrollTo = (y: number) => {
+    Object.defineProperty(window, "scrollY", { configurable: true, value: y });
+    act(() => fireEvent.scroll(window));
+  };
+  Object.defineProperty(HTMLElement.prototype, "offsetHeight", { configurable: true, get: () => 65 });
+  scrollTo(400);
+  expect(header.hasAttribute("data-hidden")).toBe(true);
+  scrollTo(100);
+  fireEvent.click(within(header).getByRole("button", { name: "Settings" }));
+  fireEvent.click(screen.getByRole("switch", { name: "Hide Header on Scroll" }));
+  scrollTo(800);
+  expect(header.hasAttribute("data-hidden")).toBe(false);
+  localStorage.clear();
 });

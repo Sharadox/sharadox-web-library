@@ -4,12 +4,14 @@ import { STYLES } from "@sharadox/sharadox-web-library/content/style";
 
 /**
  * Sharadox's interface for the design system's pieces (`@sharadox/sharadox-design-web-library`): its colors and
- * corners as the library's own, in Geist, following the device's color until the visitor chooses. Put
+ * corners as the library's own, in Geist, following the device's color until the visitor chooses; the keyboard's focus
+ * ring in the brand color (owner's design, 2026-12-30). Put
  * `<InterfaceStyle configuration={INTERFACE} />` in `<head>` once, after `<StyleScript configuration={SITE_STYLES} />`.
  */
 export const INTERFACE = defineInterface({
   values: { "font-family": "var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif" },
   defaultColorStyle: "inherit",
+  colors: { focus: { of: "brand" } },
 });
 
 /** The corner styles, in the order the settings show them (owner's order, 2026-12-30): Circle, Rounded, Square. */
