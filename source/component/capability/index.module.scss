@@ -86,10 +86,12 @@
     }
   }
 }
-/* Each column's heading, the service's shortcut, stays in view under the bar while its column scrolls by. */
+/* Each column's heading, the service's shortcut, stays in view while its column scrolls by: right under the header
+   while it shows, at the top while it hides (`--application-header-offset`), gliding with it. */
 .title {
   position: sticky !important;
-  top: 64px;
+  top: var(--application-header-offset, 0px);
+  transition: top var(--duration) var(--easing);
   z-index: 2;
   background: var(--background);
   border-bottom: 1px solid var(--line);
