@@ -11,7 +11,6 @@
   display: grid;
   grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   align-items: center;
-  margin-top: 64px;
   @include below(1000px) {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -21,7 +20,7 @@
   justify-content: stretch;
   gap: 24px;
   padding: clamp(40px, 6vw, 88px) var(--padding);
-  text-align: left;
+  text-align: start;
   h1 {
     display: grid;
     gap: 14px;
@@ -122,7 +121,7 @@
   justify-items: start;
   gap: 18px;
   border-top: 1px solid var(--line);
-  text-align: left;
+  text-align: start;
   .leadText {
     max-width: 52ch;
     font-size: clamp(1.25rem, 2.2vw, 1.75rem);

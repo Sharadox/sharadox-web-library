@@ -1,0 +1,48 @@
+import { ApplicationHeader } from "@sharadox/sharadox-design-web-library/application-header";
+import { Button } from "@sharadox/sharadox-design-web-library/button";
+import { GlobalNavigation } from "@sharadox/sharadox-design-web-library/global-navigation";
+import { translate } from "@sharadox/internationalization-web-library/translate";
+import { SettingsMenu } from "@sharadox/sharadox-web-library/component/settings-menu";
+import { SiteCommunication } from "@sharadox/sharadox-web-library/component/site-communication";
+import { Wordmark } from "@sharadox/sharadox-web-library/component/wordmark";
+import { globalNavigation } from "@sharadox/sharadox-web-library/content/global-navigation";
+import { LAYOUT } from "@sharadox/sharadox-web-library/content/layout";
+import { SIGN_IN_PATH } from "@sharadox/sharadox-web-library/content/sign-in";
+import type { SiteHeaderProperties } from "@sharadox/sharadox-web-library/component/site-header/type";
+
+/**
+ * sharadox.com's header (owner's design, 2026-12-30): the Sharadox logotype, the global navigation (Home, Portfolio,
+ * Legal), and its outlined 32 square icon buttons: Settings, Communications and the Account (signed out, it leads to
+ * signing in: for now a page saying the Sharadox Account is coming). On a phone the navigation is in the menu its
+ * menu button opens, after the same buttons.
+ *
+ * @example
+ * <SiteHeader locale="en" />
+ */
+export function SiteHeader({ locale }: SiteHeaderProperties) {
+  const items = globalNavigation(locale);
+  const label = translate(LAYOUT.main, locale);
+  return (
+    <ApplicationHeader
+      start={<Wordmark href={`/${locale}`} locale={locale} />}
+      navigation={<GlobalNavigation label={label} items={items} />}
+      end={
+        <>
+          <SettingsMenu locale={locale} />
+          <SiteCommunication locale={locale} />
+          <Button
+            square
+            variant="outlined"
+            size={32}
+            icon="user"
+            href={`/${locale}${SIGN_IN_PATH}`}
+            aria-label={translate(LAYOUT.signIn, locale)}
+          />
+        </>
+      }
+      menu={<GlobalNavigation label={label} items={items} orientation="vertical" />}
+      menuLabel={translate(LAYOUT.menu, locale)}
+      closeLabel={translate(LAYOUT.closeMenu, locale)}
+    />
+  );
+}

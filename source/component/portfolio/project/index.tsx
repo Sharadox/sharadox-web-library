@@ -13,8 +13,9 @@ import { twoDigits } from "@sharadox/web-library/text/two-digit";
  * One project: its first screen on a computer and a phone beside its story: number, launch day, client, headline,
  * what it is, its details, chips of the services we made for it, and the way to its own page.
  */
-export function Project({ project, index, locale }: ProjectProperties) {
+export function Project({ project, index, locale, level = 3 }: ProjectProperties) {
   const { details } = PORTFOLIO;
+  const Heading = level === 2 ? "h2" : "h3";
   const launched = launchDate(project.date, locale);
   return (
     <article className={styles.project} aria-labelledby={`project-${project.key}`}>
@@ -24,10 +25,10 @@ export function Project({ project, index, locale }: ProjectProperties) {
           <span>{twoDigits(index + 1)}</span>
           <time dateTime={project.date}>{launched}</time>
         </p>
-        <h3 id={`project-${project.key}`}>
+        <Heading id={`project-${project.key}`} className={styles.heading}>
           <span className={styles.client}>{project.title}</span>
           {translate(project.name, locale)}
-        </h3>
+        </Heading>
         <p className={styles.text}>{translate(project.text, locale)}</p>
         <dl className={styles.details}>
           <div>

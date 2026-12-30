@@ -20,7 +20,7 @@
   padding: 28px var(--padding) 32px;
   border-right: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  text-align: left;
+  text-align: start;
   &[data-emphasized] {
     background: color-mix(in srgb, var(--foreground) 6%, var(--background));
   }

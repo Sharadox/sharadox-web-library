@@ -2,7 +2,7 @@
 
 .navigation {
   /* Its text reads from the left (the page default is centered). */
-  text-align: left;
+  text-align: start;
   position: fixed;
   z-index: 50;
   inset: 0 0 auto;
@@ -116,7 +116,7 @@
 }
 /* The bar's frosted background, from the top of the screen under the bar, so the two are one surface. */
 .menu {
-  text-align: left;
+  text-align: start;
   align-items: stretch;
   position: fixed;
   inset: 0;

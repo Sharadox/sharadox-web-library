@@ -6,7 +6,7 @@
 .group {
   position: relative;
   border-top: 1px solid var(--line);
-  scroll-margin-top: 64px;
+  scroll-margin-top: calc(var(--application-header-block-size, 64px) + 16px);
 }
 /* Number and name on the left, the group's promise on the right. */
 .groupHeading {
@@ -22,13 +22,13 @@
   }
   p {
     color: var(--foreground-2);
-    text-align: right;
+    text-align: end;
   }
   @include below(720px) {
     grid-template-columns: auto 1fr;
     p {
       grid-column: 1 / -1;
-      text-align: left;
+      text-align: start;
     }
   }
 }

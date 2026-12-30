@@ -59,6 +59,9 @@ importers:
       '@sharadox/sharadox-brand-web-library':
         specifier: ^0.7.1
         version: 0.7.1(react@19.3.1)
+      '@sharadox/sharadox-design-web-library':
+        specifier: 0.3.0-development.197
+        version: 0.3.0-development.197(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
       '@sharadox/style-web-library':
         specifier: ^0.4.0
         version: 0.4.0(react@19.3.1)
@@ -1389,6 +1392,16 @@ packages:
       react:
         optional: true
 
+  '@sharadox/sharadox-design-web-library@0.3.0-development.197':
+    resolution: {integrity: sha512-MTWZPNdjhuatPqqbj46weqFU/cKWgSaRY+ECHNXYIxn/VwHYyMDYAzTj8PX4qV6OX8hLvKUw77B3cUJqw7iMUA==}
+    engines: {node: '>=26'}
+    peerDependencies:
+      next: '>=16'
+      react: '>=19'
+    peerDependenciesMeta:
+      react:
+        optional: true
+
   '@sharadox/style-web-library@0.4.0':
     resolution: {integrity: sha512-0rjNgx8Apfdhe/SSfblTdIjmEu48PiJWXfQ3CIrAVaFL0mATWWfeQ5LLCoFw4LhJhD7SRpRZtQ3FRvxA3+cJkQ==}
     engines: {node: '>=26'}
@@ -2121,6 +2134,10 @@ packages:
   hermes-parser@0.25.1:
     resolution: {integrity: sha512-6pEjquH3rqaI6cYAXYPcz9MS4rY6R4ngRgrgfDshRptUZIc3lw0MCIJIGDj9++mfySOuPTHB4nrSW99BCvOPIA==}
 
+  highlight.js@11.13.0:
+    resolution: {integrity: sha512-eyn4tCkC3kKevzvqd8cCxa2q32BRvWj9unB3+4X+2O1JYYuet+bOcKi5eSmnj/T4efffovvinVoYZa0qO/PgQw==}
+    engines: {node: '>=20.0.0'}
+
   human-signals@2.1.0:
     resolution: {integrity: sha512-B4FFZ6q/T2jhhksgkbEW3HBvWIfDW85snkQgawt07S7J5QXTk6BkNV+0yAeZrM5QpMAdYlocGoljn0sJ/WQkFw==}
     engines: {node: '>=10.17.0'}
@@ -2780,6 +2797,9 @@ packages:
     hasBin: true
     peerDependencies:
       browserslist: '>= 4.21.0'
+
+  uqr@0.1.3:
+    resolution: {integrity: sha512-0rjE8iEJe4YmT9TOhwsZtqCMRLc5DXZUI2UEYUUg63ikBkqqE5EYWaI0etFe/5KUcmcYwLih2RND1kq+hrUJXA==}
 
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
@@ -4306,6 +4326,20 @@ snapshots:
     optionalDependencies:
       react: 19.3.1
 
+  '@sharadox/sharadox-design-web-library@0.3.0-development.197(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)':
+    dependencies:
+      '@sharadox/icon-web-library': 0.10.0(react@19.3.1)
+      '@sharadox/internationalization-web-library': 0.6.0(next@16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2))(react@19.3.1)
+      '@sharadox/menu-web-library': 0.1.5(react@19.3.1)
+      '@sharadox/pointer-web-library': 0.5.1(react@19.3.1)
+      '@sharadox/style-web-library': 0.4.0(react@19.3.1)
+      '@sharadox/web-library': 0.14.0
+      highlight.js: 11.13.0
+      next: 16.4.5(@babel/core@7.29.13)(@types/node@24.19.2)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(sass@1.108.2)
+      uqr: 0.1.3
+    optionalDependencies:
+      react: 19.3.1
+
   '@sharadox/style-web-library@0.4.0(react@19.3.1)':
     dependencies:
       '@sharadox/web-library': 0.14.0
@@ -5046,6 +5080,8 @@ snapshots:
     dependencies:
       hermes-estree: 0.25.1
 
+  highlight.js@11.13.0: {}
+
   human-signals@2.1.0: {}
 
   husky@9.1.7: {}
@@ -5645,6 +5681,8 @@ snapshots:
       browserslist: 4.29.5
       escalade: 3.2.0
       picocolors: 1.1.1
+
+  uqr@0.1.3: {}
 
   uri-js@4.4.1:
     dependencies:

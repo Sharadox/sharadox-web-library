@@ -6,7 +6,7 @@
   justify-content: stretch;
   align-content: start;
   gap: 16px;
-  text-align: left;
+  text-align: start;
 }
 .title {
   display: flex;
@@ -124,6 +124,6 @@
     font-weight: 600;
   }
   span:last-child {
-    text-align: right;
+    text-align: end;
   }
 }

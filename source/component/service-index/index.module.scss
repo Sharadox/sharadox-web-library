@@ -2,7 +2,7 @@
 
 .index {
   align-items: stretch;
-  text-align: left;
+  text-align: start;
   position: relative;
   width: min(100% - 2 * var(--gutter), var(--maximum-width));
   margin: 0 auto;

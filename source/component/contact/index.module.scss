@@ -38,10 +38,10 @@
   display: grid;
   justify-items: end;
   gap: 6px;
-  text-align: right;
+  text-align: end;
   @include below(860px) {
     justify-items: start;
-    text-align: left;
+    text-align: start;
   }
   :global(.monospace) {
     font-size: 12px;

@@ -1,0 +1,10 @@
+// As wide as 320, never wider than the screen; its choices fill it, 8 apart, their words from the start.
+.panel {
+  inline-size: min(320px, calc(100vw - 32px));
+  text-align: start;
+}
+
+.title {
+  margin: 0;
+  font-weight: 600;
+}

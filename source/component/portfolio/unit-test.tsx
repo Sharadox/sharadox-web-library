@@ -43,3 +43,10 @@ test("speaks Portuguese, and names an unknown service by its key", () => {
   expect(serviceName("something-else", "en")).toBe("something-else");
   expect(launchDate("2027-01-04", "en")).toBe("January 4, 2027");
 });
+
+test("as its own page, its title is the page's heading", () => {
+  render(<Portfolio locale="en" level={1} />);
+  expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Work that\nspeaks for itself.");
+  // Each project's title follows it, one level down.
+  expect(screen.getByRole("heading", { level: 2 }).id).toBe("project-luis-pires-decor-website-and-rebranding");
+});
