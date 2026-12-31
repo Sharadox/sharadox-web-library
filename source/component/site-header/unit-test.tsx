@@ -31,6 +31,13 @@ test("the logotype, the global navigation, and Settings, Communications and Sign
   expect(within(header).getByRole("link", { name: "Sign In" }).getAttribute("href")).toBe("/en/sign-in");
 });
 
+test("Sharadox's announcement sits inside the header, over its row", () => {
+  localStorage.clear();
+  render(<SiteHeader locale="en" />);
+  const header = screen.getByRole("banner");
+  expect(header.firstElementChild).toBe(within(header).getByRole("region", { name: "Announcement" }));
+});
+
 test("the phone's menu holds the navigation as full-width rows, Legal a submenu with its back button in the language", () => {
   render(<SiteHeader locale="pt" />);
   fireEvent.click(screen.getByRole("button", { name: "Abrir o Menu" }));
