@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, expect, test } from "vitest";
 import { SiteFooter } from "@sharadox/sharadox-web-library/component/site-footer";
@@ -28,4 +29,10 @@ test("in Portuguese", () => {
   const legal = screen.getByRole("navigation", { name: "Informação legal" });
   expect(within(legal).getByRole("link", { name: "Licença" }).getAttribute("href")).toBe("/pt/license");
   expect(within(legal).getByRole("link", { name: "Livro de Reclamações" })).toBeTruthy();
+});
+
+test("its sections keep their arrangement, 16 apart, as the header's are", () => {
+  const sheet = readFileSync(`${process.cwd()}/source/component/site-footer/index.module.scss`, "utf8");
+  expect(sheet).toMatch(/\.footer \{[^}]*gap: var\(--scale-16, 16px\);/);
+  expect(sheet).toMatch(/\.row \{[^}]*gap: var\(--scale-16, 16px\);/);
 });

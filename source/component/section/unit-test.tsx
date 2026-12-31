@@ -24,3 +24,12 @@ test("a section named by its heading is a region with that name; without one it 
   const { container } = render(<Section>Text</Section>);
   expect(container.querySelector("section")!.hasAttribute("aria-labelledby")).toBe(false);
 });
+
+test("in the one layout it runs edge to edge between the column's lines (full bleed); first, its top line is the header's", () => {
+  const { container } = render(<Section>Text</Section>);
+  expect(container.querySelector("section")!.hasAttribute("data-full-bleed")).toBe(true);
+  // First in the content, it starts on the header's line: its own top line and top crosses would double it.
+  expect(stylesheet).toMatch(
+    /\[data-content\] > \.section:first-child > :is\(\.line, \[data-cross\^="top"\]\) \{\n {2}display: none;/,
+  );
+});

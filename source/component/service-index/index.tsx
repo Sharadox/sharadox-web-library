@@ -8,7 +8,7 @@ import type { ServiceIndexProperties } from "@sharadox/sharadox-web-library/comp
 /** The four service groups in a row of grid cells under the hero, each a shortcut to its section. */
 export function ServiceIndex({ locale, base = "" }: ServiceIndexProperties) {
   return (
-    <nav className={styles.index} aria-label={translate(SERVICES.eyebrow, locale)}>
+    <nav className={styles.index} aria-label={translate(SERVICES.eyebrow, locale)} data-full-bleed="">
       {SERVICES.items.map((service, index) => (
         <ServiceShortcut
           key={service.key}

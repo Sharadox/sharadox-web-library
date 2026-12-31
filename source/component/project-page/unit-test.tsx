@@ -57,3 +57,8 @@ test("speaks Portuguese", () => {
   expect(screen.getByRole("heading", { level: 2, name: "Veja-o ao vivo" })).toBeDefined();
   expect(screen.getByRole("link", { name: "Visitar luispiresdecor.com" })).toBeDefined();
 });
+
+test("in the one layout it runs edge to edge between the column's lines (full bleed)", () => {
+  const { container } = render(<ProjectPage project={project} locale="en" chapters={{}} />);
+  expect(container.querySelector("article")!.hasAttribute("data-full-bleed")).toBe(true);
+});

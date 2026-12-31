@@ -28,7 +28,7 @@ export function ProjectPage({ project, locale, chapters }: ProjectPageProperties
   const domain = new URL(project.url).host;
   const shown = project.chapters.filter((chapter) => chapters[chapter.key]);
   return (
-    <article className={styles.page}>
+    <article className={styles.page} data-full-bleed="">
       <Section className={styles.intro} padded={false}>
         <Reveal className={styles.copy}>
           <Eyebrow>
