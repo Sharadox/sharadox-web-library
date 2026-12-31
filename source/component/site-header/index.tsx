@@ -4,6 +4,7 @@ import { Button } from "@sharadox/sharadox-design-web-library/button";
 import { GlobalNavigation } from "@sharadox/sharadox-design-web-library/global-navigation";
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import { SettingsMenu } from "@sharadox/sharadox-web-library/component/settings-menu";
+import { SiteAnnouncement } from "@sharadox/sharadox-web-library/component/site-announcement";
 import { SiteCommunication } from "@sharadox/sharadox-web-library/component/site-communication";
 import { Wordmark } from "@sharadox/sharadox-web-library/component/wordmark";
 import { globalNavigation } from "@sharadox/sharadox-web-library/content/global-navigation";
@@ -13,7 +14,8 @@ import { useHeaderHideSetting } from "@sharadox/sharadox-web-library/utility/hea
 import type { SiteHeaderProperties } from "@sharadox/sharadox-web-library/component/site-header/type";
 
 /**
- * sharadox.com's header (owner's design, 2026-12-30): the Sharadox logotype, the global navigation (Home, Portfolio,
+ * sharadox.com's header (owner's design, 2026-12-30): Sharadox's announcements over its row (`SiteAnnouncement`), the
+ * Sharadox logotype, the global navigation (Home, Portfolio,
  * Legal), and its outlined 32 square icon buttons: Settings, Communications and the Account (signed out, it leads to
  * signing in: for now a page saying the Sharadox Account is coming). It hides on scroll unless the visitor turned
  * that off in Settings (`useHeaderHideSetting`). On a phone the navigation is in the menu its
@@ -30,6 +32,7 @@ export function SiteHeader({ locale }: SiteHeaderProperties) {
   return (
     <ApplicationHeader
       hideOnScroll={headerHide.value}
+      announcement={<SiteAnnouncement locale={locale} />}
       start={<Wordmark href={`/${locale}`} locale={locale} />}
       navigation={<GlobalNavigation label={label} items={items} />}
       end={

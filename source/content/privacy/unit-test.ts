@@ -8,7 +8,7 @@ test("says Vercel hosts the site and its Accounts, and checks the forms for bots
     en: "hosts the website and its Accounts, and checks that the forms are sent by a person, not a bot",
     pt: "aloja o website e as suas Contas, e verifica que os formulários são enviados por uma pessoa, e não por um robô",
   });
-  expect(PRIVACY.updated).toBe("2026-12-25");
+  expect(PRIVACY.updated).toBe("2026-12-31");
 });
 
 test("tells about the Sharadox Accounts: their database, emails, Avatars, backups and how long they are kept", () => {
@@ -32,4 +32,11 @@ test("the cookie panel tells about the account's cookie, and asks everyone again
   expect(CONSENT_CONFIGURATION.version).toBe(2);
   expect(CONSENT.text.en).toContain("once you sign in, your account");
   expect(CONSENT.categories.required.text.pt).toContain("contas");
+});
+
+test("the policy tells what the layout remembers in the browser: its choices, the communications and the announcements", () => {
+  expect(PRIVACY.remembered?.[3]).toEqual({
+    en: "your layout's choices (the side columns' widths and states, and whether the header hides as you scroll), the communications you read or deleted, and the announcements you closed",
+    pt: "as escolhas do seu layout (a largura e o estado das colunas laterais, e se o cabeçalho se esconde ao deslizar), as comunicações que leu ou eliminou, e os anúncios que fechou",
+  });
 });

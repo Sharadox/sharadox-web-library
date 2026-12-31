@@ -54,16 +54,25 @@ export const LAYOUT = {
     confirm: { en: "Delete All", pt: "Eliminar Todas" },
     cancel: { en: "Cancel", pt: "Cancelar" },
   },
+  /** The announcement bar over the header's row, and its X. */
+  announcement: {
+    label: { en: "Announcement", pt: "Anúncio" },
+    close: { en: "Close the Announcement", pt: "Fechar o Anúncio" },
+  },
   /** The account button, signed out, and the page it leads to while there is no account on sharadox.com yet. */
   signIn: { en: "Sign In", pt: "Iniciar Sessão" },
 } as const satisfies Record<string, unknown>;
 
-/** Where this device remembers the layout's choices and the communications read or deleted (browser storage keys). */
+/**
+ * Where this device remembers the layout's choices, the communications read or deleted and the announcements closed
+ * (browser storage keys).
+ */
 export const LAYOUT_STORAGE_KEY = {
   localNavigation: "local-navigation",
   outline: "page-outline",
   communication: "communication",
   headerHide: "header-hide-on-scroll",
+  announcement: "announcement-closed",
 } as const;
 
 /** What the layout keeps in the browser, for the cookie panel and the privacy policy. */
@@ -99,5 +108,10 @@ export const LAYOUT_STORAGE: ReadonlyArray<{ name: string; place: "local-storage
       en: "which communications you read or deleted",
       pt: "as comunicações que leu ou eliminou",
     },
+  },
+  {
+    name: LAYOUT_STORAGE_KEY.announcement,
+    place: "local-storage",
+    text: { en: "which announcements you closed", pt: "os anúncios que fechou" },
   },
 ];

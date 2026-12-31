@@ -24,7 +24,11 @@ test("the Portfolio's: All Projects, then each project's submenu with its page a
     "/en/portfolio/luis-pires-decor-website-and-rebranding",
   );
   expect(within(navigation).getByRole("link", { name: "Website" }).getAttribute("target")).toBe("_blank");
-  expect(within(navigation).getByRole("button", { name: "Back to Portfolio" })).toBeTruthy();
+  // The way back: an arrow before the column's small title (the project's name), not a row of the navigation.
+  expect(within(navigation).queryByRole("button", { name: "Back to Portfolio" })).toBeNull();
+  const column = screen.getByRole("complementary", { name: "Portfolio" });
+  const back = within(column).getByRole("button", { name: "Back to Portfolio" });
+  expect(back.parentElement!.textContent).toBe("Luis Pires Decor");
 });
 
 test("the legal pages', in Portuguese", () => {

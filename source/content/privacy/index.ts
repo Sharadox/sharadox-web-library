@@ -28,7 +28,7 @@ export const PRIVACY: PrivacyOptions = {
     email: SITE.email,
     website: SITE.url,
   },
-  updated: "2026-12-25",
+  updated: "2026-12-31",
   consentRecord: true,
   contactForm: {
     fields: [
@@ -45,6 +45,10 @@ export const PRIVACY: PrivacyOptions = {
     {
       en: "the accounts you sign in to on this browser, for every Sharadox site at sharadox.com",
       pt: "as contas em que entra neste navegador, para todos os sites da Sharadox em sharadox.com",
+    },
+    {
+      en: "your layout's choices (the side columns' widths and states, and whether the header hides as you scroll), the communications you read or deleted, and the announcements you closed",
+      pt: "as escolhas do seu layout (a largura e o estado das colunas laterais, e se o cabeçalho se esconde ao deslizar), as comunicações que leu ou eliminou, e os anúncios que fechou",
     },
   ],
   botCheck: true,
