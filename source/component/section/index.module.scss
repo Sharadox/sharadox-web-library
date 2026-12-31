@@ -16,6 +16,10 @@
 :where(.padded) {
   padding: clamp(72px, 10vw, 128px) var(--padding);
 }
+/* First in the one layout's content, it starts on the header's line: its own top line and top crosses would double it. */
+[data-content] > .section:first-child > :is(.line, [data-cross^="top"]) {
+  display: none;
+}
 .line {
   position: absolute;
   left: calc(-1 * var(--gutter));

@@ -1,9 +1,9 @@
-// Its rows across the whole width, 8 apart, their words from the start.
+// Its rows across the whole width, 16 apart (as the header's sections are), their words from the start.
 .footer {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: var(--scale-8, 8px);
+  gap: var(--scale-16, 16px);
   font-size: 14px;
   text-align: start;
   color: var(--foreground-2);
@@ -15,7 +15,7 @@
   flex-wrap: wrap;
   align-items: start;
   justify-content: space-between;
-  gap: var(--scale-8, 8px);
+  gap: var(--scale-16, 16px);
 }
 
 .brand {

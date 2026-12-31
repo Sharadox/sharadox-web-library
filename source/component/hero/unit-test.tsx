@@ -14,6 +14,8 @@ test("its first screen is in the page as sent: the entrance plays in CSS, never 
   expect(html).not.toContain("110%");
   expect(html).toContain("One studio for your whole brand");
   expect(html).not.toContain("data-settled");
+  // In the one layout it runs edge to edge between the column's lines.
+  expect(html).toContain("data-full-bleed");
 });
 
 test("after a language switch it shows at once, without replaying its entrance", () => {

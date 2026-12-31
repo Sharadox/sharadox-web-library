@@ -14,7 +14,7 @@ export function Marquee() {
   const track = useMarquee<HTMLDivElement>({ speed: 36 });
   const group = Array.from({ length: REPEAT }, () => STACK).flat();
   return (
-    <div className={styles.frame}>
+    <div className={styles.frame} data-full-bleed="">
       <div className={styles.marquee} aria-label={STACK.join(", ")} role="img">
         <div ref={track} className={styles.track} data-grab aria-hidden>
           {[0, 1].map((copy) => (

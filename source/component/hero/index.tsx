@@ -31,7 +31,7 @@ export function Hero({ locale }: HeroProperties) {
   const [settled] = useState(isSoftNavigation);
   const lines = SLOGAN_LINES[locale];
   return (
-    <section id={SECTION.home.id} className={styles.hero} data-settled={settled || undefined}>
+    <section id={SECTION.home.id} className={styles.hero} data-settled={settled || undefined} data-full-bleed="">
       <HeroGuide />
       <Cross corner="bottom-left" />
       <Cross corner="bottom-right" />

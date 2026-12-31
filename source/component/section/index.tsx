@@ -15,6 +15,7 @@ export function Section({ id, className, padded = true, crosses = true, labelled
     <section
       id={id}
       className={classNames(styles.section, padded && styles.padded, className)}
+      data-full-bleed=""
       aria-labelledby={labelledBy}
     >
       <span className={styles.line} aria-hidden />

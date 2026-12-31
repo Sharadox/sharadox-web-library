@@ -8,6 +8,8 @@ sharadox.com's one layout (owner's design, 2026-12-30): SiteLayout with SiteHead
 
 Its fourth round: the phone's menu is the whole screen under the header, its pages full-width rows and Legal a submenu with its way back ("Back to Main"); the Capabilities' sticky headings and the questions' heading follow the header as it hides and shows. sharadox-design-web-library pinned to 0.3.0-development.212.
 
+Its fifth round: the framed parts (`Section`, `Hero`, `ServiceIndex`, `Marquee`, `ProjectPage`) are full bleed in the one layout, running edge to edge between the content's column lines, which now meet the header's and the footer's lines; a first section leaves out its top line and top crosses (`Cross` names its corner in `data-cross`); the hero fills the first screen without the content's old padding; the footer's sections are 16 apart; dropdowns come and go as one with their pointer, and every floating piece sits on whole pixels (from sharadox-design-web-library, pinned to 0.3.0-development.215).
+
 Its third round: the logo is 24px high, and the logotype and the owner's icon follow the corner style (`CornerLogo`), switching at once and with no flash on load.
 
 Its second round: the logo is 32px high on every Sharadox site; Settings' color and corners are icon choices, and a new Hide Header on Scroll switch (on by default, remembered) turns the header's hiding off; the skip link says Skip to Main Content; the keyboard's focus ring is in the brand color; the header's dropdowns sit centered under their buttons, 16 below.
