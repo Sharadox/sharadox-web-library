@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.69.0
+
+Layout round 7: the Account button (tip Account) leads to /account (AccountNotice, ACCOUNT_PAGE; the sign-in page and its names are gone); the footer keeps only the logotype, the legally required details and the years; colors White, Black, System with Black by default, corners Square, Rounded, Circle; Hide Header on Scroll off by default; Geist Sans, Mono, Serif and Pixel as font tokens; Design in the global navigation and the /design pages (DesignOverview, DesignColor, DesignFont, DesignIcon, DesignBrand, DesignPiecePage, DesignExample on DesignPage and DesignPart, from DESIGN_SOURCE written by design-source:build); design library 0.4.0.
+
 ## 0.68.0
 
 sharadox.com's one layout (owner's design, 2026-12-30): SiteLayout with SiteHeader (global navigation, Settings with color, corners, language and Cookie Settings, communications kept in the browser, Sign In to the site's own coming-soon page), AreaBody and AreaNavigation (the Portfolio's and the legal pages' local navigation), SiteOutline (On This Page) and SiteFooter; content for the layout's words, storage, interface and styles; the Portfolio's own page (level 1 headings) and sign-in page in sitePages; sections drawn full width under the header (no bar room, no reading width on the legal texts, logical text alignment).

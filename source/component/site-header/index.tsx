@@ -8,16 +8,16 @@ import { SiteAnnouncement } from "@sharadox/sharadox-web-library/component/site-
 import { SiteCommunication } from "@sharadox/sharadox-web-library/component/site-communication";
 import { Wordmark } from "@sharadox/sharadox-web-library/component/wordmark";
 import { globalNavigation } from "@sharadox/sharadox-web-library/content/global-navigation";
+import { ACCOUNT_PAGE } from "@sharadox/sharadox-web-library/content/account-page";
 import { LAYOUT } from "@sharadox/sharadox-web-library/content/layout";
-import { SIGN_IN_PATH } from "@sharadox/sharadox-web-library/content/sign-in";
 import { useHeaderHideSetting } from "@sharadox/sharadox-web-library/utility/header-hide-setting";
 import type { SiteHeaderProperties } from "@sharadox/sharadox-web-library/component/site-header/type";
 
 /**
  * sharadox.com's header (owner's design, 2026-12-30): Sharadox's announcements over its row (`SiteAnnouncement`), the
  * Sharadox logotype, the global navigation (Home, Portfolio,
- * Legal), and its outlined 32 square icon buttons: Settings, Communications and the Account (signed out, it leads to
- * signing in: for now a page saying the Sharadox Account is coming). It hides on scroll unless the visitor turned
+ * Legal), and its outlined 32 square icon buttons: Settings, Communications and the Account (its tip "Account", leading
+ * to the Account page: for now a page saying the Sharadox Account is coming). It hides on scroll unless the visitor turned
  * that off in Settings (`useHeaderHideSetting`). On a phone the navigation is in the menu its
  * menu button opens, after the same buttons: the whole screen under the header, its pages full-width rows and Legal a
  * submenu row (">") with its way back, as in the local navigation.
@@ -44,8 +44,8 @@ export function SiteHeader({ locale }: SiteHeaderProperties) {
             variant="outlined"
             size={32}
             icon="user"
-            href={`/${locale}${SIGN_IN_PATH}`}
-            aria-label={translate(LAYOUT.signIn, locale)}
+            href={`/${locale}${ACCOUNT_PAGE.path}`}
+            aria-label={translate(LAYOUT.account, locale)}
           />
         </>
       }

@@ -1,0 +1,23 @@
+// The icons in a grid, each its drawing over its name, 8 apart.
+.icons {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: var(--scale-8, 8px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.icon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--scale-8, 8px);
+  padding: var(--scale-16, 16px) var(--scale-8, 8px);
+  font-size: 12px;
+  text-align: center;
+
+  svg {
+    font-size: 32px;
+  }
+}

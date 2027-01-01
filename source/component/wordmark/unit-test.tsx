@@ -13,7 +13,7 @@ test("an owner's site: the Sharadox logotype, the same on phones, one link to Sh
   expect(link.getAttribute("href")).toBe("/pt");
   // The logotype in each corner style (the page's shows), no icon swapped in on phones.
   const drawings = [...link.querySelectorAll("svg")];
-  expect(drawings.map((drawing) => drawing.getAttribute("data-corner"))).toEqual(["circle", "rounded", "square"]);
+  expect(drawings.map((drawing) => drawing.getAttribute("data-corner"))).toEqual(["square", "rounded", "circle"]);
   for (const logotype of drawings) {
     expect(logotype.classList.contains("logotype")).toBe(true);
     expect(logotype.style.fill).toBe("light-dark(#000000, #ffffff)");
@@ -38,7 +38,7 @@ test("a product: the owner's icon to sharadox.com, the slash between, the produc
   expect(owner.getAttribute("href")).toBe("https://development.sharadox.com/en");
   // The owner's icon in each corner style (the page's shows).
   const icons = [...owner.querySelectorAll("svg")];
-  expect(icons.map((icon) => icon.getAttribute("data-corner"))).toEqual(["circle", "rounded", "square"]);
+  expect(icons.map((icon) => icon.getAttribute("data-corner"))).toEqual(["square", "rounded", "circle"]);
   expect(icons.every((icon) => icon.getAttribute("viewBox") === "0 0 32 32")).toBe(true);
   const product = screen.getByRole("link", { name: "Sharadox Calendar Home" });
   expect(product.getAttribute("href")).toBe("/en");

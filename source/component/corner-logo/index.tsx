@@ -12,17 +12,17 @@ import styles from "./index.module.scss";
 
 type Drawing = ComponentType<SVGProps<SVGSVGElement> & { label?: string }>;
 
-/** The brand's drawings in each corner style, in the settings' order: Circle, Rounded, Square. */
+/** The brand's drawings in each corner style, in the settings' order: Square, Rounded, Circle. */
 const DRAWINGS: Record<CornerLogoProperties["part"], ReadonlyArray<[string, Drawing]>> = {
   logotype: [
-    ["circle", LogotypeCircle],
-    ["rounded", LogotypeRounded],
     ["square", LogotypeSquare],
+    ["rounded", LogotypeRounded],
+    ["circle", LogotypeCircle],
   ],
   icon: [
-    ["circle", IconCircleInheritBrand],
-    ["rounded", IconRoundedInheritBrand],
     ["square", IconSquareInheritBrand],
+    ["rounded", IconRoundedInheritBrand],
+    ["circle", IconCircleInheritBrand],
   ],
 };
 

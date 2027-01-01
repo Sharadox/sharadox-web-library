@@ -1,11 +1,12 @@
 import { LAYOUT } from "@sharadox/sharadox-web-library/content/layout";
 
-/** Where the header's Account button leads, signed out, after the locale. */
-export const SIGN_IN_PATH = "/sign-in";
-
-/** The sign-in page's words while sharadox.com has no account yet. */
-export const SIGN_IN_NOTICE = {
-  title: LAYOUT.signIn,
+/**
+ * The Account page, where the header's Account button leads (its address after the locale), and its words while
+ * sharadox.com has no account yet.
+ */
+export const ACCOUNT_PAGE = {
+  path: "/account",
+  title: LAYOUT.account,
   description: {
     en: "The Sharadox Account is coming: one sign-in for everything Sharadox makes.",
     pt: "A Conta Sharadox está a chegar: uma só sessão para tudo o que a Sharadox faz.",

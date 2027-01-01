@@ -1,6 +1,6 @@
 {
   "name": "@sharadox/sharadox-web-library",
-  "version": "0.68.0",
+  "version": "0.69.0",
   "description": "Sharadox's own website building blocks: content, components, brand and actions for sharadox-web-application, plus the preview notice and agency credit used on client demos.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
@@ -54,6 +54,7 @@
     "verify": "turbo run format:check lint type-check test:unit build",
     "prepare": "turborepo-configuration library && (husky || true)",
     "font-advance:build": "node --conditions=sharadox-source source/utility/font-advance-read/entry/index.ts && prettier --write source/content/font-advance/index.ts",
+    "design-source:build": "node --conditions=sharadox-source source/utility/design-part-read/entry/index.ts && prettier --write source/content/design-source/index.ts",
     "share-card-background:build": "library-build && node distribution/utility/share-card-background/entry/index.js"
   },
   "lint-staged": {
@@ -76,7 +77,7 @@
     "@sharadox/encrypted-folder-web-library": "^0.8.0",
     "@sharadox/form-web-library": "^0.10.1",
     "@sharadox/globe-web-library": "^0.2.6",
-    "@sharadox/icon-web-library": "0.11.0-development.110",
+    "@sharadox/icon-web-library": "0.12.0-development.114",
     "@sharadox/interface-web-library": "^0.7.4",
     "@sharadox/internationalization-web-library": "^0.6.0",
     "@sharadox/legal-web-library": "^0.1.5",
@@ -86,7 +87,7 @@
     "@sharadox/privacy-web-library": "^0.7.3",
     "@sharadox/scroll-web-library": "^0.7.5",
     "@sharadox/sharadox-brand-web-library": "^0.7.1",
-    "@sharadox/sharadox-design-web-library": "0.3.0-development.227",
+    "@sharadox/sharadox-design-web-library": "0.4.1-development.233",
     "@sharadox/style-web-library": "^0.4.0",
     "@sharadox/time-web-library": "^0.6.0",
     "@sharadox/web-library": "^0.14.0",

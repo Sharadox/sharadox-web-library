@@ -1,0 +1,27 @@
+// An example's contents side by side, wrapping, 8 apart, centered; a column where it reads better.
+.example {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--scale-8, 8px);
+  inline-size: 100%;
+}
+
+.column {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.note {
+  margin: 0;
+  color: var(--middleground-color);
+}
+
+.truncated {
+  max-inline-size: 240px;
+}
+
+.host {
+  position: relative;
+}

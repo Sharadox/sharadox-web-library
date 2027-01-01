@@ -1,0 +1,22 @@
+// The page's parts one under the other, 16 apart, their words from the start.
+.page {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--scale-16, 16px);
+  text-align: start;
+}
+
+.title,
+.description {
+  margin: 0;
+}
+
+.title {
+  font-size: 32px;
+  line-height: 1.25;
+}
+
+.description {
+  color: var(--middleground-color);
+}

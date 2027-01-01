@@ -59,8 +59,8 @@ export const LAYOUT = {
     label: { en: "Announcement", pt: "Anúncio" },
     close: { en: "Close the Announcement", pt: "Fechar o Anúncio" },
   },
-  /** The account button, signed out, and the page it leads to while there is no account on sharadox.com yet. */
-  signIn: { en: "Sign In", pt: "Iniciar Sessão" },
+  /** The account button (its tip), and the page it leads to while there is no account on sharadox.com yet. */
+  account: { en: "Account", pt: "Conta" },
 } as const satisfies Record<string, unknown>;
 
 /**

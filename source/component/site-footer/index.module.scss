@@ -9,33 +9,20 @@
   color: var(--foreground-2);
 }
 
-// The brand at the start, the profiles at the end; one under the other when they don't fit side by side.
+// The logotype at the start, the complaints book at the end; one under the other when they don't fit side by side.
 .row {
   display: flex;
   flex-wrap: wrap;
-  align-items: start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--scale-16, 16px);
 }
 
-.brand {
-  display: flex;
-  flex-direction: column;
-  align-items: start;
-  gap: var(--scale-8, 8px);
-}
-
-.slogan,
 .notice,
 .copyright {
   margin: 0;
 }
 
-.email {
-  color: var(--foreground);
-}
-
-.social,
 .links {
   display: flex;
   flex-wrap: wrap;
