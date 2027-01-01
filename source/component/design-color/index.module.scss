@@ -1,0 +1,10 @@
+// The swatches in a grid, at least 128 wide each, 8 apart.
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: var(--scale-8, 8px);
+}
+
+.swatch {
+  min-block-size: 64px;
+}

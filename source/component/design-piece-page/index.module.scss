@@ -1,0 +1,18 @@
+// The live example's box: at least 96 high.
+.example {
+  min-block-size: 96px;
+}
+
+// The pieces it is built from, and where it is used: a row of links, wrapping.
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: start;
+  gap: var(--scale-8, 8px);
+}
+
+.none {
+  margin: 0;
+  color: var(--middleground-color);
+}

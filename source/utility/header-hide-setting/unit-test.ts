@@ -4,12 +4,12 @@ import { useHeaderHideSetting } from "@sharadox/sharadox-web-library/utility/hea
 
 beforeEach(() => localStorage.clear());
 
-test("on at first; turned off, remembered; a value that isn't true or false is ignored", () => {
+test("off at first (owner's default, 2027-01-01); turned on, remembered; a value that isn't true or false is ignored", () => {
   const { result } = renderHook(() => useHeaderHideSetting());
-  expect(result.current.value).toBe(true);
-  act(() => result.current.set(false));
-  expect(localStorage.getItem("header-hide-on-scroll")).toBe("false");
+  expect(result.current.value).toBe(false);
+  act(() => result.current.set(true));
+  expect(localStorage.getItem("header-hide-on-scroll")).toBe("true");
   localStorage.setItem("header-hide-on-scroll", '"no"');
   const again = renderHook(() => useHeaderHideSetting());
-  expect(again.result.current.value).toBe(true);
+  expect(again.result.current.value).toBe(false);
 });

@@ -8,5 +8,8 @@ test("the area with a local navigation an address after its locale belongs to, o
   expect(siteArea("/license")).toBe("legal");
   expect(siteArea("")).toBeUndefined();
   expect(siteArea("/portfolios")).toBeUndefined();
-  expect(siteArea("/sign-in")).toBeUndefined();
+  expect(siteArea("/account")).toBeUndefined();
+  // The design system: its overview and every page under it.
+  expect(siteArea("/design")).toBe("design");
+  expect(siteArea("/design/component/button")).toBe("design");
 });

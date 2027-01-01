@@ -5,30 +5,35 @@ import { SiteFooter } from "@sharadox/sharadox-web-library/component/site-footer
 
 afterEach(cleanup);
 
-test("the logotype, slogan and email, the profiles, the legal links, the dispute notice and the years", () => {
+test("one way: only the logotype, the legally required details and the years; nothing the header already does", () => {
   render(<SiteFooter locale="en" />);
   expect(screen.getByRole("link", { name: "Sharadox Home" }).getAttribute("href")).toBe("/en");
-  expect(screen.getByRole("link", { name: "contact@sharadox.com" }).getAttribute("href")).toBe(
-    "mailto:contact@sharadox.com",
-  );
-  const social = screen.getByRole("navigation", { name: "Sharadox elsewhere" });
-  expect(within(social).getByRole("link", { name: "Instagram" }).getAttribute("target")).toBe("_blank");
+  // Portugal's complaints book and the consumer dispute notice, required by law on the site.
   const legal = screen.getByRole("navigation", { name: "Legal" });
-  expect(within(legal).getByRole("link", { name: "License" }).getAttribute("href")).toBe("/en/license");
-  expect(within(legal).getByRole("link", { name: "Privacy Policy" }).getAttribute("href")).toBe("/en/privacy");
-  expect(within(legal).getByRole("button", { name: "Cookie Settings" })).toBeTruthy();
   expect(
     within(legal).getByRole("link", { name: "Livro de Reclamações (Complaints Book)" }).getAttribute("target"),
   ).toBe("_blank");
-  expect(within(legal).getByRole("link", { name: "Review us on Google" }).getAttribute("target")).toBe("_blank");
   expect(screen.getByText(/All rights reserved/).textContent).toMatch(/^© 2026/);
+  // The license, the privacy policy and the cookie settings are the header's (Legal, Settings); the rest is gone.
+  expect(screen.getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual([
+    "/en",
+    "https://www.livroreclamacoes.pt/",
+    "https://www.consumoalgarve.pt/",
+    "https://www.consumidor.gov.pt/",
+  ]);
+  expect(screen.queryByRole("link", { name: "License" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Privacy Policy" })).toBeNull();
+  expect(screen.queryByRole("button", { name: "Cookie Settings" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "contact@sharadox.com" })).toBeNull();
+  expect(screen.queryByRole("navigation", { name: "Sharadox elsewhere" })).toBeNull();
+  expect(screen.queryByRole("link", { name: "Review us on Google" })).toBeNull();
 });
 
 test("in Portuguese", () => {
   render(<SiteFooter locale="pt" />);
   const legal = screen.getByRole("navigation", { name: "Informação legal" });
-  expect(within(legal).getByRole("link", { name: "Licença" }).getAttribute("href")).toBe("/pt/license");
   expect(within(legal).getByRole("link", { name: "Livro de Reclamações" })).toBeTruthy();
+  expect(screen.getByText(/Todos os direitos reservados/)).toBeTruthy();
 });
 
 test("its sections keep their arrangement, 16 apart, as the header's are", () => {

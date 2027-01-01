@@ -1,0 +1,9 @@
+// Each drawing in an outlined box, 48 high.
+.drawing {
+  min-block-size: 96px;
+
+  svg {
+    block-size: 48px;
+    inline-size: auto;
+  }
+}

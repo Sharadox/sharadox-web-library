@@ -41,3 +41,10 @@ test("the legal pages', in Portuguese", () => {
   );
   expect(screen.getByRole("button", { name: "Recolher" })).toBeTruthy();
 });
+
+test("the design system's: a piece's page opens its group on arrival", () => {
+  pathname = "/en/design/component/screen-panel";
+  render(<AreaNavigation locale="en" area="design" />);
+  const navigation = screen.getByRole("navigation", { name: "Design" });
+  expect(within(navigation).getByRole("link", { name: "Screen Panel" }).getAttribute("aria-current")).toBe("page");
+});

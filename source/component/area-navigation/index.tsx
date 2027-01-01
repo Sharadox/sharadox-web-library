@@ -1,19 +1,26 @@
 import { LocalNavigation } from "@sharadox/sharadox-design-web-library/local-navigation";
 import { translate } from "@sharadox/internationalization-web-library/translate";
 import { LAYOUT, LAYOUT_STORAGE_KEY } from "@sharadox/sharadox-web-library/content/layout";
-import { legalNavigation, portfolioNavigation } from "@sharadox/sharadox-web-library/content/local-navigation";
+import { DESIGN } from "@sharadox/sharadox-web-library/content/design";
+import {
+  designNavigation,
+  legalNavigation,
+  portfolioNavigation,
+} from "@sharadox/sharadox-web-library/content/local-navigation";
 import { SECTION } from "@sharadox/sharadox-web-library/content/section";
 import type { AreaNavigationProperties } from "@sharadox/sharadox-web-library/component/area-navigation/type";
 
 /** Each area's name and rows. */
 const AREAS = {
   portfolio: { label: SECTION.portfolio, items: portfolioNavigation },
+  design: { label: DESIGN.title, items: designNavigation },
   legal: { label: LAYOUT.legal, items: legalNavigation },
 } as const;
 
 /**
  * An area's local navigation on sharadox.com, in its column at the page's start (`LocalNavigation`): the Portfolio's
- * (All Projects, then each project as a submenu) or the legal pages' (the privacy policy and the license). One width
+ * (All Projects, then each project as a submenu), the design system's (its foundations, then each group of pieces as
+ * a submenu) or the legal pages' (the privacy policy and the license). One width
  * and state for every area, remembered on the device. `AreaBody` puts it beside the area's pages, kept while they change.
  *
  * @example

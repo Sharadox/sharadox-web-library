@@ -19,18 +19,18 @@ import { useHeaderHideSetting } from "@sharadox/sharadox-web-library/utility/hea
 import type { SettingsMenuProperties } from "@sharadox/sharadox-web-library/component/settings-menu/type";
 import styles from "./index.module.scss";
 
-/** The colors in the owner's order (2026-12-30), each with its icon: System (the device's, a screen), Black (the moon), White (the sun). */
+/** The colors in the owner's order (2027-01-01), each with its icon: White (the sun), Black (the moon), System (the device's, a screen). */
 const COLORS = [
-  { name: "system", icon: "monitor" },
-  { name: "black", icon: "moon" },
   { name: "white", icon: "sun" },
+  { name: "black", icon: "moon" },
+  { name: "system", icon: "monitor" },
 ] as const;
 
 /**
- * The header's Settings: an outlined 32 square icon button opening a panel with the color (System, following the
- * device, at first; Black; White) and the corners (Circle, Rounded at first, Square), each a 32 framed group of icon
+ * The header's Settings: an outlined 32 square icon button opening a panel with the color (White; Black at first;
+ * System, following the device) and the corners (Square, Rounded at first, Circle), each a 32 framed group of icon
  * buttons named in the browser's tip, the language (the browser's at first, else English; switching in place and
- * remembered), Hide Header on Scroll (on at first) and Cookie Settings, which opens the cookie panel. Each choice is
+ * remembered), Hide Header on Scroll (off at first) and Cookie Settings, which opens the cookie panel. Each choice is
  * remembered on the device and applied at once (the styles before the next page's first paint).
  *
  * @example

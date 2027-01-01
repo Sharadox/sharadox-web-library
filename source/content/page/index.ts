@@ -1,11 +1,13 @@
 import type { ShareCardPage } from "@sharadox/metadata-web-library/share-card/type";
 import { translate } from "@sharadox/internationalization-web-library/translate";
+import { ACCOUNT_PAGE } from "@sharadox/sharadox-web-library/content/account-page";
+import { DESIGN, DESIGN_PIECE, designPieceName } from "@sharadox/sharadox-web-library/content/design";
+import { DESIGN_SOURCE } from "@sharadox/sharadox-web-library/content/design-source";
 import { LICENSE } from "@sharadox/sharadox-web-library/content/license";
 import type { Locale } from "@sharadox/sharadox-web-library/content/locale/type";
 import { PORTFOLIO } from "@sharadox/sharadox-web-library/content/portfolio";
 import { PRIVACY_PAGE } from "@sharadox/sharadox-web-library/content/privacy";
 import { SECTION } from "@sharadox/sharadox-web-library/content/section";
-import { SIGN_IN_NOTICE, SIGN_IN_PATH } from "@sharadox/sharadox-web-library/content/sign-in";
 
 /**
  * Every page of sharadox.com in a language, with its own title and description: the one place the pages' metadata
@@ -13,7 +15,7 @@ import { SIGN_IN_NOTICE, SIGN_IN_PATH } from "@sharadox/sharadox-web-library/con
  * of its own here: its card is the brand's line, and its metadata the site's (the layout's).
  *
  * @example
- * sitePages("pt").map((page) => page.path); // ["", "/portfolio", "/portfolio/…", "/license", "/privacy", "/sign-in"]
+ * sitePages("pt").map((page) => page.path); // ["", "/portfolio", "/portfolio/…", "/license", "/privacy", "/account", "/design", …]
  */
 export function sitePages(locale: Locale): ShareCardPage[] {
   return [
@@ -28,16 +30,18 @@ export function sitePages(locale: Locale): ShareCardPage[] {
       title: project.title,
       description: translate(project.text, locale),
     })),
-    ...[LICENSE, PRIVACY_PAGE].map((page) => ({
+    ...[LICENSE, PRIVACY_PAGE, ACCOUNT_PAGE, DESIGN, ...Object.values(DESIGN.foundation)].map((page) => ({
       path: page.path,
       title: translate(page.title, locale),
       description: translate(page.description, locale),
     })),
-    {
-      path: SIGN_IN_PATH,
-      title: translate(SIGN_IN_NOTICE.title, locale),
-      description: translate(SIGN_IN_NOTICE.description, locale),
-    },
+    ...Object.keys(DESIGN_SOURCE)
+      .sort()
+      .map((piece) => ({
+        path: `${DESIGN.component.path}/${piece}`,
+        title: designPieceName(piece),
+        description: translate(DESIGN_PIECE[piece]!.description, locale),
+      })),
   ];
 }
 

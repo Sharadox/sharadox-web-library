@@ -38,16 +38,17 @@ test("an outlined 32 square button opening the color, the corners, the language 
   expect(colors.getAttribute("data-variant")).toBe("outlined");
   expect(colors.getAttribute("data-size")).toBe("32");
   const colorRadios = within(colors).getAllByRole("radio");
-  expect(colorRadios.map((each) => each.getAttribute("aria-label"))).toEqual(["System", "Black", "White"]);
-  expect(colorRadios.map((each) => each.getAttribute("title"))).toEqual(["System", "Black", "White"]);
+  // The owner's order and defaults (2027-01-01): White, Black, System, Black at first; Square, Rounded, Circle, Rounded.
+  expect(colorRadios.map((each) => each.getAttribute("aria-label"))).toEqual(["White", "Black", "System"]);
+  expect(colorRadios.map((each) => each.getAttribute("title"))).toEqual(["White", "Black", "System"]);
   expect(colorRadios.map((each) => each.textContent)).toEqual(["", "", ""]);
-  expect(within(colors).getByRole("radio", { name: "System" }).getAttribute("aria-checked")).toBe("true");
+  expect(within(colors).getByRole("radio", { name: "Black" }).getAttribute("aria-checked")).toBe("true");
   const corners = within(panel()).getByRole("radiogroup", { name: "Corners" });
   expect(
     within(corners)
       .getAllByRole("radio")
       .map((each) => each.getAttribute("aria-label")),
-  ).toEqual(["Circle", "Rounded", "Square"]);
+  ).toEqual(["Square", "Rounded", "Circle"]);
   expect(within(corners).getByRole("radio", { name: "Rounded" }).getAttribute("aria-checked")).toBe("true");
 });
 
@@ -95,14 +96,14 @@ test("choosing another language goes to this page in it, remembered; the same on
   expect(document.cookie).toContain("pt");
 });
 
-test("Hide Header on Scroll: a switch, on at first, remembered on this device", () => {
+test("Hide Header on Scroll: a switch, off at first, remembered on this device", () => {
   render(<SettingsMenu locale="en" />);
   open();
   const toggle = within(panel()).getByRole("switch", { name: "Hide Header on Scroll" });
-  expect(toggle.getAttribute("aria-checked")).toBe("true");
-  fireEvent.click(toggle);
   expect(toggle.getAttribute("aria-checked")).toBe("false");
-  expect(localStorage.getItem("header-hide-on-scroll")).toBe("false");
+  fireEvent.click(toggle);
+  expect(toggle.getAttribute("aria-checked")).toBe("true");
+  expect(localStorage.getItem("header-hide-on-scroll")).toBe("true");
 });
 
 test("its words in Portuguese include the switch's", () => {

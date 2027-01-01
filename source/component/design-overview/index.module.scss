@@ -1,0 +1,8 @@
+// A row of links, wrapping, 8 apart.
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: start;
+  gap: var(--scale-8, 8px);
+}
