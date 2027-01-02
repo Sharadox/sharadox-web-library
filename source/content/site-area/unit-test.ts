@@ -9,7 +9,10 @@ test("the area with a local navigation an address after its locale belongs to, o
   expect(siteArea("")).toBeUndefined();
   expect(siteArea("/portfolios")).toBeUndefined();
   expect(siteArea("/account")).toBeUndefined();
-  // The design system: its overview and every page under it.
-  expect(siteArea("/design")).toBe("design");
-  expect(siteArea("/design/component/button")).toBe("design");
+  // The documentation: its overview, the design system and every library, with every page under them.
+  expect(siteArea("/documentation")).toBe("documentation");
+  expect(siteArea("/documentation/design")).toBe("documentation");
+  expect(siteArea("/documentation/design/component/button")).toBe("documentation");
+  expect(siteArea("/documentation/icon-web-library/icon")).toBe("documentation");
+  expect(siteArea("/design")).toBeUndefined();
 });

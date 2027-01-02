@@ -3,7 +3,10 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { DesignExample } from "@sharadox/sharadox-web-library/component/design-example";
 import { DESIGN_SOURCE } from "@sharadox/sharadox-web-library/content/design-source";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/en/design", useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/en/documentation/design",
+  useRouter: () => ({ push: vi.fn() }),
+}));
 
 beforeEach(() => {
   localStorage.clear();

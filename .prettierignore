@@ -2,3 +2,5 @@ distribution/
 documentation/
 pnpm-lock.yaml
 coverage/
+source/content/documentation-source/
+source/content/documentation-index/

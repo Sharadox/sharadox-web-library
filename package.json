@@ -1,12 +1,13 @@
 {
   "name": "@sharadox/sharadox-web-library",
-  "version": "0.69.0",
+  "version": "0.70.0",
   "description": "Sharadox's own website building blocks: content, components, brand and actions for sharadox-web-application, plus the preview notice and agency credit used on client demos.",
   "private": false,
   "license": "SEE LICENSE IN LICENSE.md",
   "author": "Sharadox <contact@sharadox.com>",
   "type": "module",
   "exports": {
+    "./documentation.json": "./documentation.json",
     "./*/type": {
       "sharadox-source": "./source/*/type.ts",
       "types": "./distribution/*/type.d.ts"
@@ -25,7 +26,8 @@
     "LICENSE.md",
     "source/license",
     "llms.txt",
-    "CHANGELOG.md"
+    "CHANGELOG.md",
+    "documentation.json"
   ],
   "sideEffects": [
     "**/*.css"
@@ -44,18 +46,19 @@
   },
   "scripts": {
     "build": "library-build && mkdir -p distribution/asset/globe && cp source/asset/globe/land.bin distribution/asset/globe/",
-    "lint": "eslint --max-warnings=0 .",
+    "lint": "eslint --max-warnings=0 . && documentation-generate --check",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "type-check": "tsc --noEmit",
     "test:unit": "vitest run --coverage",
     "test:benchmark": "vitest bench --run --passWithNoTests",
-    "documentation:build": "typedoc",
+    "documentation:build": "documentation-generate",
     "verify": "turbo run format:check lint type-check test:unit build",
     "prepare": "turborepo-configuration library && (husky || true)",
     "font-advance:build": "node --conditions=sharadox-source source/utility/font-advance-read/entry/index.ts && prettier --write source/content/font-advance/index.ts",
     "design-source:build": "node --conditions=sharadox-source source/utility/design-part-read/entry/index.ts && prettier --write source/content/design-source/index.ts",
-    "share-card-background:build": "library-build && node distribution/utility/share-card-background/entry/index.js"
+    "share-card-background:build": "library-build && node distribution/utility/share-card-background/entry/index.js",
+    "documentation-source:build": "node --conditions=sharadox-source source/utility/documentation-source-read/entry/index.ts"
   },
   "lint-staged": {
     "*.{ts,tsx,js,mjs,cjs}": [
@@ -68,7 +71,7 @@
     "type": "git",
     "url": "git+https://github.com/Sharadox/sharadox-web-library.git"
   },
-  "homepage": "https://github.com/Sharadox/sharadox-web-library#readme",
+  "homepage": "https://sharadox.com/en/documentation/sharadox-web-library",
   "dependencies": {
     "@sharadox/account-web-library": "0.47.0-development.472",
     "@sharadox/animation-web-library": "^0.5.1",
@@ -77,17 +80,18 @@
     "@sharadox/encrypted-folder-web-library": "^0.8.0",
     "@sharadox/form-web-library": "^0.10.1",
     "@sharadox/globe-web-library": "^0.2.6",
-    "@sharadox/icon-web-library": "0.12.0-development.114",
+    "@sharadox/icon-web-library": "0.12.1-development.117",
     "@sharadox/interface-web-library": "^0.7.4",
     "@sharadox/internationalization-web-library": "^0.6.0",
     "@sharadox/legal-web-library": "^0.1.5",
+    "@sharadox/library-build-web-library": "0.4.1-development.70",
     "@sharadox/menu-web-library": "^0.1.5",
     "@sharadox/metadata-web-library": "^0.13.1",
     "@sharadox/pointer-web-library": "^0.5.1",
     "@sharadox/privacy-web-library": "^0.7.3",
     "@sharadox/scroll-web-library": "^0.7.5",
-    "@sharadox/sharadox-brand-web-library": "^0.7.1",
-    "@sharadox/sharadox-design-web-library": "0.4.1-development.233",
+    "@sharadox/sharadox-brand-web-library": "0.7.2-development.64",
+    "@sharadox/sharadox-design-web-library": "0.4.2-development.236",
     "@sharadox/style-web-library": "^0.4.0",
     "@sharadox/time-web-library": "^0.6.0",
     "@sharadox/web-library": "^0.14.0",
@@ -97,7 +101,6 @@
   },
   "devDependencies": {
     "@sharadox/es-lint-configuration-web-library": "^0.1.5",
-    "@sharadox/library-build-web-library": "^0.3.2",
     "@sharadox/prettier-configuration-web-library": "^0.1.4",
     "@sharadox/test-web-library": "^0.16.0",
     "@sharadox/turborepo-configuration-web-library": "^0.1.6",

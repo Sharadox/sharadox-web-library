@@ -1,6 +1,6 @@
 /**
  * The design system pieces (`@sharadox/sharadox-design-web-library`) sharadox.com imports itself, in its library and
- * its site: `/design` shows these and every piece they are built from (`content/design-source`, written by
+ * its site: `/documentation/design` shows these and every piece they are built from (`content/design-source`, written by
  * `pnpm design-source:build`). A test keeps the list in step with the code.
  */
 export const DESIGN_ROOTS = [

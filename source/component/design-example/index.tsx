@@ -249,7 +249,7 @@ function FocusSourceExample({ say }: { say: Say }) {
 }
 
 /**
- * A design system piece shown working, for its page on `/design`: the piece itself where it can stand alone (buttons,
+ * A design system piece shown working, for its page on `/documentation/design`: the piece itself where it can stand alone (buttons,
  * choices, dropdowns, dialogs, the screen panel…), what it gives worked out live in the browser where it is a function
  * (`whole-pixel`, `relative-time`…), and, for the pieces this very page is built with (the header, the columns), a
  * note saying so. Nothing for a piece it doesn't know.

@@ -14,15 +14,20 @@ test("the overview: what the design system is, its foundations, then every piece
     within(foundations)
       .getAllByRole("link")
       .map((link) => link.getAttribute("href")),
-  ).toEqual(["/en/design/color", "/en/design/font", "/en/design/icon", "/en/design/brand"]);
+  ).toEqual([
+    "/en/documentation/design/color",
+    "/en/documentation/design/font",
+    "/en/documentation/design/icon",
+    "/en/documentation/design/brand",
+  ]);
   const layout = screen.getByRole("heading", { level: 2, name: "Layout" }).closest("section")!;
   expect(within(layout).getByRole("link", { name: "Screen Panel" }).getAttribute("href")).toBe(
-    "/en/design/component/screen-panel",
+    "/en/documentation/design/component/screen-panel",
   );
   const pieces = screen
     .getAllByRole("link")
     .map((link) => link.getAttribute("href")!)
-    .filter((href) => href.startsWith("/en/design/component/"));
+    .filter((href) => href.startsWith("/en/documentation/design/component/"));
   expect(pieces).toHaveLength(Object.keys(DESIGN_SOURCE).length);
 });
 

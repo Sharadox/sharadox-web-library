@@ -8,7 +8,7 @@ import type { DesignIconProperties } from "@sharadox/sharadox-web-library/compon
 import styles from "./index.module.scss";
 
 /**
- * `/design`'s icons: every icon of `@sharadox/icon-web-library`, drawn in the corner style the visitor chose, over its
+ * `/documentation/design`'s icons: every icon of `@sharadox/icon-web-library`, drawn in the corner style the visitor chose, over its
  * name (a real list).
  *
  * @example

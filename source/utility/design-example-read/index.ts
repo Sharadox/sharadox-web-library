@@ -6,7 +6,7 @@ const EXAMPLE = /@example\n((?: \*(?! @)(?:[^\n]*)\n)+?) \*(?:\/| @)/g;
 
 /**
  * Each design system piece's usage examples, as its documentation writes them (the `@example` blocks of its published
- * `index.d.ts`, in order), so `/design` shows the same code the library documents; a piece that is only a style
+ * `index.d.ts`, in order), so `/documentation/design` shows the same code the library documents; a piece that is only a style
  * (a Sass module) is used by its name (`@use "<piece>";`).
  *
  * @example

@@ -1,0 +1,32 @@
+// A section's words and its link, from the start.
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: start;
+  gap: var(--scale-8, 8px);
+}
+
+.text {
+  margin: 0;
+  color: var(--middleground-color);
+}
+
+// The libraries: a real list, each its link then what it is, one under the other.
+.libraries {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--scale-16, 16px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.library {
+  display: flex;
+  flex-direction: column;
+  align-items: start;
+  gap: var(--scale-8, 8px);
+  text-align: start;
+}

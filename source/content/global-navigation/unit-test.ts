@@ -5,7 +5,7 @@ test("Home, Portfolio, Design (owner's decision, 2027-01-01) and Legal with the 
   expect(globalNavigation("en")).toEqual([
     { label: "Home", href: "/en", exact: true },
     { label: "Portfolio", href: "/en/portfolio" },
-    { label: "Design", href: "/en/design" },
+    { label: "Design", href: "/en/documentation/design" },
     {
       label: "Legal",
       items: [
@@ -14,5 +14,5 @@ test("Home, Portfolio, Design (owner's decision, 2027-01-01) and Legal with the 
       ],
     },
   ]);
-  expect(globalNavigation("pt")[2]).toEqual({ label: "Design", href: "/pt/design" });
+  expect(globalNavigation("pt")[2]).toEqual({ label: "Design", href: "/pt/documentation/design" });
 });

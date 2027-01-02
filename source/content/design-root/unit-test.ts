@@ -3,14 +3,20 @@ import { join } from "node:path";
 import { expect, test } from "vitest";
 import { DESIGN_ROOTS } from "@sharadox/sharadox-web-library/content/design-root";
 
-/** Every file of the library's code but its tests, `/design`'s examples (showing every piece on purpose) and its lists. */
+/** Every file of the library's code but its tests, the design system's examples (showing every piece on purpose), its lists
+ * and the libraries' documentation (naming every module). */
 function sources(folder: string): string[] {
   return readdirSync(folder, { withFileTypes: true }).flatMap((entry) => {
     const path = join(folder, entry.name);
     if (entry.isDirectory())
-      return ["design-example", "design-source", "design-root", "design-part-read", "design-example-read"].includes(
-        entry.name,
-      )
+      return [
+        "design-example",
+        "design-source",
+        "design-root",
+        "design-part-read",
+        "design-example-read",
+        "documentation-source",
+      ].includes(entry.name)
         ? []
         : sources(path);
     return /\.tsx?$/.test(entry.name) && !/test\.tsx?$/.test(entry.name) ? [path] : [];

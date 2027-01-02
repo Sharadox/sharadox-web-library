@@ -8,7 +8,7 @@ import type { DesignColorProperties } from "@sharadox/sharadox-web-library/compo
 import styles from "./index.module.scss";
 
 /**
- * `/design`'s colors: every color of sharadox.com's interface as a filled box in that color, named, so it shows the
+ * `/documentation/design`'s colors: every color of sharadox.com's interface as a filled box in that color, named, so it shows the
  * palette of the color style the visitor chose (Settings) as every piece reads it.
  *
  * @example

@@ -1,0 +1,60 @@
+// One export: its heading and kind on a line, then its parts one under the other, 8 apart, from the start.
+.export {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--scale-8, 8px);
+  min-inline-size: 0;
+  text-align: start;
+}
+
+.heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: start;
+  gap: var(--scale-8, 8px);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--monospace-font-family, monospace);
+  font-size: 20px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.kind,
+.deprecated {
+  margin: 0;
+  color: var(--middleground-color);
+}
+
+// A wide table scrolls on its own on a phone, never the page.
+.table {
+  overflow-x: auto;
+
+  table {
+    inline-size: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: 8px;
+    border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    text-align: start;
+    vertical-align: top;
+  }
+
+  th {
+    color: var(--middleground-color);
+    font-weight: inherit;
+  }
+
+  code {
+    font-family: var(--monospace-font-family, monospace);
+    font-size: 0.9em;
+    overflow-wrap: anywhere;
+  }
+}
