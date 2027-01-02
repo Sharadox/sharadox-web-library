@@ -1,15 +1,15 @@
 import type { Translated } from "@sharadox/sharadox-web-library/content/locale/type";
 
-/** The groups `/design`'s local navigation files the pieces in, in its order. */
+/** The groups the design system's local navigation files the pieces in, in its order. */
 export type DesignGroup = "layout" | "control" | "floating" | "communication" | "foundation";
 
 /**
- * The words of `/design`, sharadox.com's design system (owner's decision, 2027-01-01, in the one layout; the old
- * design.sharadox.com is on hold): its pages (the overview, the colors, the fonts, the icons, the brand, and a page for
- * every piece sharadox.com uses), their descriptions, and each piece's group and description, in every language.
+ * The words of `/documentation/design`, sharadox.com's design system and the first section of its documentation
+ * (owner's decisions, 2027-01-01; the old design.sharadox.com is on hold): its pages (the overview, the colors, the fonts, the icons, the brand, and a page for
+ * every piece sharadox.com uses), its guide, their descriptions, and each piece's group and description, in every language.
  */
 export const DESIGN = {
-  path: "/design",
+  path: "/documentation/design",
   title: { en: "Design", pt: "Design" },
   description: {
     en: "Sharadox's design system: every piece sharadox.com is built from, with live examples, and its icons, brand, colors and fonts.",
@@ -23,7 +23,7 @@ export const DESIGN = {
   },
   foundation: {
     color: {
-      path: "/design/color",
+      path: "/documentation/design/color",
       title: { en: "Colors", pt: "Cores" },
       description: {
         en: "The palette of each color style, as the pieces read it: the page's colors, the brand's and the role colors.",
@@ -32,7 +32,7 @@ export const DESIGN = {
       swatch: { en: "Palette", pt: "Paleta" },
     },
     font: {
-      path: "/design/font",
+      path: "/documentation/design/font",
       title: { en: "Fonts", pt: "Tipos de Letra" },
       description: {
         en: "The four Geist fonts as tokens: Sans for everything, Mono for code, Serif and Pixel ready for a brand that wants them.",
@@ -44,7 +44,7 @@ export const DESIGN = {
       },
     },
     icon: {
-      path: "/design/icon",
+      path: "/documentation/design/icon",
       title: { en: "Icons", pt: "Ícones" },
       description: {
         en: "Every icon of @sharadox/icon-web-library, drawn in the corner style you chose, with its name.",
@@ -52,7 +52,7 @@ export const DESIGN = {
       },
     },
     brand: {
-      path: "/design/brand",
+      path: "/documentation/design/brand",
       title: { en: "Brand", pt: "Marca" },
       description: {
         en: "Sharadox's logotype, its icon and its products' lockups, in the brand color and the corner style you chose.",
@@ -63,8 +63,16 @@ export const DESIGN = {
       product: { en: "Products", pt: "Produtos" },
     },
   },
+  guide: {
+    path: "/documentation/design/guide",
+    title: { en: "Guide", pt: "Guia" },
+    description: {
+      en: "How the design system works: setting it up, its one source of truth, and what every piece is for, in its own words.",
+      pt: "Como funciona o sistema de design: a configuração, a sua fonte única de verdade, e para que serve cada peça, nas suas próprias palavras (em inglês).",
+    },
+  },
   component: {
-    path: "/design/component",
+    path: "/documentation/design/component",
     title: { en: "Components", pt: "Componentes" },
   },
   /** The words of a piece's page. */
@@ -141,7 +149,7 @@ export const DESIGN = {
   } satisfies Record<DesignGroup, Translated>,
 } as const;
 
-/** Each piece's group and what it is, in a sentence. A test requires one for every piece `/design` shows. */
+/** Each piece's group and what it is, in a sentence. A test requires one for every piece `/documentation/design` shows. */
 export const DESIGN_PIECE: Record<string, { group: DesignGroup; description: Translated }> = {
   "announcement-bar": {
     group: "layout",

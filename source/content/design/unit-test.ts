@@ -12,14 +12,14 @@ test("every piece /design shows has its group and a sentence saying what it is, 
 });
 
 test("its pages live under /design, a piece's under /design/component", () => {
-  expect(DESIGN.path).toBe("/design");
+  expect(DESIGN.path).toBe("/documentation/design");
   expect(Object.values(DESIGN.foundation).map((page) => page.path)).toEqual([
-    "/design/color",
-    "/design/font",
-    "/design/icon",
-    "/design/brand",
+    "/documentation/design/color",
+    "/documentation/design/font",
+    "/documentation/design/icon",
+    "/documentation/design/brand",
   ]);
-  expect(DESIGN.component.path).toBe("/design/component");
+  expect(DESIGN.component.path).toBe("/documentation/design/component");
 });
 
 test("a piece's name is its folder's words in Title Case", () => {

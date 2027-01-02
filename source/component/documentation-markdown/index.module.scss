@@ -1,0 +1,55 @@
+// A library's words, from the start, one block under the other; code in the monospace font.
+.markdown {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--scale-8, 8px);
+  min-inline-size: 0;
+  text-align: start;
+  line-height: 1.6;
+}
+
+span.markdown {
+  display: inline;
+}
+
+.block {
+  display: contents;
+
+  :where(h2, h3, h4, h5, p, ul, ol, table, blockquote) {
+    margin: 0;
+  }
+
+  :where(h2, h3, h4, h5) {
+    margin-block-start: 16px;
+    line-height: 1.25;
+  }
+
+  :where(ul, ol) {
+    padding-inline-start: 22px;
+  }
+
+  :where(table) {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+  }
+
+  :where(th, td) {
+    padding: 4px 8px;
+    border-block-end: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+    text-align: start;
+    vertical-align: top;
+  }
+}
+
+.markdown :where(code) {
+  font-family: var(--monospace-font-family, monospace);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+.markdown :where(a) {
+  color: inherit;
+  text-underline-offset: 3px;
+}

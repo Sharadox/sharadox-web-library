@@ -9,7 +9,7 @@ import type { DesignBrandProperties } from "@sharadox/sharadox-web-library/compo
 import styles from "./index.module.scss";
 
 /**
- * `/design`'s brand: Sharadox's logotype, its icon and its products' lockups (Sharadox Calendar, Sharadox
+ * `/documentation/design`'s brand: Sharadox's logotype, its icon and its products' lockups (Sharadox Calendar, Sharadox
  * Credentials), each in the brand color and the corner style the visitor chose, the same drawings the header shows
  * (`CornerLogo`, `Logo`).
  *

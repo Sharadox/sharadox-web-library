@@ -7,7 +7,7 @@ const STYLE_USE = /@use\s+["']([a-z-]+)["']/g;
 /**
  * What each piece of the design system is built from, read from its published files (`distribution/` of
  * `@sharadox/sharadox-design-web-library`): the pieces its code imports and its style `@use`s, once each, in the
- * order they come (never itself, a type or Sass's own modules). `/design` links each piece's page to these.
+ * order they come (never itself, a type or Sass's own modules). `/documentation/design` links each piece's page to these.
  *
  * @example
  * designPartRead("node_modules/@sharadox/sharadox-design-web-library/distribution").button; // ["box", "button-default", "form-context"]

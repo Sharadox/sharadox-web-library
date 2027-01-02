@@ -15,8 +15,8 @@ const FONTS = [
 ] as const;
 
 /**
- * `/design`'s fonts: the four Geist fonts as the design system's tokens, each with its token and a sample set in it.
- * Geist Serif and Geist Pixel are unused on Sharadox's pages for now: their files load only where `/design` sets their
+ * `/documentation/design`'s fonts: the four Geist fonts as the design system's tokens, each with its token and a sample set in it.
+ * Geist Serif and Geist Pixel are unused on Sharadox's pages for now: their files load only where `/documentation/design` sets their
  * variables.
  *
  * @example

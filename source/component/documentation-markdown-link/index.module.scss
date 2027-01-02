@@ -1,0 +1,13 @@
+// The link to the page's Markdown, from the start.
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: start;
+  gap: var(--scale-8, 8px);
+}
+
+.text {
+  margin: 0;
+  color: var(--middleground-color);
+}

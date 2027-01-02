@@ -42,9 +42,16 @@ test("the legal pages', in Portuguese", () => {
   expect(screen.getByRole("button", { name: "Recolher" })).toBeTruthy();
 });
 
-test("the design system's: a piece's page opens its group on arrival", () => {
-  pathname = "/en/design/component/screen-panel";
-  render(<AreaNavigation locale="en" area="design" />);
-  const navigation = screen.getByRole("navigation", { name: "Design" });
+test("the documentation's: a design piece's page opens the design system's group on arrival", () => {
+  pathname = "/en/documentation/design/component/screen-panel";
+  render(<AreaNavigation locale="en" area="documentation" />);
+  const navigation = screen.getByRole("navigation", { name: "Documentation" });
   expect(within(navigation).getByRole("link", { name: "Screen Panel" }).getAttribute("aria-current")).toBe("page");
+});
+
+test("the documentation's: a library's module page opens its library on arrival", () => {
+  pathname = "/en/documentation/icon-web-library/icon";
+  render(<AreaNavigation locale="en" area="documentation" />);
+  const navigation = screen.getByRole("navigation", { name: "Documentation" });
+  expect(within(navigation).getByRole("link", { name: "icon" }).getAttribute("aria-current")).toBe("page");
 });

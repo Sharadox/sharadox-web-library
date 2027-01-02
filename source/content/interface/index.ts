@@ -7,7 +7,7 @@ import { STYLES } from "@sharadox/sharadox-web-library/content/style";
  * corners as the library's own, the keyboard's focus ring in the brand color (owner's design, 2026-12-30), and its
  * fonts as tokens (owner's decision, 2027-01-01; not a visitor's setting): Geist Sans for everything, Geist Mono for
  * code and every mono text, Geist Serif and Geist Pixel ready for a brand that wants them (unused on Sharadox's pages
- * for now; their files load only where their variables are set, `/design`). Put
+ * for now; their files load only where their variables are set, `/documentation/design`). Put
  * `<InterfaceStyle configuration={INTERFACE} />` in `<head>` once, after `<StyleScript configuration={SITE_STYLES} />`.
  */
 export const INTERFACE = defineInterface({

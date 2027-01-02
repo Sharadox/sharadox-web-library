@@ -8,7 +8,7 @@ import type { DesignOverviewProperties } from "@sharadox/sharadox-web-library/co
 import styles from "./index.module.scss";
 
 /**
- * `/design`'s overview: what the design system is, its foundations (colors, fonts, icons, brand), then every piece
+ * `/documentation/design`'s overview: what the design system is, its foundations (colors, fonts, icons, brand), then every piece
  * sharadox.com uses, by group, each an outlined button leading to its page.
  *
  * @example

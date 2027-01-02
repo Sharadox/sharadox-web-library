@@ -2,6 +2,10 @@
 
 What changed in each version of `@sharadox/sharadox-web-library`, newest first.
 
+## 0.70.0
+
+The documentation at /documentation (owner's decisions, 2027-01-01): the design system moves from /design to /documentation/design (its guide, its pieces' live examples and their API written from the JSDoc, and its other modules), then a section per public library (icon-web-library, sharadox-brand-web-library, sharadox-web-library, library-build-web-library: its install, guide and a page per module), every page also in Markdown (<page>.md, listed in llms.txt). Its own documentation.json, llms.txt and README are written from its JSDoc by documentation-generate.
+
 ## 0.69.0
 
 Layout round 7: the Account button (tip Account) leads to /account (AccountNotice, ACCOUNT_PAGE; the sign-in page and its names are gone); the footer keeps only the logotype, the legally required details and the years; colors White, Black, System with Black by default, corners Square, Rounded, Circle; Hide Header on Scroll off by default; Geist Sans, Mono, Serif and Pixel as font tokens; Design in the global navigation and the /design pages (DesignOverview, DesignColor, DesignFont, DesignIcon, DesignBrand, DesignPiecePage, DesignExample on DesignPage and DesignPart, from DESIGN_SOURCE written by design-source:build); design library 0.4.0.

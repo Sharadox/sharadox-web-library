@@ -3,7 +3,10 @@ import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { DesignPiecePage } from "@sharadox/sharadox-web-library/component/design-piece-page";
 import { DESIGN_SOURCE } from "@sharadox/sharadox-web-library/content/design-source";
 
-vi.mock("next/navigation", () => ({ usePathname: () => "/en/design", useRouter: () => ({ push: vi.fn() }) }));
+vi.mock("next/navigation", () => ({
+  usePathname: () => "/en/documentation/design",
+  useRouter: () => ({ push: vi.fn() }),
+}));
 
 beforeEach(() => {
   vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener: () => {}, removeEventListener: () => {} }));
@@ -24,7 +27,7 @@ test("a piece's page: its name and what it is, a live example, its code, its imp
   expect(section("Import").textContent).toContain("@sharadox/sharadox-design-web-library/button");
   const parts = within(section("Built From")).getAllByRole("link");
   expect(parts.map((link) => link.getAttribute("href"))).toEqual(
-    DESIGN_SOURCE.button!.parts.map((part) => `/en/design/component/${part}`),
+    DESIGN_SOURCE.button!.parts.map((part) => `/en/documentation/design/component/${part}`),
   );
   expect(within(section("Built From")).getByRole("link", { name: "Box" })).toBeTruthy();
   const usedIn = within(section("Used In"))
@@ -49,4 +52,15 @@ test("a Sass-only piece shows its use as Sass", () => {
   const code = section("Code").querySelector("code")!;
   expect(code.textContent).toContain('@use "gradient-line";');
   expect(section("Code").querySelector("[data-language=scss], .language-scss, [class*=scss]") ?? code).toBeTruthy();
+});
+
+test("and its API, written from its JSDoc: each export a part of its own", () => {
+  render(<DesignPiecePage locale="en" piece="button" />);
+  const api = section("API");
+  expect(
+    within(api)
+      .getAllByRole("heading", { level: 3 })
+      .map((heading) => heading.textContent),
+  ).toEqual(expect.arrayContaining(["Button", "ButtonProperties"]));
+  expect(api.textContent).toContain("Button(properties: ButtonProperties): Element");
 });

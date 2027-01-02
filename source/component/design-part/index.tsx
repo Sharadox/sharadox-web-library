@@ -2,7 +2,7 @@ import type { DesignPartProperties } from "@sharadox/sharadox-web-library/compon
 import styles from "./index.module.scss";
 
 /**
- * A part of a `/design` page (`DesignPage`): its title (a second-level heading, listed in On This Page) over its
+ * A part of a `/documentation/design` page (`DesignPage`): its title (a second-level heading, listed in On This Page) over its
  * content.
  *
  * @example
