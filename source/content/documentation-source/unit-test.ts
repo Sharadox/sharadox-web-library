@@ -12,3 +12,4 @@ test("in step with each installed library's documentation.json, and this package
   expect(DOCUMENTATION_SOURCE).toEqual(source);
   expect(DOCUMENTATION_INDEX).toEqual(documentationIndex(source));
 });
+
